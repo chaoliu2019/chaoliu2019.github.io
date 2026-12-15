@@ -1,0 +1,349 @@
+:root {
+  color-scheme: dark;
+  --bg: #090f19;
+  --surface: #101925;
+  --ink: #f6f7fb;
+  --muted: #afbbce;
+  --gold: #efcb8a;
+  --line: #273143;
+  --serif: Georgia, "Songti SC", STSong, "Noto Serif SC", SimSun, serif;
+}
+* {box-sizing: border-box}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, p {margin: 0}
+button, input {color: inherit; font: inherit}
+button, a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .18s, border-color .18s, background-color .18s;
+}
+button {border: 0; padding: 0; background: none; cursor: pointer}
+button:disabled {opacity: .38; cursor: default}
+button:focus-visible, a:focus-visible {outline: 2px solid var(--gold); outline-offset: 4px}
+svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+.symbols {position: absolute; width: 0; height: 0}
+svg.out {width: 14px; height: 14px; stroke-width: 2}
+[hidden] {display: none !important}
+.skip, .visually-hidden {position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden}
+.skip:focus {clip-path: none; width: auto; height: auto; z-index: 2; padding: 12px; background: var(--bg)}
+.wrap {width: min(88%, 1260px); margin-inline: auto}
+
+/* Masthead */
+header {background: #070d16; border-bottom: 1px solid rgba(180,202,234,.14)}
+.topbar, nav, .brand, .languages, .actions, .stats, .tools, .layout,
+.toolbar, .search, #topics, footer, .player-head, .controlbar, .paging {
+  display: flex;
+  align-items: center;
+}
+.topbar, .toolbar, footer, .player-head {justify-content: space-between}
+.topbar {height: 72px}
+.brand strong {font: 700 24px/1 var(--serif); margin-left: 10px}
+.brand span {font-size: 16px; margin-left: 18px; padding-left: 18px; border-left: 1px solid #455060; line-height: 1.15; letter-spacing: .08em}
+:lang(en) .brand span {letter-spacing: .01em}
+nav {gap: 30px; font-size: 14px; color: #d3dbe6}
+nav a, footer a, .stats > *, .actions > *, .controlbar a, .controlbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+nav > a, .languages a {min-height: 42px}
+nav .out {margin-left: -4px; color: var(--muted)}
+.languages {gap: 11px; font-weight: 550}
+.languages::before {content: ""; height: 18px; width: 1px; background: #384455; margin-right: 15px}
+.languages span {color: #576175; font-size: 12px}
+.languages a[aria-current], nav a:hover, footer a:hover, .stats a:hover {color: var(--gold)}
+
+/* Course cover */
+.hero {
+  background:
+    linear-gradient(90deg,rgba(5,11,21,.88),rgba(5,11,21,.68) 31%,transparent 61%),
+    linear-gradient(0deg,var(--bg),transparent 17%),
+    url("art/singularity.webp") center 47% / cover no-repeat;
+}
+.hero .wrap {display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: clamp(382px,30vw,490px); padding-block: 52px 60px}
+.kicker {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .21em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.kicker::before {content: ""; width: 35px; height: 1px; background: currentColor}
+h1 {margin: 17px 0 13px; font: 700 60px/1.17 var(--serif); letter-spacing: .025em; color: #fffaf0}
+h1:lang(en) {letter-spacing: -.025em}
+.subtitle {color: #d6ddea; font-size: 20px; letter-spacing: .03em; line-height: 1.6; text-wrap: balance}
+.subtitle:lang(en) {font-size: 19px; max-width: 560px; letter-spacing: 0}
+.stats {gap: 20px; color: #bec9dc; font-size: 14px; margin-top: 21px}
+.stats svg {width: 17px; height: 17px}
+.stats > * + *::before {content: ""; width: 3px; height: 3px; margin-right: 12px; border-radius: 50%; background: #8691a4}
+.actions {gap: 15px; margin-top: 32px}
+.actions > *, .primary {min-height: 48px; border-radius: 8px; padding: 0 25px; font-size: 16px; font-weight: 600}
+.primary {background: var(--gold); color: #131821}
+.primary:hover {background: #ffdc9f}
+.secondary {background: rgba(16,25,39,.74); border: 1px solid #536071}
+.secondary:hover {background: #1d2a3b; border-color: var(--gold); color: var(--gold)}
+.actions .secondary {font-weight: 500; padding-inline: 22px}
+.actions .secondary svg:first-child {width: 21px; height: 21px}
+.actions .out {margin-left: 3px}
+
+/* Directory and filters */
+.library {padding: 32px 0 68px; min-height: 420px}
+.toolbar h2 {font-size: 26px; line-height: 1.2; font-weight: 640; letter-spacing: .04em}
+.toolbar h2:lang(en) {letter-spacing: 0}
+.tools {gap: 16px}
+.search, .layout {border: 1px solid var(--line); background: var(--surface); border-radius: 8px; height: 39px}
+.search {width: 239px; padding: 0 12px; gap: 9px; color: #9aaac1}
+.search svg {width: 17px; height: 17px}
+.search input {min-width: 0; width: 100%; border: 0; outline: 0; color: var(--ink); padding: 0; font-size: 14px; background: none}
+.search:focus-within {border-color: var(--gold)}
+.search input::placeholder {color: #99a7bb}
+.layout {padding: 3px}
+.layout button {display: grid; place-items: center; height: 100%; width: 35px; color: #a4b2c6; border-radius: 5px}
+.layout button[aria-pressed="true"] {background: #29313d; color: var(--gold)}
+#topics {margin: 21px 0 25px; gap: 10px; flex-wrap: wrap}
+#topics button {padding: 7px 17px; font-size: 14px; line-height: 20px; color: #b6c2d5; background: #131d2b; border-radius: 20px; border: 1px solid transparent}
+#topics button[aria-pressed="true"] {background: #312b23; color: #f7d497; border-color: #816841}
+#topics button:hover, .layout button:hover {color: var(--gold)}
+#empty {text-align: center; padding: 65px 0; color: var(--muted)}
+#reset {color: var(--gold); margin-top: 12px; padding: 10px}
+#lessons {display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 29px 22px}
+article {position: relative; min-width: 0; container-type: inline-size}
+.lesson {display: block; width: 100%; text-align: left; border-radius: 9px}
+.poster {
+  display: block;
+  background: var(--surface);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  aspect-ratio: 16/9;
+  border-radius: 10px;
+}
+.art, .poster::after {position: absolute; inset: 0; pointer-events: none}
+.art {
+  z-index: -1;
+  background-size: 200% 200%;
+  transform: scale(1.018);
+  transition: transform .45s cubic-bezier(.2,.7,.2,1);
+}
+.poster::after {content: ""; border-radius: inherit; box-shadow: inset 0 0 0 1px #ffffff21; background: linear-gradient(transparent 63%,#02060d75); z-index: -1}
+.number, .play, .duration {
+  position: absolute;
+  color: white;
+  background: #060b14c9;
+  font-size: 12px;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  border-radius: 5px;
+  backdrop-filter: blur(7px);
+}
+.number {top: 11px; left: 11px; padding: 2px 9px; font-size: 13px; border: 1px solid #ffffff30; font-weight: 600}
+.duration {bottom: 11px; right: 11px; padding: 2px 6px; font-weight: 500; letter-spacing: .025em}
+.play {
+  bottom: 12px; left: 12px;
+  background: #0b142476;
+  border: 1px solid #ffffffa6;
+  border-radius: 50%; width: 32px; height: 32px;
+  display: grid; place-items: center;
+  transition: color .2s, background-color .2s;
+}
+.play svg {width: 16px; height: 16px}
+.caption {display: block; margin: 12px 34px 0 1px; font-weight: 550; line-height: 1.5; font-size: 16px; text-wrap: pretty}
+.original {display: grid; place-items: center; width: 34px; height: 38px; position: absolute; right: -6px; top: calc(56.25cqw + 5px); color: #91a0b6; border-radius: 5px}
+.original:hover {color: #f299b8}
+.lesson:hover .art, .lesson:focus-visible .art {transform: scale(1.07)}
+.lesson:hover .play, .lesson:focus-visible .play {background: var(--gold); color: #142035; border-color: var(--gold)}
+.lesson:hover .caption, .lesson:focus-visible .caption {color: var(--gold)}
+#lessons.rows {display: block}
+.rows article {border-top: 1px solid var(--line)}
+.rows article:last-child {border-bottom: 1px solid var(--line)}
+.rows .lesson {display: flex; align-items: center; gap: 24px; padding-block: 12px; padding-right: 110px}
+.rows .poster {display: contents}
+.rows .art {display: none}
+.rows .number, .rows .play, .rows .duration {position: static; background: transparent; padding: 0; flex: none}
+.rows .number {order: 2; min-width: 35px; border: 0; color: var(--gold); font-size: 15px}
+.rows .caption {margin: 0; order: 3}
+.rows .duration {position: absolute; top: 50%; transform: translateY(-50%); bottom: auto; right: 55px; color: var(--muted); font-size: 14px}
+.rows .play {border-color: #495870}
+.rows .original {top: 50%; transform: translateY(-50%)}
+footer {border-top: 1px solid var(--line); padding: 25px 0 38px; font-size: 14px; color: var(--muted); gap: 20px}
+
+/* Embedded Bilibili player */
+html:has(dialog[open]) {overflow: hidden}
+dialog {width: min(1040px,94vw,calc((100dvh - 160px) * 16 / 9)); max-width: none; padding: 0; border: 1px solid #344256; border-radius: 15px; color: var(--ink); background: var(--surface)}
+dialog::backdrop {background: #02050bdb; backdrop-filter: blur(6px)}
+.player-head {padding: 12px 18px 12px 24px; gap: 12px}
+.player-head h2 {font-size: 18px; font-weight: 550}
+#dismiss {display: grid; place-items: center; flex: none; width: 36px; height: 36px; color: var(--muted); border-radius: 50%}
+#dismiss:hover {background: var(--line); color: var(--ink)}
+#screen {aspect-ratio: 16/9; background: #000}
+iframe {display: block; width: 100%; height: 100%; border: 0}
+.controlbar {gap: 20px; padding: 16px 24px; flex-wrap: wrap}
+.controlbar button {gap: 4px; min-height: 38px}
+.controlbar .primary {font-size: 14px; min-height: 40px; padding: 0 16px}
+.controlbar button:enabled:hover {color: var(--gold)}
+.paging {gap: 22px; margin-right: auto}
+#swap {color: #c2cfdf; gap: 7px}
+
+@media (min-width: 1800px) {
+  .hero {background-size: auto, auto, 1800px auto; background-color: #040913; box-shadow: inset 12vw 0 9vw -6vw #040913, inset -12vw 0 9vw -6vw #040913}
+}
+@media (max-width: 1150px) {
+  .wrap {width: 91%}
+  #lessons {gap: 25px 18px}
+  .hero {background-position: center, center, 40% 47%}
+  h1 {font-size: 50px}
+  .subtitle:lang(en) {max-width: 440px}
+  .caption {font-size: 15px}
+}
+@media (max-width: 980px) {
+  #lessons {grid-template-columns: repeat(3,minmax(0,1fr))}
+  nav {gap: 20px}
+  .languages::before {margin-right: 7px}
+  .hero {background-position: center, center, 34% center}
+  .stats {text-shadow: 0 1px 5px #030710}
+  .hero .wrap {min-height: 360px; padding-block: 44px}
+  h1 {font-size: 46px}
+  .subtitle {font-size: 17px}
+  .subtitle:lang(en) {max-width: 395px; font-size: 17px}
+  .actions {margin-top: 25px}
+  .actions > * {font-size: 15px; min-height: 45px}
+  #topics {gap: 8px}
+  #topics button {padding: 6px 13px}
+}
+@media (max-width: 760px) {
+  .brand img {width: 34px; height: 34px}
+  .brand strong {margin-left: 6px; font-size: 21px}
+  .brand span {font-size: 14px; margin-left: 12px; padding-left: 12px}
+  .topbar {height: 61px}
+  nav {gap: 14px}
+  nav > a {min-width: 28px}
+  nav a span, nav .out, .languages::before {display: none}
+  .languages {gap: 7px; font-size: 13px}
+  #lessons {grid-template-columns: repeat(2,minmax(0,1fr))}
+  .hero {
+    background:
+      linear-gradient(90deg,#060e1bba,transparent 83%),
+      linear-gradient(0deg,var(--bg),#090f19b0 33%,transparent 80%),
+      url("art/singularity.webp") 47% center / cover;
+  }
+  h1 {font-size: 40px}
+  .hero .wrap {min-height: 338px}
+  h1:lang(en) {font-size: 35px}
+  .stats, .subtitle {text-shadow: 0 1px 4px #000,0 1px 10px #000}
+  .stats {font-size: 13px; gap: 12px}
+  .stats > * + *::before {margin-right: 4px}
+  .tools {gap: 10px}
+  .search {width: 200px}
+  .toolbar h2 {font-size: 22px}
+  .library {padding-block: 26px 48px}
+  #topics {margin: 18px 0 20px}
+  #topics button {font-size: 13px}
+  footer {font-size: 13px; flex-wrap: wrap}
+  .controlbar {padding: 12px; gap: 12px; font-size: 14px}
+  .paging {gap: 12px}
+  .controlbar .primary {padding: 0 11px; gap: 5px}
+}
+@media (max-width: 600px) {
+  .hero {
+    background:
+      linear-gradient(0deg,var(--bg) 1%,var(--bg) calc(100% - 260px),rgba(9,15,25,.76) calc(100% - 183px),transparent calc(100% - 95px)),
+      url("art/singularity.webp") 81% top / auto 262px no-repeat;
+  }
+  .hero .wrap {min-height: 0; padding-block: 164px 18px}
+  .kicker {font-size: 10px; letter-spacing: .16em; gap: 9px}
+  .kicker::before {width: 23px}
+  h1 {font-size: 36px; margin-block: 12px 9px}
+  h1:lang(en) {font-size: clamp(25px, 8.55vw, 40px)}
+  .subtitle, .subtitle:lang(en) {font-size: 15px; letter-spacing: 0; text-wrap: pretty}
+  .stats {margin-top: 15px; font-size: 12px; gap: 10px}
+  .stats > * {gap: 6px}
+  .stats svg {width: 15px; height: 15px}
+  .actions {gap: 11px; margin-top: 21px}
+  .actions > *, .actions .secondary {padding-inline: 18px; font-size: 14px; min-height: 43px; gap: 7px}
+  .actions .secondary svg:first-child {width: 19px}
+  .actions .out {margin: 0}
+  .toolbar h2 {font-size: 21px; white-space: nowrap}
+  .toolbar h2:lang(en) {font-size: 18px}
+  .search {width: 38vw; padding: 0 8px; gap: 6px}
+  .search input {font-size: 13px}
+  .layout, .search {height: 36px}
+  .layout button {width: 30px}
+  .layout svg {width: 17px; height: 17px}
+  #topics {gap: 7px; margin: 15px 0 17px}
+  #topics button {padding: 4px 10px; font-size: 12px}
+  #lessons {gap: 20px 13px}
+  .poster {border-radius: 7px}
+  .number, .duration {font-size: 10px; line-height: 1.3; padding: 2px 5px; border-radius: 4px}
+  .number {top: 6px; left: 6px}
+  .duration {bottom: 6px; right: 6px}
+  .play {width: 23px; height: 23px; bottom: 7px; left: 7px}
+  .play svg {width: 13px; height: 13px}
+  .caption {font-size: 14px; margin-top: 8px; margin-right: 23px}
+  .original {right: -5px; width: 28px; height: 32px; top: calc(56.25cqw + 2px)}
+  .original svg {width: 17px; height: 17px}
+  .rows .lesson {gap: 9px; padding-right: 75px}
+  .rows .duration {right: 31px; font-size: 12px}
+  .rows .number {min-width: 27px; font-size: 13px}
+  .player-head {padding: 9px 10px 9px 14px}
+  .player-head h2 {font-size: 16px}
+  .controlbar {display: grid; grid-template-columns: 1fr auto; gap: 8px}
+  .controlbar a {grid-column: 1/-1}
+  .paging {gap: 14px}
+  footer {gap: 12px}
+}
+@media (max-width: 450px) {
+  .brand span:lang(en) {display: none}
+  #topics:lang(zh) {gap: 4px; justify-content: space-between}
+  #topics:lang(zh) button {flex: 1 0 auto; padding: 5px 3px}
+  .search:lang(en) {width: 32vw}
+  nav {gap: 9px}
+  .languages {margin-left: 3px}
+}
+@media (max-width: 375px) {
+  .brand span {display: none}
+  h1 {font-size: 30px}
+  .subtitle {font-size: 14px}
+  .stats {gap: 8px}
+  .stats > * {gap: 4px}
+  .actions > *, .actions .secondary {padding-inline: 13px}
+  .actions .out {display: none}
+  .actions:lang(en) {gap: 8px}
+  .actions:lang(en) > * {font-size: 13px; gap: 5px; padding-inline: 11px}
+  #topics:lang(en) button {padding-inline: 7px}
+  .search, .search:lang(en) {width: 31vw}
+  .toolbar h2:lang(en) {font-size: 16px}
+  .layout button {width: 26px}
+  .tools {gap: 6px}
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  dialog {width: min(94vw, 660px); max-height: 98dvh}
+  .player-head, .controlbar {padding: 5px 12px}
+  #screen {height: max(180px,calc(98dvh - 100px)); width: 100%}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {transition: none !important; scroll-behavior: auto !important}
+}
+@media (max-width: 340px) {
+  #topics:lang(zh) {gap: 2px}
+  #topics:lang(zh) button {padding-inline: 1px}
+}

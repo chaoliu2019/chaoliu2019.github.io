@@ -88,6 +88,7 @@ a:hover {
 }
 
 .brand {
+  white-space: nowrap;
   color: var(--ink);
   font-size: 1rem;
   font-weight: 700;
@@ -572,6 +573,51 @@ h1 span {
   font-weight: 700;
 }
 
+.course-videos {
+  display: inline-flex;
+  flex-wrap: wrap;
+  vertical-align: middle;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+.course-videos .button {
+  width: auto;
+  min-height: 2rem;
+  padding: 0.35rem 0.75rem;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.course-videos .button:hover,
+.course-videos .button:focus-visible {
+  background: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .course-videos {
+    display: flex;
+    margin-top: 0.4rem;
+  }
+
+  .course-videos .button {
+    gap: 0.3rem;
+    padding-inline: 0.5rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 465px) {
+  .course-videos .video-label { display: none; }
+  .course-videos .button { min-height: 2.25rem; }
+}
+
+@media (max-width: 370px) {
+  .course-videos .button svg:last-child { display: none; }
+  .course-videos .button { padding-inline: 0.35rem; }
+}
+
 .paper-list strong {
   color: var(--accent-dark);
 }
@@ -614,6 +660,13 @@ h1 span {
 
 .is-hidden {
   display: none !important;
+}
+
+/* Keep the extra video link and the language selector on the same line. */
+@media (min-width: 921px) and (max-width: 1090px) {
+  .topbar { padding-inline: 0; gap: 0.6rem; }
+  .nav-cluster { gap: 0.5rem; }
+  .nav-links { column-gap: 0.52rem; font-size: 0.78rem; }
 }
 
 @media (max-width: 920px) {
