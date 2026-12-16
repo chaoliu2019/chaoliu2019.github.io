@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Kasner 解的几何 · 第一讲互动实验</title>
+<style>
+:root{--ink:#132f48;--ocean:#114875;--jade:#007667;--gold:#ac4b0e;--line:#cfdddf;--dim:#466278;--faint:#e5f3ee;--math:"Cambria Math","STIX Two Math",Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main,header>div{max-width:1140px;margin:auto;padding:0 34px}
+header{background:var(--ink);color:white}header>div{display:flex;gap:14px;padding-block:14px;align-items:center}header b{font-weight:550;letter-spacing:.04em;font-size:16px}header small{margin-left:auto;color:#bfe2da;font-size:14px}header svg{width:37px;height:37px;flex-shrink:0}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}nav a{text-align:center;font-weight:600;font-size:16px;padding:16px 0 13px;color:var(--dim);text-decoration:none;border-bottom:3px solid transparent}nav span{font:italic 16px var(--math);margin-right:9px}nav a:hover,nav a[aria-current]{color:var(--jade);border-color:var(--jade);background:#edf5f2}
+h1{text-wrap:balance;margin:26px 0 6px;font:600 31px/1.38 Georgia,"Songti SC","STSong","SimSun",serif;letter-spacing:.005em}p{margin:0}section>p{text-wrap:pretty;max-width:100%;color:var(--dim);margin:0 0 21px}.math,i,output{font-family:var(--math)}.math{font-size:1.16em}sub,sup{line-height:0;font-size:.72em}
+.board{display:grid;grid-template-columns:1.12fr 1fr;border:1px solid var(--line);background:#fff;box-shadow:0 7px 20px #12314906;border-radius:10px;overflow:hidden}.scene{display:flex;flex-direction:column;background:#fafdfe;padding:19px 24px;border-right:1px solid var(--line);justify-content:space-between;min-width:0}.caption{font-size:14px;display:flex;align-items:baseline;gap:13px;flex-wrap:wrap;justify-content:space-between;font-weight:600}.caption span{font-size:13px;color:var(--dim);font-weight:400}.graphic{display:block;max-width:100%;width:100%;max-height:354px;min-height:0;overflow:visible;margin:auto}svg text{font-family:var(--math);fill:var(--ink);font-size:16px;paint-order:stroke;stroke:#fafdfedf;stroke-width:2.4;stroke-linejoin:round}svg .word{font:14px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}.note{font-size:14px;color:var(--dim);line-height:1.65}.data{padding:22px 28px;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:13px}.control{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}output{font-size:24px;color:var(--jade);line-height:1.3;font-weight:normal}input[type=range]{accent-color:var(--jade);width:100%;height:25px;margin:3px 0 0;display:block;cursor:ew-resize}.ticks{display:flex;justify-content:space-between;font:14px var(--math);color:var(--dim);padding:0 3px}.buttons{display:flex;flex-wrap:wrap;gap:7px;align-items:center}button{font:inherit;font-size:14px;line-height:1.35;color:var(--ink);border:1px solid #b2c9cc;border-radius:5px;padding:7px 11px;background:#fff;cursor:pointer;min-height:36px}button:hover{border-color:var(--jade);color:var(--jade)}button[aria-pressed=true]{color:white;background:var(--jade);border-color:var(--jade)}:focus-visible{outline:3px solid #c6792a;outline-offset:3px}
+.formula{font:20px/1.55 var(--math);background:#eef5f6;padding:12px 15px;border-radius:4px}.formula>div+div{margin-top:4px}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.strong{font-weight:600;color:var(--jade)}.warm{color:var(--gold)}.blue{color:var(--ocean)}table{font-size:15px;border-collapse:collapse;width:100%;line-height:1.45}th,td{padding:6px 0;white-space:nowrap;border-bottom:1px solid #dee7e7;text-align:right}th{font-size:13px;font-weight:500;color:var(--dim)}th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:none}td.math{font-size:19px}.check{border-top:1px solid var(--line);padding-top:9px}.check .row{margin:5px 0}.check .math{font-size:19px}.fact{margin-top:18px;padding:13px 20px 14px;background:var(--faint);border-left:3px solid var(--jade);font-size:15px}.fact b{color:var(--jade);margin-right:7px}.key{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:middle;margin-right:6px}.helper{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;font-size:14px;line-height:1.4;margin-bottom:10px}.helper span{white-space:nowrap}footer{display:flex;gap:15px;justify-content:space-between;color:var(--dim);font-size:13px;margin:18px 0 28px;align-items:center}footer a{color:var(--jade);font-size:15px;text-decoration:none;font-weight:600}footer a:hover{text-decoration:underline}
+@media(max-width:930px){main,header>div{padding-inline:20px}.board{grid-template-columns:1fr 1fr}.data,.scene{padding:17px}.data{gap:10px}.formula{font-size:18px}button{padding:7px 9px}.graphic{max-height:325px}h1{font-size:27px}td.math{font-size:17px}}
+@media(max-width:740px){body{font-size:15px}header>div{padding-block:11px;gap:9px}header svg{width:31px;height:31px}header b{font-size:14px}header small{font-size:12px}main,header>div{padding-inline:14px}nav span{display:block;font-size:14px;margin:0 0 2px}nav a{font-size:14px;padding:9px 0 6px}h1{font-size:23px;margin-top:19px}section>p{margin-bottom:14px}.board{grid-template-columns:1fr}.scene{border-right:none;border-bottom:1px solid var(--line);padding:13px 14px}.data{padding:15px}.caption{gap:3px}.caption span{font-size:12px}.note{font-size:13px}.graphic{max-height:254px}.formula{padding:10px 12px}.fact{margin-top:13px;padding:11px 14px}.helper{font-size:13px}.buttons{gap:5px}button{min-height:38px}.check .math{font-size:18px}.math{font-size:1.14em}footer{flex-wrap:wrap;gap:5px}.control{font-size:14px}output{font-size:22px}}
+@media(max-width:365px){.caption span,header small{display:none}header b{font-size:14px}nav a{font-size:13px}.scene,.data{padding:12px}button{font-size:13px;padding:7px 8px}.formula{font-size:17px}output{font-size:20px}.control{font-size:13px}.check .row{font-size:14px}.check .math{font-size:17px}}
+@media print{body{background:white;font-size:14px}header{background:white;color:var(--ink)}header svg,header small,nav,footer,.buttons,input,.ticks{display:none!important}section[hidden],section{display:block;page-break-after:always}section:last-of-type{page-break-after:auto}.board{grid-template-columns:1fr 1fr}.scene{border-right:1px solid var(--line);border-bottom:none}.graphic{max-height:300px}.formula{font-size:16px}.data{padding:12px}h1{font-size:24px}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div>
+<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="#b1e7dc" stroke-width="1.5"/><path d="M20 3L5.28 28.5H34.72Z" fill="none" stroke="#e8f7f5" stroke-width="1.3"/><path d="M20 37A17 17 0 0 0 34.72 28.5" fill="none" stroke="#edac60" stroke-width="3"/><circle cx="29" cy="34.4" r="3" fill="#ffc982"/></svg>
+<b>BKL 猜想　/　Kasner 解的几何</b><small>第一讲 · 互动实验</small>
+</div></header>
+<main>
+<nav aria-label="选择实验">
+<a href="#circle"><span>1.7</span>Kasner 圆</a>
+<a href="#box"><span>1.8</span>空间伸缩</a>
+<a href="#curve"><span>1.9</span>时空曲率</a>
+<a href="#cone"><span>1.12</span>粒子视界</a>
+</nav>
+<noscript>请在支持 JavaScript 的浏览器中打开这个离线文件。</noscript>
+<section id="circle">
+<h1>三个指数，为什么只需要一个参数？</h1>
+<p>把指数排成 <span class="math">p₁ &lt; 0 &lt; p₂ ≤ p₃</span>，取两个正指数之比 <span class="math">u = p₃ / p₂</span>。拖动滑块，看动点 <i>P</i> 沿哪段圆弧走，检验两个约束。</p>
+<div class="board">
+<div class="scene">
+<div class="caption">平面 p₁ + p₂ + p₃ = 1 <span>圆心 C = (⅓, ⅓, ⅓)</span></div>
+<svg id="ring" class="graphic" viewBox="0 0 440 335" role="img" aria-label="排序后的 Kasner 指数从 u 等于一的一端沿六分之一圆弧趋向第三个 Taub 点"></svg>
+<p class="note">三个顶点是 Taub 点。高亮弧对应当前排序，另外五段由交换空间指标得到。圆心到圆周的距离是 √(2/3)。</p>
+</div>
+<div class="data">
+<div><label class="control" for="u">BKL 参数 · 对数刻度 <output id="uval"></output></label>
+<input id="u" type="range" min="0" max="3" value=".3" step=".01"><div class="ticks"><span>1</span><span>10</span><span>100</span><span>1000</span></div></div>
+<div class="buttons" id="upresets"><button data-num="1">u = 1</button><button data-num="2">u = 2</button><button data-num="10">u = 10</button><button data-num="1000">接近 Taub 点</button></div>
+<div class="formula row"><span>D = 1 + u + u²</span><span id="den"></span></div>
+<table><thead><tr><th>指数</th><th>式 (1.21)</th><th>当前值</th></tr></thead><tbody>
+<tr><td class="math warm">p₁</td><td class="math">−u / D</td><td id="p1" class="warm"></td></tr>
+<tr><td class="math blue">p₂</td><td class="math">(1 + u) / D</td><td id="p2" class="blue"></td></tr>
+<tr><td class="math blue">p₃</td><td class="math">u(1 + u) / D</td><td id="p3" class="blue"></td></tr>
+</tbody></table>
+<div class="check"><div class="row"><span class="math">p₁ + p₂ + p₃</span><span class="strong" id="sum"></span></div><div class="row"><span class="math">p₁² + p₂² + p₃²</span><span class="strong" id="norm"></span></div></div>
+</div></div>
+<div class="fact"><b>试一试</b>先选 <i>u</i> = 1，再选“接近 Taub 点”。前者给出 (−⅓, ⅔, ⅔)，后者取 <i>u</i> = 1000，离 (0, 0, 1) 还有一点距离。只有取极限，负指数才会趋于零。</div>
+</section>
+<section id="box" hidden>
+<h1>一边伸长，体积为何趋于零？</h1>
+<p>固定 <span class="math">(p₁, p₂, p₃) = (−⅓, ⅔, ⅔)</span>。取共动边长都为 1 的小盒子，在同一投影下对比时刻 <i>t</i> 和时刻 1 的固有长度。</p>
+<div class="board"><div class="scene">
+<div class="caption">单位共动盒的固有形状 <span>虚线为 t = 1</span></div>
+<svg id="solid" class="graphic" viewBox="0 0 440 310" role="img" aria-label="当前盒子与初始立方体的等比例平行投影"></svg>
+<div class="helper"><span><i class="key" style="background:#bf5919"></i>第一方向</span><span><i class="key" style="background:#2167a2"></i>第二方向</span><span><i class="key" style="background:#007667"></i>第三方向</span></div>
+<p class="note">固定时间后，用 Xⁱ = t<sup>pᵢ</sup>xⁱ 就能把空间度规写成欧氏形式。每张切片都平直，四维时空的曲率还要另算。</p>
+</div><div class="data">
+<div><label class="control" for="time">趋近奇点 · −log₁₀ t <output id="tval"></output></label>
+<input id="time" type="range" min="0" max="1.8" step=".01" value="1"><div class="ticks"><span>0</span><span>0.6</span><span>1.2</span><span>1.8</span></div></div>
+<div class="buttons" id="tpresets"><button data-num="0">恢复初始状态</button><button data-num="1">t = 0.1</button><button data-num="1.8">最小演示时刻</button></div>
+<div class="formula"><div class="row"><span class="warm">a₁ = t<sup>−1/3</sup></span><span id="stretch" class="warm"></span></div><div class="row"><span class="blue">a₂ = a₃ = t<sup>2/3</sup></span><span id="shrink" class="blue"></span></div></div>
+<div class="row"><span>横截面积 <span class="math">a₂ a₃ = t<sup>4/3</sup></span></span><b id="area"></b></div>
+<div class="check"><div class="row"><span class="math">V = a₁ a₂ a₃ = t</span><output id="volume"></output></div></div>
+<p class="note">体积的时间指数是三条边的指数之和。这里 −⅓ + ⅔ + ⅔ = 1。</p>
+</div></div>
+<div class="fact"><b>算一遍</b>从 <i>t</i> = 1 走到 <i>t</i> = 0.1，长边变成原来的 2.1544 倍，横截面积约为原来的 0.04642 倍。两者相乘，体积恰好剩下十分之一。</div>
+</section>
+<section id="curve" hidden>
+<h1>切片平直，时空曲率却能发散吗？</h1>
+<p>计算坐标无关的 Kretschmann 标量。固定一组指数，把时间缩短为十分之一，再用 Taub 点作对照。</p>
+<div class="board"><div class="scene">
+<div class="caption">曲率随时间的变化 <span>纵轴为常用对数</span></div>
+<svg id="plot" class="graphic" viewBox="0 0 440 310" role="img" aria-label="非 Taub 解的对数曲率随负对数时间线性增长，斜率为四"></svg>
+<p class="note" id="plotnote"></p>
+</div><div class="data">
+<div class="buttons" id="kpresets"><button data-num="1">原例 u = 1</button><button data-num="2">u = 2</button><button data-num="1000">u = 1000</button><button data-num="0">Taub 点</button></div>
+<div class="formula"><div>K = −16 p₁ p₂ p₃ / t⁴</div><div id="coeff"></div></div>
+<div><label class="control" for="ktime">−log₁₀ t <output id="ktval"></output></label>
+<input id="ktime" type="range" min="0" max="4" step=".01" value="1"><div class="ticks"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span></div></div>
+<div class="row"><span>当前曲率标量 K</span><output id="kval"></output></div>
+<table><thead><tr><th>时刻 t</th><th>曲率标量 K(t)</th></tr></thead><tbody id="ktable"></tbody></table>
+</div></div>
+<div class="fact"><b>看系数</b>只要 <span class="math">p₁p₂p₃ &lt; 0</span> 固定，<i>t</i> 缩为原来的十分之一，K 就增大到原来的 10⁴ 倍。即使 <i>u</i> = 1000，系数很小，极限仍然发散。在 Taub 点，系数恰好等于零。</div>
+</section>
+<section id="cone" hidden>
+<h1>坐标光速发散，视界却收缩？</h1>
+<p>沿单个方向，光的共动坐标速度是 <span class="math">t<sup>−pᵢ</sup></span>。要求传播距离，要把速度从 0 积到 <span class="math">t₀</span>。把 <span class="math">pᵢ</span> 调到接近 1，观察积分收缩得有多慢。</p>
+<div class="board"><div class="scene">
+<div class="caption">三个观测时刻的过去光锥 <span>纵轴为时间 t</span></div>
+<svg id="cones" class="graphic" viewBox="0 0 440 310" role="img" aria-label="三个不同观测时刻的过去光锥及其在时间零处的极限范围"></svg>
+<div class="helper"><span><i class="key" style="background:#225e9b"></i>t₀ = 0.9</span><span><i class="key" style="background:#007667"></i>t₀ = 0.45</span><span><i class="key" style="background:#b9500e"></i>t₀ = 0.16</span></div>
+<p class="note">横轴是 (1 − pᵢ)xⁱ。每个光锥在底边的半宽为 (1 − pᵢ)Dᵢ。表中保留未缩放的单侧共动距离。</p>
+</div><div class="data">
+<div><label class="control" for="pi">方向指数 pᵢ <output id="pival"></output></label>
+<input id="pi" type="range" min="-0.3333333333333333" max="0.99" step="any" value="0.6666666666666666"><div class="ticks"><span>−⅓</span><span>0</span><span>⅓</span><span>⅔</span><span>0.99</span></div></div>
+<div class="buttons" id="ppresets"><button data-num="-0.3333333333333333">−⅓</button><button data-num="0">0</button><button data-num="0.6666666666666666">⅔</button><button data-num=".9">0.90</button><button data-num=".99">0.99</button></div>
+<div class="formula">Dᵢ(t₀) = t₀<sup>1−pᵢ</sup> / (1 − pᵢ)</div>
+<table><thead><tr><th>时刻 t₀</th><th>共动传播范围 Dᵢ(t₀)</th></tr></thead><tbody id="ptable"></tbody></table>
+<div class="check"><div class="row"><span class="math">Dᵢ(t₀ / 10) / Dᵢ(t₀)</span><span class="strong" id="ratio"></span></div></div>
+</div></div>
+<div class="fact"><b>分清两个极限</b>固定 <span class="math">pᵢ &lt; 1</span>，让 <i>t</i>₀ 趋于 0，传播距离趋于 0。若固定 <i>t</i>₀ &gt; 0，让 <span class="math">pᵢ</span> 趋于 1，传播距离反而发散。到 <span class="math">pᵢ = 1</span> 时，积分 ∫₀<sup>t₀</sup> dt / t 已经发散。局部物理光速始终是 1。</div>
+</section>
+<footer><span>数值按显示位数舍入。可用方向键微调滑块。</span><a id="next" href="#box">下一项 · 空间伸缩 →</a></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), put=(k,v)=>$(k).textContent=v;
+const teal='#007667',gold='#b9500e',blue='#225e9b',ink='#173a56',faint='#c0d2da';
+const fmt=(x,n=5)=>x.toFixed(n).replace('-','−');
+const line=(x,y,X,Y,c=faint,w=1,dash='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>';
+const dot=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const label=(x,y,s,c=ink,anchor='middle',ch=false)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" style="fill:'+c+'" class="'+(ch?'word':'')+'">'+s+'</text>';
+const polygon=(points,fill,c,w=1.3,opacity=1)=>'<polygon points="'+points.join(' ')+'" fill="'+fill+'" stroke="'+c+'" stroke-width="'+w+'" fill-opacity="'+opacity+'"/>';
+function preset(k,v){for(const b of $(k).children)b.setAttribute('aria-pressed',Math.abs(+b.dataset.num-v)<1e-9)}
+function group(k,f){for(const b of $(k).children)b.onclick=()=>f(+b.dataset.num)}
+function ps(u){const D=1+u+u*u;return [-u/D,(1+u)/D,u*(1+u)/D]}
+function circle(u){
+ const p=ps(u),cx=220,cy=167,r=131,a=r*Math.sqrt(3)/2;
+ const x=cx+a*(p[2]-p[1]),y=cy-r*(3*p[0]-1)/2;
+ const T=[[cx,cy-r],[cx-a,cy+r/2],[cx+a,cy+r/2]],M=[[cx,cy+r],[cx+a,cy-r/2],[cx-a,cy-r/2]];
+ let s='<circle cx="220" cy="167" r="131" stroke="#3978a0" stroke-width="2" fill="#edf6fa"/>'+polygon(T,'#ffffff','#9eb8c8',1.3);
+ T.forEach(([t,v],j)=>{s+=line(t,v,...M[j],faint,1.1,'4 5')});
+ s+='<path d="M 220 298 A 131 131 0 0 0 '+T[2].join(' ')+'" fill="none" stroke="'+teal+'" stroke-width="6" stroke-linecap="round"/>';
+ s+=line(cx,cy,x,y,teal,1.6)+dot(cx,cy,3.2,ink)+label(cx-13,cy-6,'C');
+ T.forEach(([t,v])=>s+=dot(t,v,4.8,ink));
+ s+=label(cx,20,'T₁  (1, 0, 0)')+label(T[1][0]-15,T[1][1]+6,'T₂',ink,'end')+label(T[2][0]+13,T[2][1]+6,'T₃',ink,'start');
+ s+=label(cx-10,321,'u = 1',teal,'end')+label(361,271,'u → ∞',teal,'start');
+ s+=dot(x,y,9,'white')+dot(x,y,6.5,gold)+label(cx+(x-cx)*.76-10,cy+(y-cy)*.76,'P',gold,'end');
+ $('ring').innerHTML=s;
+ put('uval','u = '+(+u.toFixed(5)));put('den',+(1+u+u*u).toFixed(5));
+ p.forEach((v,j)=>put('p'+(j+1),fmt(v,6)));put('sum',fmt(p.reduce((x,y)=>x+y),6));put('norm',fmt(p.reduce((x,y)=>x+y*y,0),6));
+ preset('upresets',u);$('u').setAttribute('aria-valuetext','u 等于 '+u.toFixed(5));
+}
+function box(b){
+ const t=10**(-b),a=t**(-1/3),w=t**(2/3);
+ function points(a,w){return Array.from({length:8},(_,i)=>{const X=(i&1?1:-1)*a/2,Y=(i&2?1:-1)*w/2,Z=(i&4?1:-1)*w/2;return [220+95*X+39*Y,153+10*X-56*Y-123*Z]})}
+ const q=points(1,1),v=points(a,w);
+ let s='';
+ for(let j=0;j<8;j++)for(const bit of [1,2,4])if(!(j&bit))s+=line(...q[j],...q[j+bit],'#8eabb9',1.4,'5 4');
+ const face=(ids,fill)=>polygon(ids.map(i=>v[i]),fill,ink,1,.88);
+ s+=face([0,1,5,4],'#cceae3')+face([4,5,7,6],'#d9edf9')+face([1,3,7,5],'#8cc9c1');
+ s+=line(...v[4],...v[5],gold,3)+line(...v[5],...v[7],blue,3)+line(...v[4],...v[0],teal,3);
+ s+=label((v[4][0]+v[5][0])/2,(v[6][1]+v[7][1])/2-12,'a₁',gold);
+ s+=label(v[7][0]+8,v[7][1]-5,'a₂',blue,'start')+label(v[0][0]-8,v[0][1]+11,'a₃',teal,'end');
+ $('solid').innerHTML=s;
+ put('tval','t = '+fmt(t));put('stretch',fmt(a,4));put('shrink',fmt(w,4));put('area',fmt(w*w));put('volume',fmt(a*w*w));preset('tpresets',b);
+ $('time').setAttribute('aria-valuetext','负对数时间 '+b+'，时刻 '+fmt(t));
+}
+function sci(x){if(!x)return '0';if(x>=.001&&x<1e4)return +x.toPrecision(6);const [v,e]=x.toExponential(4).split('e');return v+' × 10<sup>'+Number(e).toString().replace('-','−')+'</sup>'}
+let ku=1;
+function curve(){
+ const b=+$('ktime').value,t=10**(-b),p=ku?ps(ku):[0,0,1],c=-16*p[0]*p[1]*p[2];
+ const X=x=>54+89*x,Y=y=>262-(y+6)*9.8;
+ let s='';
+ for(let j=-6;j<=18;j+=3)s+=line(X(0),Y(j),X(4),Y(j),'#d5e3e8')+label(40,Y(j)+5,String(j).replace('-','−'),ink,'end');
+ for(let j=0;j<=4;j++)s+=line(X(j),Y(-6),X(j),Y(18),'#d5e3e8')+label(X(j),282,j);
+ s+=line(X(0),Y(18),X(0),Y(-6),ink)+line(X(0),Y(-6),X(4),Y(-6),ink)+label(51,17,'log₁₀ K',ink,'start')+label(234,304,'−log₁₀ t');
+ if(ku){
+  const L=Math.log10(c);
+  s+=line(X(0),Y(L),X(4),Y(L+16),teal,3)+line(X(b),Y(-6),X(b),Y(L+4*b),gold,1.5,'5 4')+dot(X(b),Y(L+4*b),8,'white')+dot(X(b),Y(L+4*b),5.8,gold);
+  put('plotnote','横坐标每增加 1，纵坐标增加 4。改变 u 会改变直线的截距，斜率仍为 4。');
+ }else{
+  s+=label(232,137,'K ≡ 0',gold)+label(232,164,'零没有实对数',ink,'middle',true);
+  put('plotnote','取 (0, 0, 1) 时，所有独立的曲率分量都为零。对数图无法画出恒为零的曲线。');
+ }
+ $('plot').innerHTML=s;
+ $('coeff').innerHTML='−16 p₁ p₂ p₃ '+(ku===1?'= 64 / 27':ku?'≈ '+sci(c):'= 0');
+ $('kval').innerHTML=sci(c/t**4);put('ktval','t = '+fmt(t,7));$('ktable').innerHTML=[1,.1,.01,.001,.0001].map(t=>'<tr><td>'+t+'</td><td>'+sci(c/t**4)+'</td></tr>').join('');
+ preset('kpresets',ku);
+}
+function cone(p){
+ const q=1-p,X=x=>220+175*x,Y=t=>267-246*t;
+ let s='';
+ for(const t of [.16,.45,.9])s+=line(47,Y(t),394,Y(t),'#c4d5de',1,'4 5')+label(40,Y(t)+5,t,ink,'end');
+ s+=line(32,Y(0),413,Y(0),ink,1.3)+line(220,Y(0),220,10,ink,1.1)+label(233,18,'t',ink,'start')+label(27,Y(0)+6,'0',ink,'end')+label(220,301,'(1 − pᵢ) xⁱ');
+ [.9,.45,.16].forEach((t0,j)=>{
+  const c=[blue,teal,gold][j],B=t0**q;
+  // Add samples uniformly in both t and t^q to resolve both vertex and base.
+  const times=[...Array(181).keys()].flatMap(k=>[t0*k/180,t0*(k/180)**(1/q)]).sort((a,b)=>b-a);
+  const side=sign=>times.map(t=>[X(sign*(B-t**q)),Y(t)]);
+  s+=polygon([...side(-1),...side(1).reverse()],c,'none',0,.066);
+  for(const sign of [-1,1])s+='<polyline points="'+side(sign).join(' ')+'" stroke="'+c+'" stroke-width="2.35" fill="none"/>';
+  s+=dot(X(0),Y(t0),4.6,c)+line(X(-B),Y(0),X(B),Y(0),c,7-j*2);
+ });
+ $('cones').innerHTML=s;
+ put('pival','pᵢ = '+fmt(p,3));$('ptable').innerHTML=[1,.1,.01,.001].map(t=>'<tr><td>'+t+'</td><td>'+fmt(t**q/q)+'</td></tr>').join('');put('ratio',fmt(10**(-q)));preset('ppresets',p);
+ $('pi').setAttribute('aria-valuetext',fmt(p,3));
+}
+$('u').oninput=e=>circle(10**(+e.target.value));group('upresets',u=>{$('u').value=Math.log10(u);circle(u)});
+$('time').oninput=e=>box(+e.target.value);group('tpresets',b=>{$('time').value=b;box(b)});
+$('ktime').oninput=curve;group('kpresets',n=>{ku=n;curve()});
+function setP(p){$('pi').value=p;cone(p)}
+$('pi').oninput=e=>{const v=+e.target.value;setP(v<=-.332?-1/3:Math.round(v*100)/100)};
+$('pi').onkeydown=e=>{const dir=({ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1})[e.key];if(dir){e.preventDefault();setP(Math.min(.99,Math.max(-1/3,Math.round((+$('pi').value+dir*.01)*100)/100)))}};
+group('ppresets',setP);
+const tabs=[...document.querySelectorAll('nav a')];
+function route(){
+ const active=tabs.find(a=>a.hash===location.hash)||tabs[0];
+ tabs.forEach(a=>{const visible=a===active;$(a.hash.slice(1)).hidden=!visible;if(visible)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const j=(tabs.indexOf(active)+1)%tabs.length;
+ $('next').href=tabs[j].hash;put('next',(j?'下一项 · ':'返回 · ')+tabs[j].lastChild.textContent+' →');
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',route);circle(10**.3);box(1);curve();cone(2/3);route();
+</script>
+</body>
+</html>

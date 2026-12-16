@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>膨胀、剪切与 Hubble 归一化 · 第三讲互动实验</title>
+<style>
+:root{--navy:#102F48;--teal:#007A75;--orange:#B45321;--soft:#EFF7F6;--rule:#cadbdc;--muted:#506976;--serif:"Iowan Old Style","Palatino Linotype","Songti SC",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f8faf9;color:var(--navy);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+body:lang(en){font-size:17px}
+.wrap{width:min(1160px,93%);margin:auto}
+header{background:var(--navy);color:white}
+header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{min-height:58px;line-height:1.4;font-size:14px;font-weight:600}
+.brand{display:flex;align-items:center;gap:12px;color:#9ce4d9}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--serif);line-height:1.21;letter-spacing:-.022em}
+h1{font-size:clamp(30px,3.8vw,47px);margin:26px 0 8px}
+h2{font-size:clamp(24px,2.6vw,32px)}
+p{line-height:1.6}
+.main,.extra{border:1px solid var(--rule);background:white;margin:24px 0;border-radius:13px;overflow:hidden}
+.main{display:grid;grid-template-columns:1.03fr 1fr}
+figure{background:linear-gradient(170deg,#f0f8f7,#fafdfc);display:flex;flex-direction:column;justify-content:center;padding:23px 23px 18px;border-right:1px solid var(--rule)}
+.math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums}
+sub,sup{line-height:0;font-size:69%}
+.eq{font-family:Georgia,"Times New Roman",serif;font-size:clamp(21px,2.1vw,26px);font-variant-numeric:lining-nums}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.035em;color:var(--teal)}
+.legend{display:flex;gap:12px 24px;font-size:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.key{display:inline-block;width:24px;vertical-align:middle;border-top:3px solid var(--teal);margin-right:7px}.key.dash{border-top:2px dashed #536d7f}
+.small{font-size:14px;color:var(--muted)}
+figcaption{text-align:center}
+figcaption p{margin-top:7px}
+.controls{padding:25px 30px 22px}
+button,input{font:inherit;cursor:pointer}
+input[type=range]{padding:0;margin:6px 0 0;width:100%;accent-color:var(--teal);height:24px}
+button{color:var(--navy);border:1px solid var(--rule);background:white;border-radius:6px;padding:6px 11px;font-size:14px;font-weight:550;line-height:1.4}
+button:hover{background:var(--soft);border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.reset{color:var(--teal);border:none;padding:5px;font-size:14px}
+label{font-weight:600}
+output,.number{font-variant-numeric:tabular-nums;white-space:nowrap}
+output{font-size:21px;font-weight:600;color:var(--teal)}
+.slider{margin-top:16px}
+.preset{display:flex;gap:8px;flex-wrap:wrap}
+.preset button{flex:1;padding:5px 4px;min-width:62px}
+.info{padding:12px 14px;color:var(--navy);background:var(--soft);border-left:3px solid var(--teal);margin-top:13px;font-size:15px;line-height:1.5}
+details{padding:17px 0;border-block:1px solid var(--rule);margin:18px 0}
+summary{font-weight:600;color:var(--teal);cursor:pointer}
+details p{margin-top:12px}
+details .eq{font-size:21px}
+.extra{padding:26px 30px}
+.extra>h2{margin:7px 0 14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:18px}
+footer{margin:22px 0 40px;line-height:1.65}
+@media(max-width:950px){
+  .controls{padding:21px 20px}.extra{padding:24px 20px}
+  .duo{grid-template-columns:1fr;gap:16px}
+  figure{padding:20px 12px}
+}
+@media(max-width:765px){
+  .main{grid-template-columns:1fr}figure{border-right:0;border-bottom:1px solid var(--rule)}
+  header .wrap{font-size:13px;min-height:52px}
+  h1{margin-top:17px}body,body:lang(en){font-size:16px}
+  .main,.extra{margin:16px 0}
+  .controls{padding:13px 16px 17px}.slider{margin-top:10px}
+  .extra{padding:21px 16px}.brand{gap:7px}
+}
+@media(max-width:490px){.labtag{display:none}}
+@media(max-width:420px){
+  .eq{font-size:19px}label{font-size:15px}output{font-size:17px}
+  .legend{font-size:12px;gap:7px}.small{font-size:13px}
+  .main .eq{font-size:18px}
+  .preset{gap:4px}
+  button{font-size:13px}
+  .row{gap:6px}
+}
+:root{--blue:#2e73ac;--amber:#c66319;--green:#1f785a}
+.wrap{width:min(1100px,92%)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+nav a,footer a{color:var(--teal);font-size:14px;line-height:1.4;text-decoration:none;font-weight:600}
+nav a{border-bottom:1px solid var(--teal);padding:5px 7px 6px}
+nav a:hover{background:#def0ec}
+h1,h2{letter-spacing:0}
+h2{font-size:clamp(22px,2.3vw,29px)}
+section{scroll-margin:12px}
+section .kicker{margin-bottom:9px}
+.controls,.main>*,.duo>*{min-width:0}
+.main>.controls{align-self:center}
+.duo{gap:17px}
+.duo figure{border:0;border-radius:8px;padding:18px 14px;text-align:center;background:var(--soft)}
+.duo figure{justify-content:space-between}
+.duo figcaption{font-size:15px}
+.duo figcaption .eq{display:block;color:var(--teal);margin:5px 0}
+.duo h3{margin:0;font-size:17px;line-height:1.3;font-weight:600}
+.duo svg{width:100%;margin:auto;display:block;max-height:260px}
+.duo .smallplot{max-height:180px}
+section>.small{margin-top:14px}
+svg text{font-family:inherit;fill:currentColor}
+svg{overflow:visible}
+svg .math{font-family:Georgia,serif}
+svg .arrow{fill:none;stroke:currentColor;stroke-width:1.3}
+svg .warm,.warm{fill:var(--amber);color:var(--amber)}
+svg .cold,.cold{fill:var(--blue);color:var(--blue)}
+svg .wash{fill:var(--blue);fill-opacity:.1;stroke:var(--blue);stroke-width:2}
+svg .wash2{fill:var(--amber);fill-opacity:.12;stroke:var(--amber);stroke-width:2}
+svg .outline{fill:none;stroke:var(--blue);stroke-width:1.8}
+.slider{margin-top:11px}
+.controls h2{margin:4px 0 18px}
+.labels{margin:0 0 12px}
+.rate{display:grid;align-items:center;grid-template-columns:33px 1fr 48px;gap:12px;margin-top:3px}
+.rate output{text-align:right;font-size:18px}
+.rate input{margin:0}
+.bars{margin:12px 0;color:var(--navy)}
+.bars h3{font-size:16px;margin:0 0 6px}
+.bar{display:grid;grid-template-columns:minmax(74px,auto) 1fr 55px;gap:6px;align-items:center;font-size:14px}
+.bar .value{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.bar .rail{height:22px;position:relative;background:linear-gradient(to right,transparent calc(50% - .6px),#7f969b 50%,transparent calc(50% + .6px))}
+.rail i{position:absolute;top:4px;height:14px;border-radius:2px}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap}
+.values{margin:16px 0 4px;border-top:1px solid var(--rule);padding-top:9px}
+.values .row{line-height:1.45;padding:4px 0}
+.values .number{font-size:20px;font-weight:600;color:var(--teal)}
+.values .em{padding-top:9px;margin-top:7px;border-top:1px solid var(--rule)}
+.values .em .number{font-size:23px}
+.chart{display:block;width:100%;max-height:350px;margin:0 auto}
+.chart text{font:13px -apple-system, BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+.trace{fill:none;stroke-width:2.6;stroke-linejoin:round}
+.tick{stroke:#b1c5c9;stroke-width:.8;stroke-dasharray:3 4}
+.key.bl{border-color:var(--blue)}.key.or{border-color:var(--amber)}
+#scalar .key.gr{border-color:var(--green)}
+.preset{margin:3px 0 10px}
+.preset button{padding:6px 3px;min-width:68px}
+.preset .radiation{min-width:95px}
+p.eq{color:var(--teal);font-size:clamp(19px,2vw,24px);margin:10px 0}
+.small+.eq{margin-top:16px}
+.mathline{font-family:"Times New Roman",serif;font-size:1.15em}
+svg .guide{stroke:#3d5267;stroke-width:1.1;stroke-dasharray:4 4}
+svg .focus{fill:transparent;cursor:crosshair}
+svg .focus:focus-visible{outline:2px solid var(--teal);outline-offset:-3px}
+.points{min-height:28px;font-size:14px;margin:8px auto 0;display:flex;justify-content:center;gap:5px 16px;flex-wrap:wrap;align-items:center;font-variant-numeric:tabular-nums}
+.points span{white-space:nowrap}
+.exercise p{margin:10px 0}
+.exercise details{border-top:0;padding:0 0 18px;margin:0 0 18px}
+.exercise details:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.exercise .eq{overflow-wrap:anywhere}
+@media(max-width:950px){.duo{grid-template-columns:repeat(2,minmax(0,1fr))}.duo figure{padding:14px 9px}}
+@media(max-width:760px){.duo{grid-template-columns:1fr}.wrap{width:94%}.bar{grid-template-columns:70px 1fr 48px}.main>.controls{padding:20px 15px}.bar .value{font-size:13px}.duo .smallplot{max-height:145px}.values .row{font-size:14px}.values .number{font-size:18px}.values .em .number{font-size:20px}nav{gap:4px}nav a{font-size:13px}.duo .chart{max-height:270px}}
+@media(max-width:370px){.extra,.main>.controls{padding:15px 12px}.bar{grid-template-columns:67px 1fr 45px}.points{font-size:13px}.preset button{font-size:12px}.preset .radiation{min-width:76px}.chart text{font-size:14px}.values .row{font-size:13px}.values .number{font-size:17px}.brand svg{display:none}}
+</style></head>
+<body id="top">
+<header><div class="wrap"><span class="brand"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 2L3.876 23H28.124Z"/><circle cx="16" cy="2" r="2" fill="currentColor"/></svg>BKL 猜想系统课程</span><span>第三讲 <span class="labtag"> · 互动实验</span></span></div></header>
+<main class="wrap">
+<h1>膨胀、剪切与 Hubble 归一化</h1>
+<nav aria-label="按节跳转">
+<a href="#decomp">3.1 分解</a>
+<a href="#shape">3.3 形状</a>
+<a href="#drive">3.7 曲率</a>
+<a href="#growth">3.8 剪切</a>
+<a href="#matter">3.10 物质</a>
+<a href="#scalar">3.11 标量场</a>
+<a href="#scale">3.12 归一化</a>
+<a href="#clock">3.13 时间</a>
+<a href="#kasner">3.18 Kasner 圆</a>
+<a href="#limit">3.20 渐近行为</a>
+<a href="#ex">3.22 练习</a>
+</nav>
+<section id="decomp" class="extra">
+<div class="kicker">3.1.1</div>
+<h2>为什么要把空间的演化分解成膨胀和剪切？</h2>
+<div class="duo">
+<figure><h3>只有整体收缩</h3>
+<svg viewBox="0 0 350 102" role="img" aria-label="正方形均匀缩小">
+<g class="wash"><rect x="23" y="19" width="64" height="64"/><rect x="153.5" y="29.5" width="43" height="43"/><rect x="285" y="41" width="20" height="20"/></g>
+<path class="arrow" d="M100 51 H136 l-6 -5 m6 5 l-6 5 M210 51 H255 l-6 -5 m6 5 l-6 5"/></svg>
+<figcaption>大小改变，但形状保持相似</figcaption></figure>
+<figure><h3>整体收缩，同时发生剪切</h3>
+<svg viewBox="0 0 350 102" role="img" aria-label="正方形变成越来越细长的长方形">
+<g class="wash2"><rect x="28" y="24" width="54" height="54"/><rect x="136" y="40" width="78" height="22"/><rect x="249.5" y="48" width="91" height="6"/></g>
+<path class="arrow" d="M91 51 H127 l-6 -5 m6 5 l-6 5 M221 51 H242 l-6 -5 m6 5 l-6 5"/></svg>
+<figcaption>总体积减小，同时形状发生变化</figcaption></figure>
+</div>
+<p class="small">二维截面示意。Kasner 时空的各向异性收缩属于第二类。</p>
+</section>
+<section class="main" id="rates">
+<figure id="bars" aria-label="真实方向膨胀率、平均膨胀部分和剪切部分"></figure>
+<div class="controls">
+<div class="kicker">3.1.3 &nbsp; (3.1) – (3.3)</div>
+<h2>膨胀与剪切分解实验</h2>
+<p class="eq">H = (H₁ + H₂ + H₃) / 3<br>σᵢ = Hᵢ − H</p>
+<div id="inputs"></div>
+<div class="values">
+<div class="row"><span>平均膨胀率 H</span><span class="number" id="hm"></span></div>
+<div class="row"><span>剪切分量之和</span><span class="number" id="trace"></span></div></div>
+<div class="actions"><button id="iso">设置为各向同性膨胀</button><button id="initial" class="reset">↺ 恢复初值</button></div>
+<p class="info">任意改变三个膨胀率，剪切分量之和始终为零。这里只展示运动学分解，不额外施加 Einstein 真空约束。</p>
+</div>
+</section>
+<section class="extra" id="shape">
+<div class="kicker">3.3 &nbsp; (3.13)</div>
+<h2>整体体积与相对形状</h2>
+<p class="eq">hᵢⱼ = a² h̄ᵢⱼ, &nbsp; det h̄ = 1</p>
+<div class="duo">
+<figure><h3>整体体积部分</h3><svg class="smallplot" viewBox="0 0 140 97" role="img" aria-label="半径变化"><circle class="outline" cx="70" cy="48" r="43" stroke-dasharray="4 3"/><circle class="wash" cx="70" cy="48" r="23"/></svg><figcaption>只改变大小<span class="eq">ȧ / a = H</span></figcaption></figure>
+<figure><h3>相对形状部分</h3><svg class="smallplot" viewBox="0 0 140 97" role="img" aria-label="面积相同的圆与椭圆"><circle stroke="currentColor" fill="none" opacity=".55" stroke-dasharray="4 3" cx="70" cy="48" r="31"/><ellipse class="wash2" cx="70" cy="48" rx="54" ry="17.796296296296298"/></svg><figcaption>改变形状，面积不变<span class="eq">h̄<sup>−1</sup> ∂<sub>t</sub>h̄ = 2σ</span></figcaption></figure>
+</div>
+<p class="small">Hubble 参数控制总体积尺度的演化，而剪切张量控制去掉总体积之后的形状度规的演化。</p>
+</section>
+<section class="main" id="drive">
+<figure>
+<svg class="chart" viewBox="0 0 340 248" role="img" aria-label="里奇曲率与剪切源项">
+<g text-anchor="middle"><text x="170" y="16">方向 1、2、3 的 Ricci 曲率贡献</text>
+<text x="36" y="48">方向 1</text><text x="36" y="76">方向 2</text><text x="36" y="104">方向 3</text><text x="170" y="155">曲率源项 −S</text></g>
+<path d="M170 30 V114 M170 162 V234" stroke="currentColor" opacity=".5"/>
+<rect x="170" y="35" width="104" height="17" rx="2" class="cold"/><rect class="warm" x="118" y="63" width="52" height="17" rx="2"/><rect class="warm" x="118" y="91" width="52" height="17" rx="2"/>
+<path class="arrow" d="M170 117 V139 l-5 -7 m5 7 l5 -7"/>
+<rect class="warm" x="66" y="166" width="104" height="17" rx="2"/><rect class="cold" x="170" y="190" width="52" height="17" rx="2"/><rect class="cold" x="170" y="214" width="52" height="17" rx="2"/>
+<text x="280" y="48">2r</text><text x="110" y="76" text-anchor="end">−r</text><text x="110" y="104" text-anchor="end">−r</text><text x="58" y="179" text-anchor="end">−2r</text><text x="229" y="203">r</text><text x="229" y="227">r</text>
+</svg></figure>
+<div class="controls">
+<div class="kicker">3.7 &nbsp; (3.26)</div>
+<h2>无迹空间曲率对剪切的驱动</h2>
+<p class="eq">R = 2r − r − r = 0, &nbsp; r &gt; 0</p>
+<p class="eq">σ̇₁ + 3Hσ₁ = −2r<br>σ̇₂ + 3Hσ₂ = r<br>σ̇₃ + 3Hσ₃ = r</p>
+<p>即使空间标量曲率等于零，不同方向的 Ricci 曲率也可能显著不同，从而驱动剪切变化。</p>
+<p class="info">这个例子只是瞬时曲率源项的示意，并不是一个完整的 Einstein 精确解。</p>
+</div></section>
+<section class="main" id="growth">
+<figure><svg id="logchart" class="chart" viewBox="0 0 394 250" role="group" aria-label="收缩时的常用对数"></svg>
+<div class="legend"><span><i class="key bl"></i>log₁₀ |σᵢ|</span><span><i class="key or"></i>log₁₀ σ²</span></div>
+<div id="logchartValues" class="points"></div>
+<figcaption class="small">这个精确增长规律依赖于无空间 Ricci 无迹源项的条件。在 Bianchi IX 中，空间曲率不为零，不能直接假设 <span class="mathline">a³σ<sup>i</sup><sub>j</sub></span> 仍然是常数。</figcaption></figure>
+<div class="controls"><div class="kicker">3.8.1 &nbsp; (3.31) – (3.32)</div>
+<h2>为什么剪切标量按照 a⁻⁶ 演化？</h2>
+<p class="eq">σᵢ = Cᵢ / a³, &nbsp; σ² = C<sub>σ</sub> / a⁶</p>
+<p>剪切分量大小的常用对数与剪切标量的常用对数。</p>
+<p class="info">如果平均尺度因子减小到原来的百分之一，那么剪切分量的绝对值增大 10⁶ 倍，而剪切标量增大 10¹² 倍。</p></div>
+</section>
+<section class="main" id="matter">
+<figure>
+<svg class="chart" id="factorPlot" viewBox="0 0 394 263" role="img" aria-label="收缩时剪切项与物质项的增长倍数">
+<path class="arrow" d="M51 14V214H357"/>
+<g id="gridM"></g>
+<path d="M51 214L351 70" class="trace" stroke="var(--amber)" stroke-dasharray="8 3"/>
+<path id="mater" class="trace" stroke="var(--blue)"/>
+<path id="slideV" class="guide"/>
+<circle id="dotS" r="6" fill="var(--amber)"/><circle id="dotM" r="4.4" stroke="#fff" fill="var(--blue)"/>
+<text x="201" y="259" text-anchor="middle">平均尺度因子 a</text>
+</svg>
+<div class="legend"><span><i class="key or"></i>剪切 a⁻⁶</span><span><i class="key bl"></i>物质 a⁻³⁽¹⁺ʷ⁾</span></div>
+<figcaption class="small">假设初始平均尺度因子为 1，初始物质项与剪切项相等。</figcaption>
+</figure>
+<div class="controls">
+<div class="kicker">3.10.5 &nbsp; (3.42)</div>
+<h2>物质与剪切的竞争</h2>
+<div class="slider">
+<div class="row"><label for="w">状态方程 w</label><output id="wValue" for="w"></output></div>
+<input type="range" id="w" min="0" max="1.5" step="0.01" value="0">
+<div class="preset">
+<button id="dust">尘埃</button><button class="radiation" id="radiation">辐射</button><button id="stiff">刚性流体</button>
+</div></div>
+<div class="slider">
+<div class="row"><label for="s">收缩程度 −log₁₀ a</label><output for="s" id="sValue"></output></div>
+<input type="range" id="s" min="0" max="3" step=".05" value="3">
+</div>
+<div class="values">
+<div class="row"><span>物质项增长倍数</span><span class="number" id="mg"></span></div>
+<div class="row"><span>剪切项增长倍数</span><span class="number" id="sg"></span></div>
+<div class="row em"><span>物质项 / 剪切项</span><span class="number" id="ratio"></span></div></div>
+<p class="info" aria-live="polite" id="compare"></p>
+</div>
+</section>
+<section class="main" id="scalar">
+<figure>
+<svg class="chart" viewBox="0 0 340 270" role="img" aria-label="真空圆、全正指数区域与广义 Kasner 圆">
+<g transform="translate(170 135)">
+<circle r="105" fill="none" stroke="var(--muted)" stroke-width="1.7" stroke-dasharray="6 4"/>
+<path d="M0 -105 L-90.932667 52.5 L90.932667 52.5 Z" fill="var(--green)" fill-opacity=".09" stroke="var(--green)" stroke-width="1.5"/>
+<circle r="77.87" id="ring" stroke="var(--blue)" stroke-width="3" fill="var(--blue)" fill-opacity=".08"/>
+<circle r="3.5" fill="var(--navy)"/>
+</g></svg>
+<div class="legend"><span><i class="key dash"></i>真空 Kasner 圆</span><span><i class="key gr"></i>全正指数区域</span><span><i class="key bl"></i>广义 Kasner 圆</span></div>
+<figcaption class="small">标量场增大，圆逐渐向内收缩。</figcaption>
+</figure>
+<div class="controls">
+<div class="kicker">3.11.3 &nbsp; (3.44)</div>
+<h2>标量场对 Kasner 圆的改变</h2>
+<p class="eq">∑ pᵢ = 1 &nbsp;&nbsp; ∑ pᵢ² + A² = 1<br>r<sub>A</sub> = √(2/3 − A²)</p>
+<div class="slider">
+<div class="row"><label for="a2">A²</label><output for="a2" id="a2value"></output></div>
+<input type="range" id="a2" min="0" max="0.6666666666666666" step=".001" value=".3">
+<div class="preset">
+<button id="vac">0</button><button id="tangent">1/2</button><button id="center">2/3</button>
+</div>
+</div>
+<div class="values">
+<div class="row"><span>Kasner 圆半径</span><span class="number" id="rad"></span></div>
+<div class="row"><span>单个指数的最小可能值</span><span class="number" id="smallest"></span></div>
+</div>
+<p class="info" aria-live="polite" id="positivity"></p>
+</div>
+</section>
+<section class="extra" id="scale">
+<div class="kicker">3.12.2 &nbsp; (3.47)</div>
+<h2>为什么需要 Hubble 归一化？</h2>
+<p class="eq">(p₁, p₂, p₃) = (−1/3, 2/3, 2/3) &nbsp;&nbsp; Σᵢ = σᵢ / H = 3pᵢ − 1</p>
+<div class="duo">
+<figure>
+<h3>归一化之前</h3>
+<svg class="chart" id="before" viewBox="0 0 394 250" role="group" aria-label="原始几何量"></svg>
+<div class="legend"><span><i class="key bl"></i>H = σ₂ = σ₃</span><span><i class="key or"></i>σ₁</span></div>
+<div class="points" id="beforeValues"></div>
+<figcaption class="small">固有时间 t 趋于零时，原始几何量不断发散。</figcaption>
+</figure>
+<figure>
+<h3>归一化之后</h3>
+<svg class="chart" id="after" viewBox="0 0 394 250" role="group" aria-label="归一化剪切"></svg>
+<div class="legend"><span><i class="key bl"></i>Σ₂ = Σ₃</span><span><i class="key or"></i>Σ₁</span></div>
+<div class="points" id="afterValues"></div>
+<figcaption class="small">归一化后的演化模式始终保持不变。</figcaption>
+</figure>
+</div>
+</section>
+<section class="main" id="clock">
+<figure>
+<svg class="chart" id="times" viewBox="0 0 394 219" role="img" aria-label="固有时间和 Hubble 时间">
+<path class="arrow" d="M20 53H374M20 160H374"/>
+<path d="M351 107H43l8 -5m-8 5l8 5" stroke="var(--amber)" stroke-width="2.1" fill="none"/>
+<g text-anchor="middle"><text x="197" y="15" class="cold">固有时间 t（对数排列）</text>
+<text x="197" y="96" class="warm">趋向过去奇点</text>
+<text x="197" y="207" class="warm">Hubble 时间 τ (t₀ = 1)</text></g></svg>
+</figure>
+<div class="controls">
+<div class="kicker">3.13.1 &nbsp; (3.48) – (3.50)</div>
+<h2>为什么还需要改变时间变量？</h2>
+<p class="eq">dτ / dt = H<br>τ = log (a(t) / a(t₀))</p>
+<p>对于 Kasner 解，</p><p class="eq">τ = (1/3) log (t / t₀)<br>t ↘ 0 &nbsp; ⟹ &nbsp; τ → −∞</p>
+<p class="info">对于一般非齐次时空，H = H(t,x)，所以这种时间参数需要沿每一条共动世界线分别定义。</p>
+</div></section>
+<section class="extra" id="kasner">
+<div class="kicker">3.18.1 &nbsp; (3.62) – (3.63)</div>
+<h2>为什么 Kasner 圆在归一化变量中恰好是单位圆？</h2>
+<div class="duo">
+<figure><h3>第一讲 · Kasner 指数空间</h3>
+<svg viewBox="0 0 160 157" role="img" aria-label="指数平面中的 Kasner 圆">
+<circle cx="80" cy="79" r="54" class="outline"/><path d="M80 25 L33.235 106 L126.765 106 Z" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="4 3" fill="none"/>
+<circle cx="80" cy="79" r="3.5" fill="currentColor"/><g class="warm"><circle cx="80" cy="25" r="4"/><circle cx="33.235" cy="106" r="4"/><circle cx="126.765" cy="106" r="4"/></g>
+<g font-size="10"><text x="80" y="15" text-anchor="middle">T₁</text><text x="24" y="122">T₂</text><text x="128" y="122">T₃</text><text x="80" y="72" text-anchor="middle">C</text></g></svg>
+<figcaption>半径 √(2/3)<span class="eq">∑ pᵢ = ∑ pᵢ² = 1</span></figcaption></figure>
+<figure><h3>第三讲 · 归一化剪切空间</h3>
+<svg viewBox="0 0 160 157" role="img" aria-label="归一化剪切平面中的单位圆">
+<path d="M9 79 H151 M80 143 V12" stroke="currentColor" stroke-opacity=".45"/><circle cx="80" cy="79" r="54" class="outline"/>
+<circle cx="80" cy="79" r="3.5" fill="currentColor"/><g class="warm"><circle cx="26" cy="79" r="4"/><circle cx="107" cy="32.235" r="4"/><circle cx="107" cy="125.765" r="4"/></g>
+<g font-size="10"><text x="23" y="68" text-anchor="end">T₁</text><text x="113" y="27">T₂</text><text x="113" y="140">T₃</text><text x="142" y="72">Σ₊</text><text x="85" y="12">Σ₋</text></g></svg>
+<figcaption>半径 1<span class="eq">Σ₊² + Σ₋² = 1</span></figcaption></figure></div>
+<p class="small">两个圆描述的是完全相同的真空 Kasner 解集合，只是选择了不同的坐标表示。</p>
+</section>
+<section class="extra" id="limit">
+<div class="kicker">3.20.3</div>
+<h2>这个条件性结论意味着什么？</h2>
+<div class="duo">
+<figure><h3>趋于固定 Kasner 状态</h3>
+<svg viewBox="0 0 160 155" role="img" aria-label="收敛示意"><circle cx="80" cy="78" r="53" class="outline"/><path d="M18 141 Q124 146 103 98 T113 37" stroke="var(--green)" stroke-width="2.5" fill="none"/><circle cx="113" cy="37" r="5.5" fill="var(--green)"/></svg>
+<figcaption>长期曲率贡献可积<span class="eq">Σ(s) → Σ<sub>∞</sub></span></figcaption></figure>
+<figure><h3>反复 Kasner 跃迁</h3>
+<svg viewBox="0 0 160 155" role="img" aria-label="跃迁示意"><circle cx="80" cy="78" r="53" class="outline"/><path d="M133 78 L50 34 L55 125 L122 46 L29 91" stroke="var(--amber)" stroke-width="2.5" stroke-linejoin="round" fill="none"/><g class="warm"><circle cx="133" cy="78" r="3.5"/><circle cx="50" cy="34" r="3.5"/><circle cx="55" cy="125" r="3.5"/><circle cx="122" cy="46" r="3.5"/><circle cx="29" cy="91" r="3.5"/></g></svg>
+<figcaption>曲率贡献反复激活<span class="eq">K₁ → K₂ → K₃ → ···</span></figcaption></figure>
+</div>
+<p class="small">这两个图只是两种渐近动力学模式的示意，并不代表任意不满足可积性条件的解都一定发生无限次振荡。</p>
+</section>
+<section class="extra exercise" id="ex">
+<div class="kicker">3.22</div>
+<h2>思考题与计算练习</h2>
+<p><strong>练习一</strong></p>
+<p>对于 Kasner 指数 (p₁, p₂, p₃) = (−2/7, 3/7, 6/7)，计算 Hᵢ, H, σᵢ, σ², Σᵢ, Σ₊, Σ₋，并验证归一化剪切变量位于单位 Kasner 圆上。</p>
+<details><summary>查看完整解答</summary>
+<p>由定义，</p>
+<p class="eq">Hᵢ = pᵢ / t, &nbsp; H = 1 / (3t)</p>
+<p>所以</p>
+<p class="eq">(σ₁, σ₂, σ₃) = (−13, 2, 11) / (21t)</p>
+<p>因此</p>
+<p class="eq">σ² = (169 + 4 + 121) / (882t²) = 1 / (3t²)</p>
+<p>归一化剪切为</p>
+<p class="eq">(Σ₁, Σ₂, Σ₃) = (−13, 2, 11) / 7</p>
+<p>所以</p>
+<p class="eq">Σ₊ = 13 / 14, &nbsp; Σ₋ = −9 / (14√3)</p>
+<p>验证</p>
+<p class="eq">Σ₊² + Σ₋² = 169 / 196 + 27 / 196 = 1</p></details>
+<p><strong>练习二</strong></p>
+<p>证明在无空间曲率的 Bianchi I 理想流体模型中，若初始剪切不为零，且 w = 1/3，则物质项与剪切项之比按照 a² 衰减。</p>
+<details><summary>查看解答</summary>
+<p>辐射满足</p><p class="eq">ρ ∝ a⁻⁴</p>
+<p>而剪切标量满足</p><p class="eq">σ² ∝ a⁻⁶</p>
+<p>因此</p><p class="eq">8πGρ / σ² ∝ a⁻⁴ / a⁻⁶ = a² → 0</p>
+</details>
+<p><strong>练习三</strong></p>
+<p>假设某一时刻 <span class="mathline"><sup>(3)</sup>R<sup>i</sup><sub>j</sub> = diag(4, −1, −3)</span>，计算空间标量曲率和无迹 Ricci 张量，并说明标量曲率为零是否意味着剪切没有曲率源项。</p>
+<details><summary>查看解答</summary>
+<p>首先，</p><p class="eq"><sup>(3)</sup>R = 4 − 1 − 3 = 0</p>
+<p>因此</p><p class="eq"><sup>(3)</sup>S<sup>i</sup><sub>j</sub> = diag(4, −1, −3)</p>
+<p>剪切传播方程的曲率源项为</p>
+<p class="eq">−<sup>(3)</sup>S<sup>i</sup><sub>j</sub> = diag(−4, 1, 3)</p>
+<p>所以即使标量曲率等于零，完整的 Ricci 张量仍然能够驱动剪切发生变化。</p></details>
+</section>
+<footer><a href="#top">↑ 返回顶部</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const say=(id,t)=>$(id).textContent=t;
+const fmt=(n,d=2)=>(Math.abs(n)<1e-11?0:n).toFixed(d).replace('-','−');
+function attr(node,ms){for(const [k,val] of Object.entries(ms))node.setAttribute(k,val);return node}
+function svg(parent,name,ms,t=''){const el=attr(document.createElementNS('http://www.w3.org/2000/svg',name),ms);el.textContent=t;parent.append(el);return el}
+function child(parent,name,ms,t=''){const el=attr(document.createElement(name),ms);el.textContent=t;parent.append(el);return el}
+function label(plot,x,y,t,a='middle'){return svg(plot,'text',{x,y,'text-anchor':a},t)}
+const initial=[6,3,-3],labels=['H₁','H₂','H₃'];
+const axes=initial.map((v,i)=>{
+ const box=child($('inputs'),'div',{class:'rate'}),id='h'+(i+1);
+ child(box,'label',{for:id},labels[i]);
+ const a=child(box,'input',{id,type:'range',min:-6,max:6,step:0.5,value:v});
+ child(box,'output',{id:'o'+i,for:id},v);
+ a.oninput=drawRates;return a
+});
+const groups=['真实方向膨胀率','平均膨胀部分','剪切部分'].map((title,j)=>{
+ const box=child($('bars'),'div',{class:'bars'});child(box,'h3',{},title);
+ return [1,2,3].map(i=>{
+  const row=child(box,'div',{class:'bar'});child(row,'span',{},'方向 '+i);
+  const bar=child(child(row,'span',{class:'rail'}),'i',{});
+  const val=child(row,'span',{class:'value'});
+  bar.style.background=['var(--blue)','#71889f','var(--amber)'][j];
+  return v=>{bar.style.left=(50+Math.min(0,1200*v/230))+'%';bar.style.width=1200*Math.abs(v)/230+'%';val.textContent=fmt(v)}
+ })
+});
+function drawRates(){
+ const rates=axes.map((e,i)=>{say('o'+i,fmt(+e.value,1));return +e.value});
+ const mean=rates.reduce((x,y)=>x+y)/3,dev=rates.map(v=>v-mean);
+ [rates,rates.map(()=>mean),dev].forEach((v,j)=>v.forEach((a,i)=>groups[j][i](a)));
+ say('hm',fmt(mean,3));say('trace',fmt(dev.reduce((x,y)=>x+y),0))
+}
+$('iso').onclick=()=>{axes.forEach(e=>e.value=3);drawRates()};
+$('initial').onclick=()=>{axes.forEach((e,i)=>e.value=initial[i]);drawRates()};drawRates();
+const supers=n=>String(n).split('').map(x=>x==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(x)]).join('');
+function power(id,exp,dp){
+ const p=Math.pow(10,exp),parts=p.toExponential(dp).split('e');
+ $(id).dataset.value=p;say(id,parts[0]+' × 10'+supers(+parts[1]))
+}
+for(let i=0;i<=24;i+=6){
+ const y=214-8*i;
+ svg($('gridM'),'path',{d:'M51 '+y+'H351',class:'tick'});
+ label($('gridM'),43,y+4,'10'+supers(i),'end')
+}
+for(let i=0;i<4;i++)label($('gridM'),51+100*i,234,String(Math.pow(10,-i)));
+let w=0;
+function drawMatter(){
+ const s=+$('s').value,mat=3*(1+w)*s,shr=6*s,x=51+100*s;
+ const preset=w===1/3?'1/3':fmt(w);say('wValue',preset);say('sValue',fmt(s));$('w').setAttribute('aria-valuetext',preset);
+ attr($('mater'),{d:'M51 214L351 '+(214-72*(1+w))});
+ attr($('slideV'),{d:'M'+x+' 14V214'});
+ attr($('dotS'),{cx:x,cy:214-8*shr});attr($('dotM'),{cx:x,cy:214-8*mat});
+ power('mg',mat,2);power('sg',shr,2);power('ratio',mat-shr,3);
+ say('compare',w<1?'剪切的增长速度超过物质。':w===1?'两者具有完全相同的增长速度。':'物质的增长速度超过剪切。');
+ presets.forEach(([id,val])=>$(id).setAttribute('aria-pressed',w===val))
+}
+const presets=[ ['dust',0],['radiation',1/3],['stiff',1] ];
+presets.forEach(([id,val])=>$(id).onclick=()=>{w=val;$('w').value=w;drawMatter()});
+$('w').oninput=()=>{w=+$('w').value;drawMatter()};$('s').oninput=drawMatter;drawMatter();
+const limits=[ ['vac',0],['tangent',.5],['center',2/3] ];
+function drawCircle(v){
+ const r=Math.sqrt(Math.max(0,2/3-v)),p=1/3-r*Math.sqrt(2/3),value=v===2/3?'2/3':fmt(v,3);
+ say('a2value',value);say('rad',fmt(r,4));say('smallest',fmt(p,4));
+ $('a2').setAttribute('aria-valuetext',value);$('ring').setAttribute('r',105*Math.sqrt(Math.max(0,1-1.5*v)));
+ say('positivity',v===0?'真空状态下，除 Taub 点外，必然一负两正。':v<.5?'存在三个指数均为正的广义 Kasner 状态，但仍有含负指数的状态。':v===.5?'广义 Kasner 圆与全非负指数三角形内切。':'所有广义 Kasner 指数均为正。');
+ limits.forEach(([id,val])=>$(id).setAttribute('aria-pressed',val===v))
+}
+limits.forEach(([id,v])=>$(id).onclick=()=>{$('a2').value=v;drawCircle(v)});
+$('a2').oninput=()=>drawCircle(+$('a2').value);drawCircle(.3);
+const logData=[0,.5,1,1.5,2,2.5,3].map(n=>[n,3*n,6*n]);
+const times=[1,.5,.2,.1,.05,.01];
+const proper=times.map(t=>[t,+((1/3)/t).toFixed(6),+((-2/3)/t).toFixed(6)]);
+const normalized=times.map(t=>[t,1,-2]);
+const charts={};
+function updateSet(name,n){
+ if(name==='logchart'){charts.logchart(n);return}
+ charts.before(n);charts.after(n)
+}
+function graph(name,rows,keys,ticks,xTitle){
+ const el=$(name),w=316,x0=44,top=18,bottom=193;
+ const x=i=>x0+w*i/(rows.length-1),y=v=>bottom-(v-ticks[0])*(bottom-top)/(ticks[ticks.length-1]-ticks[0]);
+ for(const t of ticks){
+  svg(el,'path',{d:'M44 '+y(t)+'H360',class:'tick'});label(el,36,y(t)+4,String(t).replace('-','−'),'end')
+ }
+ svg(el,'path',{d:'M44 15V193H360',class:'arrow'});
+ rows.forEach((r,i)=>label(el,x(i),214,r[0]));
+ label(el,202,240,xTitle);
+ const guide=svg(el,'line',{y1:15,y2:193,class:'guide'});
+ const dots=[1,2].map((j)=>{
+  const color=j===1?'var(--blue)':'var(--amber)';
+  svg(el,'polyline',{points:rows.map((r,i)=>x(i)+','+y(r[j])).join(' '),stroke:color,class:'trace'});
+  return rows.map((r,i)=>svg(el,'circle',{cx:x(i),cy:y(r[j]),r:3,fill:color}))
+ });
+ charts[name]=n=>{
+  const now=$(name+'Values');now.replaceChildren();
+  attr(guide,{x1:x(n),x2:x(n)});
+  rows[n].forEach((v,j)=>child(now,'span',{class:j===1?'cold':j===2?'warm':''},keys[j]+' = '+String(v).replace('-','−')));
+  dots.forEach(group=>group.forEach((dot,i)=>attr(dot,{r:i===n?5.4:3})))
+ };
+ rows.forEach((r,i)=>{
+  const p=svg(el,'rect',{class:'focus',x:x(i)-w/(rows.length-1)/2,y:14,width:w/(rows.length-1),height:182,tabindex:0,role:'button','aria-label':r.map((v,j)=>keys[j]+' = '+v).join(', ')});
+  p.onfocus=p.onpointerenter=p.onclick=()=>updateSet(name,i);
+  p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();updateSet(name,i)}}
+ })
+}
+graph('logchart',logData,['−log₁₀ a','log₁₀ |σᵢ|','log₁₀ σ²'],[0,5,10,15,20],'收缩程度 −log₁₀ a');
+graph('before',proper,['t','H = σ₂ = σ₃','σ₁'],[-80,-40,0,40,80],'固有时间 t');
+graph('after',normalized,['t','Σ₂ = Σ₃','Σ₁'],[-4,-2,0,2],'固有时间 t');
+updateSet('logchart',4);updateSet('before',5);
+for(let i=0;i<5;i++){
+ const x=43+77*i,t=Math.pow(10,i-4),el=$('times');
+ label(el,x,41,[.0001,.001,.01,.1,1][i]);label(el,x,180,i===4?'0':fmt(Math.log(t)/3));
+ svg(el,'circle',{cx:x,cy:53,r:4,class:'cold'});svg(el,'circle',{cx:x,cy:160,r:4,class:'warm'});
+ svg(el,'line',{x1:x,y1:62,x2:x,y2:150,class:'tick'})
+}
+</script></body></html>

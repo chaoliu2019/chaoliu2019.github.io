@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>广义卡斯纳指数 · 第二讲互动实验</title>
+<style>
+:root{--navy:#102F48;--teal:#007A75;--orange:#B45321;--soft:#EFF7F6;--rule:#cadbdc;--muted:#506976;--serif:"Iowan Old Style","Palatino Linotype","Songti SC",Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:#f8faf9;color:var(--navy);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+body:lang(en){font-size:17px}
+.wrap{width:min(1160px,93%);margin:auto}
+header{background:var(--navy);color:white}
+header .wrap,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{min-height:58px;line-height:1.4;font-size:14px;font-weight:600}
+.brand{display:flex;align-items:center;gap:12px;color:#9ce4d9}
+h1,h2,p,figure{margin:0}
+h1,h2{font-family:var(--serif);line-height:1.21;letter-spacing:-.022em}
+h1{font-size:clamp(30px,3.8vw,47px);margin:26px 0 8px}
+h2{font-size:clamp(24px,2.6vw,32px)}
+p{line-height:1.6}.lead{color:var(--muted);max-width:970px}
+.main,.extra{border:1px solid var(--rule);background:white;margin:24px 0;border-radius:13px;overflow:hidden}
+.main{display:grid;grid-template-columns:1.03fr 1fr}
+figure{background:linear-gradient(170deg,#f0f8f7,#fafdfc);display:flex;flex-direction:column;justify-content:center;padding:23px 23px 18px;border-right:1px solid var(--rule)}
+.math{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:lining-nums}
+sub,sup{line-height:0;font-size:69%}
+.eq{font-family:Georgia,"Times New Roman",serif;font-size:clamp(21px,2.1vw,26px);font-variant-numeric:lining-nums}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.035em;color:var(--teal)}
+.plot{width:100%;display:block;max-height:442px;touch-action:pan-y;user-select:none}
+.plot circle,.plot line,.plot polygon{vector-effect:non-scaling-stroke}
+#orbit{cursor:crosshair}
+#handle{cursor:grab;touch-action:none}
+.plot text{fill:var(--navy);font:700 17px var(--serif)}
+.legend{display:flex;gap:12px 24px;font-size:14px;flex-wrap:wrap;align-items:center;justify-content:center}
+.key{display:inline-block;width:24px;vertical-align:middle;border-top:3px solid var(--teal);margin-right:7px}.key.dash{border-top:2px dashed #536d7f}
+.small{font-size:14px;color:var(--muted)}
+figcaption{text-align:center}
+figcaption p{margin-top:7px}
+.controls{padding:25px 30px 22px}
+button,input{font:inherit;cursor:pointer}
+input[type=range]{padding:0;margin:6px 0 0;width:100%;accent-color:var(--teal);height:24px}
+button{color:var(--navy);border:1px solid var(--rule);background:white;border-radius:6px;padding:6px 11px;font-size:14px;font-weight:550;line-height:1.4}
+button:hover{background:var(--soft);border-color:var(--teal)}button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.reset{color:var(--teal);border:none;padding:5px;font-size:14px}
+label{font-weight:600}
+output,.number{font-variant-numeric:tabular-nums;white-space:nowrap}
+output{font-size:21px;font-weight:600;color:var(--teal)}
+.slider{margin-top:16px}
+.preset{display:flex;gap:8px;flex-wrap:wrap}
+.preset button{flex:1;padding:5px 4px;min-width:62px}
+.results{display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 14px;border-top:1px solid var(--rule);gap:8px;padding-top:13px}
+.cell{padding:8px 1px;text-align:center;background:var(--soft);border-radius:6px}
+.cell .math{font-size:19px;font-style:italic}
+.cell .number{display:block;color:var(--teal);font-size:clamp(18px,2.25vw,26px);font-weight:600}
+.cell.minus{background:#fdf1e9}.cell.minus .number{color:var(--orange)}
+.sum{font-size:15px;padding:3px 1px}
+.sum .math{font-size:19px}
+.sum .number{font-size:17px;font-weight:600}
+.info{padding:12px 14px;color:var(--navy);background:var(--soft);border-left:3px solid var(--teal);margin-top:13px;font-size:15px;line-height:1.5}
+details{padding:17px 0;border-block:1px solid var(--rule);margin:18px 0}
+summary{font-weight:600;color:var(--teal);cursor:pointer}
+details p{margin-top:12px}
+details .eq{font-size:21px}
+.extra{padding:26px 30px}
+.extra>h2{margin:7px 0 14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:18px}
+.law{margin:12px 0;color:var(--teal);font-size:24px}
+.compare{border-left:1px solid var(--rule);padding-left:26px}
+.compare .row{margin-bottom:8px}
+.compare .row button{flex:1;padding:8px}
+table{width:100%;margin-top:10px;font-size:15px;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{padding:6px 3px;text-align:right;border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left;width:25%}
+tbody tr:last-child{color:var(--orange);font-weight:600}
+tbody th{font:italic 18px var(--serif)}
+footer{margin:22px 0 40px;line-height:1.65}
+@media(max-width:950px){
+  .controls{padding:21px 20px}.extra{padding:24px 20px}
+  .duo{grid-template-columns:1fr;gap:16px}.compare{padding-left:0;border:none}
+  figure{padding:20px 12px}
+}
+@media(max-width:765px){
+  .main{grid-template-columns:1fr}figure{border-right:0;border-bottom:1px solid var(--rule)}
+  .plot{max-height:350px}
+  header .wrap{font-size:13px;min-height:52px}
+  h1{margin-top:17px}body,body:lang(en){font-size:16px}
+  .main,.extra{margin:16px 0}
+  .controls{padding:13px 16px 17px}.slider{margin-top:10px}
+  .extra{padding:21px 16px}.brand{gap:7px}
+}
+@media(max-width:490px){.labtag{display:none}}
+@media(max-width:420px){
+  .eq{font-size:19px}label{font-size:15px}output{font-size:17px}
+  .legend{font-size:12px;gap:7px}.small{font-size:13px}
+  .main .eq{font-size:18px}
+  .cell .number{font-size:17px}.results{gap:4px}
+  .preset{gap:4px}
+  table{font-size:13px}tbody th{font-size:15px}
+  button{font-size:13px}.sum{font-size:13px}
+  .row{gap:6px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand"><svg width="28" height="28" viewBox="0 0 32 32" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M16 2L3.876 23H28.124Z"/><circle cx="16" cy="2" r="2" fill="currentColor"/></svg>BKL 猜想 · 第二讲</span><span><span class="labtag">互动实验 &nbsp;</span> 2.18 – 2.19</span></div></header>
+<main class="wrap">
+<h1>曲率怎样改变卡斯纳圆？</h1>
+<p class="lead">先固定角度，改变归一化空间标量曲率。再固定曲率，转动圆上的点。哪一个操作会改变指数的平方和？</p>
+<section class="main">
+<figure>
+<div class="row"><span class="kicker">指数平面</span><span class="eq">p₁ + p₂ + p₃ = 1</span></div>
+<svg class="plot" id="plot" viewBox="0 0 500 448" role="img" aria-labelledby="diagramTitle diagramDesc">
+<title id="diagramTitle">指数平面上的卡斯纳圆与当前约束圆</title>
+<desc id="diagramDesc">虚线为第一讲的卡斯纳圆。实线半径随归一化标量曲率变化。</desc>
+<defs><pattern id="dots" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#a3c4c5" opacity=".52"/></pattern></defs>
+<rect x="0" y="6" width="500" height="436" fill="url(#dots)"/>
+<g transform="translate(250 224)">
+<g fill="none" stroke="#bad0d0" stroke-width="1" stroke-dasharray="3 4">
+<line x1="0" y1="-206" x2="0" y2="206"/>
+<line x1="0" y1="-206" x2="0" y2="206" transform="rotate(60)"/>
+<line x1="0" y1="-206" x2="0" y2="206" transform="rotate(120)"/>
+</g>
+<polygon points="0,-136 -117.77945,68 117.77945,68" fill="#bee1dc" fill-opacity=".35" stroke="#76a6a8" stroke-width="1.5"/>
+<circle id="orbit" r="136" fill="#007A75" fill-opacity=".045" stroke="#007A75" stroke-width="3"/>
+<circle r="136" fill="none" stroke="#455e74" stroke-width="1.7" stroke-dasharray="6 5" pointer-events="none"/>
+<path id="arc" fill="none" stroke="#B45321" stroke-width="2"/>
+<line id="radius" x1="0" y1="0" x2="0" y2="136" stroke="#007A75" stroke-width="2"/>
+<g fill="#102f48" stroke="white" stroke-width="1.6">
+<circle cy="-136" r="5"/><circle cx="-117.77945" cy="68" r="5"/><circle cx="117.77945" cy="68" r="5"/><circle r="4"/>
+</g>
+<g stroke="#f4fbfa" stroke-width="6" paint-order="stroke" stroke-linejoin="round" text-anchor="middle" pointer-events="none">
+<text x="18" y="-149">T₁</text><text x="-136" y="91">T₂</text><text x="136" y="91">T₃</text><text id="centerLabel" x="-17" y="-10">C</text>
+</g>
+<g id="handle"><circle r="26" fill="transparent"/><circle r="10" fill="#B45321" stroke="white" stroke-width="3"/></g>
+</g>
+</svg>
+<figcaption><div class="legend"><span><i class="key dash"></i>第一讲 · 卡斯纳圆</span><span><i class="key"></i>当前约束圆</span></div>
+<p class="small">拖动橙色点改变角度。三角形内部和边界上的三个指数都非负。</p></figcaption>
+</figure>
+<div class="controls">
+<div class="row"><span class="kicker">约束方程 &nbsp; (2.35) – (2.36)</span><button class="reset" id="reset">↺ &nbsp;恢复初值</button></div>
+<div class="slider">
+<div class="row"><label for="rho">归一化标量曲率 <span class="math">ρ</span></label><output for="rho" id="rhoOut"></output></div>
+<input id="rho" type="range" min="-200" max="200" step="1" value="0">
+<div class="preset" id="curvature">
+<button data-n="-200">−2/3</button><button data-n="-100">−1/3</button><button data-n="0">0</button><button data-n="100">+1/3</button><button data-n="200">+2/3</button>
+</div>
+</div>
+<div class="slider">
+<div class="row"><label for="angle">圆周角 <span class="math">θ<sub>K</sub></span></label><output for="angle" id="angleOut"></output></div>
+<input id="angle" type="range" min="0" max="360" value="205" step="1">
+<div class="preset" id="angles">
+<button data-n="0">0°</button><button data-n="120">120°</button><button data-n="180">180°</button><button data-n="240">240°</button>
+</div>
+</div>
+<div class="results">
+<div class="cell"><span class="math">p₁</span><span class="number" id="p1"></span></div>
+<div class="cell"><span class="math">p₂</span><span class="number" id="p2"></span></div>
+<div class="cell"><span class="math">p₃</span><span class="number" id="p3"></span></div>
+</div>
+<div class="row sum"><span class="math">p₁ + p₂ + p₃</span><span class="number" id="sum"></span></div>
+<div class="row sum"><span class="math">p₁² + p₂² + p₃² = 1 + ρ</span><span class="number" id="sq"></span></div>
+<div class="row sum"><span>半径 &nbsp;<span class="math">r = √(2/3 + ρ)</span></span><span class="number" id="r"></span></div>
+<div class="info" id="observation" aria-live="polite"></div>
+</div>
+</section>
+<details>
+<summary>为什么是圆？从第一讲的角度公式推出坐标</summary>
+<p>在三维真空空间切片上，令 <span class="math">K = tr<sub>h</sub> k ≠ 0</span>，令 <span class="math">P = h⁻¹k / K</span>。它的三个实特征值组成向量 <span class="math">p = (p₁,p₂,p₃)</span>。定义 <span class="math">ρ = <sup>(3)</sup>R / K²</span>。由迹恒等式及哈密顿约束， <span class="math">∑ pᵢ = 1</span>， <span class="math">∑ pᵢ² = 1 + ρ</span>。</p>
+<p>从每个指数中减去三分之一，得到圆心 <span class="math">C = (1/3,1/3,1/3)</span>到点的位移。展开平方，得到</p>
+<p class="eq">r² = ∑ (pᵢ − 1/3)² = ∑ pᵢ² − (2/3) ∑ pᵢ + 1/3 = 2/3 + ρ.</p>
+<p>沿用第一讲式 (1.19) 的角度方向，零度朝向 T₁，逆时针转到 T₂ 和 T₃。把半径换成当前值即可。</p>
+<p class="eq">pᵢ = 1/3 + r √(2/3) cos(θ<sub>K</sub> − (i − 1) · 120°), &nbsp; i = 1, 2, 3.</p>
+<p>由半径平方非负，ρ 至少为 −2/3。滑块右端 +2/3 仅为显示范围。转动时保留原指标，不按数值重排。</p>
+</details>
+<section class="extra">
+<div class="kicker">演化方程 &nbsp; (2.38) – (2.39)</div>
+<h2>同一条圆，接下来的变化也相同吗？</h2>
+<div class="duo">
+<div>
+<p>固定上面的指数和曲率，在同一正交特征基中比较两种归一化空间里奇张量。记 <span class="math">ℛ = h⁻¹ <sup>(3)</sup>Ric / K²</span>，则 <span class="math">tr ℛ = ρ</span>。</p>
+<p class="eq law">dP/ds = ℛ − ρP</p>
+<p class="math">A &nbsp; ℛ = ρP<br>B &nbsp; ℛ = ρP + diag(0.2, −0.2, 0)</p>
+<p class="small">沿共动世界线取 s = −log(V/V₀)，其中 V 是局部体积密度。表中给出这一瞬间各矩阵的对角元。</p>
+</div>
+<div class="compare">
+<div class="row"><button id="a" aria-pressed="true">A · 按比例</button><button id="b" aria-pressed="false">B · 增加无迹项</button></div>
+<table><thead><tr><th>方向</th><th>1</th><th>2</th><th>3</th></tr></thead>
+<tbody><tr><th>ℛ</th><td></td><td></td><td></td></tr>
+<tr><th>ρP</th><td></td><td></td><td></td></tr>
+<tr><th>dP/ds</th><td></td><td></td><td></td></tr></tbody></table>
+<p class="info" id="motion" aria-live="polite"></p>
+</div>
+</div>
+</section>
+<footer class="small">本页展示逐点代数约束和瞬时演化。滑块没有推进时间。满足这些等式的点或张量未必对应某个指定时空的解。数值使用未舍入的指数计算，再显示四位小数。</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), rho=$('rho'), angle=$('angle'), plot=$('plot');
+const fmt=n=>(Math.abs(n)<0.00005?0:n).toFixed(4).replace('-','−');
+const vec=(r,t)=>[-r*Math.sin(t),-r*Math.cos(t)];
+let add=false;
+function update(){
+ const k=+rho.value, q=k/300, deg=+angle.value,t=deg*Math.PI/180;
+ const r=Math.sqrt((200+k)/300),rad=136*Math.sqrt(1+k/200);
+ const p=[0,1,2].map(i=>1/3+r*Math.sqrt(2/3)*Math.cos(t-i*2*Math.PI/3));
+ const [x,y]=vec(rad,t);
+ $('rhoOut').textContent=fmt(q);rho.setAttribute('aria-valuetext',fmt(q));
+ $('angleOut').textContent=deg+'°';angle.setAttribute('aria-valuetext',deg+'°');
+ $('orbit').setAttribute('r',rad);$('radius').setAttribute('x2',x);$('radius').setAttribute('y2',y);
+ $('handle').setAttribute('transform','translate('+x+' '+y+')');
+ const [ax,ay]=vec(36,t);
+ $('arc').setAttribute('d',rad>42&&deg>0&&deg<360?'M0 -36 A36 36 0 '+(deg>180?1:0)+' 0 '+ax+' '+ay:'');
+ $('centerLabel').setAttribute('x',x<0?'18':'-18');
+ document.querySelectorAll('.preset button').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset.n===(btn.parentElement.id==='angles'?deg:k))));
+ p.forEach((v,i)=>{const el=$('p'+(i+1));el.textContent=fmt(v);el.parentElement.classList.toggle('minus',v<-.00005)});
+ $('sum').textContent=fmt(p.reduce((a,x)=>a+x,0));$('sq').textContent=fmt(p.reduce((a,x)=>a+x*x,0));$('r').textContent=fmt(r);
+ $('observation').textContent=k===-200?'半径为零，三个指数全是三分之一。此时改变角度也不会移动这个点。':
+ k===0?(deg%120===0?'正好到达陶布点。一个指数为一，另两个为零。':'两条圆重合。回到第一讲的卡斯纳条件，除了三个陶布点，圆上每一点都恰好有一个负指数。'):
+ k>0?'新圆位于卡斯纳圆外，平方和大于一。三角形内的点都达不到这个平方和。':
+ '新圆位于卡斯纳圆内，平方和小于一。试试把曲率调回零，观察半径怎样变化。';
+ const f=add?[.2,-.2,0]:[0,0,0],w=p.map(a=>q*a),R=w.map((a,i)=>a+f[i]);
+ document.querySelectorAll('tbody td').forEach((el,i)=>el.textContent=fmt([...R,...w,...f][i]));
+ $('a').setAttribute('aria-pressed',String(!add));$('b').setAttribute('aria-pressed',String(add));
+ $('motion').textContent='tr ℛ = '+fmt(R.reduce((a,x)=>a+x,0))+(add?'。新增的两项在迹中抵消，但张量导数不为零。即使 ρ 为零也一样。':'。两项完全相消，张量这一瞬间不变。保持滑块不动，切换到 B。');
+}
+document.querySelectorAll('.preset button').forEach(btn=>btn.onclick=()=>{(btn.parentElement.id==='angles'?angle:rho).value=btn.dataset.n;update()});
+rho.oninput=angle.oninput=update;
+$('a').onclick=()=>{add=false;update()};$('b').onclick=()=>{add=true;update()};
+$('reset').onclick=()=>{add=false;rho.value=0;angle.value=205;update()};
+function setAngle(e){
+ const svgPt=plot.createSVGPoint();svgPt.x=e.clientX;svgPt.y=e.clientY;
+ const pos=svgPt.matrixTransform(plot.getScreenCTM().inverse()),x=pos.x-250,y=pos.y-224;
+ if(Math.hypot(x,y)<9||+rho.value===-200)return;
+ angle.value=(Math.round(Math.atan2(-x,-y)*180/Math.PI)+360)%360;update();
+}
+plot.addEventListener('pointerdown',e=>{if(e.button===0){plot.setPointerCapture(e.pointerId);setAngle(e)}});
+plot.addEventListener('pointermove',e=>{if(plot.hasPointerCapture(e.pointerId))setAngle(e)});
+update();
+</script></body></html>
