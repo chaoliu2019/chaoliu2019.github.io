@@ -11,20 +11,31 @@ const bestChannel=hasFile?"native":hasBili?"bili":"read";
 let channel=bestChannel, selectedFile=null;
 const native=()=>channel==="native"||channel==="local";
 const newTab=$("online"), localFile=$("pick");
+const standalone=document.createElement("a");
+standalone.textContent=say("独立播放 ↗","Separate player ↗");
+standalone.rel="noopener";standalone.target="_blank";standalone.hidden=!hasBili;
+newTab.before(standalone);
 const biliTarget=(frame,embed)=>{
  const page=chapterAt(frame), split=source.parts===true;
  const t=startTime(frame-(split?chapters[page].f:0));
  const params=new URLSearchParams({t});
  if(split) params.set("p",String(page+1));
  if(!embed)return "https://www.bilibili.com/video/"+source.bvid+"/?"+params;
- params.set("bvid",source.bvid);
- params.set("autoplay","1"); params.set("danmaku","0");params.set("poster","1");
- return "https://player.bilibili.com/player.html?"+params;
+ const official=new URLSearchParams({isOutside:"true"});
+ if(source.aid)official.set("aid",source.aid);
+ official.set("bvid",source.bvid);
+ const cid=split?source.cids?.[page]:source.cid;
+ if(cid)official.set("cid",cid);
+ official.set("p",String(split?page+1:1));
+ official.set("t",String(t));
+ official.set("danmaku","0");
+ official.set("autoplay","1");
+ return "https://player.bilibili.com/player.html?"+official;
 };
 function setPart(chapter,frame){
  const a=$("part"),full=$("full");
  a.hidden=full.hidden=channel==="read";
- if(hasBili)newTab.href=biliTarget(frame,false);
+ if(hasBili){newTab.href=biliTarget(frame,false);standalone.href=biliTarget(frame,true);}
  if(channel==="bili"){
   a.href=biliTarget(chapter.f,false);full.href=biliTarget(0,false);
  }else if(native()){
@@ -58,7 +69,7 @@ function selectMedia(kind){
  });
  $("pickButton").textContent=channel==="local"?say("更换视频","Choose another MP4"):say("选择本地视频","Open local MP4");
  $("playerNote").textContent=channel==="bili"?
-  say("点章节或字幕从该处播放。页码和语言切换按最后点选的位置定位。","Select a chapter or caption to start there. Notes and language follow the last selection."):
+  say("页码跟随点选的章节或字幕。若嵌入播放受限，请点独立播放。","Notes follow your last selection. If playback fails, open the separate player."):
   channel==="read"?say("本版视频暂未上线。可查阅字幕和讲义，或选择本机完整 MP4 同步播放。","Recording not yet online. Browse captions and notes or open the matching MP4 to follow along."):
   say("字幕、页码和语言切换跟随播放进度。","Captions, notes and language switching follow playback.");
  if(channel==="bili")document.querySelector(".hint").firstChild.textContent=say("选择章节、步骤或字幕，跳至相应位置。 ","Select a chapter, step or caption to play from that point. ");
