@@ -143,6 +143,7 @@
     <nav class="series-switch" aria-label="课程系列">
       <a id="bkl" href="index.html" aria-current="page" data-en="The BKL Conjecture">BKL 猜想</a>
       <a id="riemann" href="riemann/" data-en="Riemannian Geometry">黎曼几何</a>
+      <a id="gr" href="gr/" data-en="General Relativity">广义相对论</a>
     </nav>
   <main id="library">
     <article id="lecture-1">
@@ -224,6 +225,7 @@
         document.querySelector('#home').href = '../index.html';
         document.querySelector('#bkl').href = 'index.html?lang=en';
         document.querySelector('#riemann').href = 'riemann/index.html?lang=en';
+        document.querySelector('#gr').href = 'gr/index.html?lang=en';
         document.querySelector('.series-switch').setAttribute('aria-label', 'Video courses');
         document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.dataset.en);
         Object.assign(switcher, {lang:'zh-CN', hreflang:'zh-CN', href:'index.html?lang=zh', textContent:'中文'});
