@@ -122,6 +122,7 @@
       header p{font-size:12px}
     }
   </style>
+  <link rel="stylesheet" href="riemann/series.css">
 </head>
 <body>
   <a class="skip" href="#library" data-en="Skip to lectures">跳到课程目录</a>
@@ -139,6 +140,10 @@
       <p><span data-en="Read-along lectures">原文逐段朗读</span><span class="sep">·</span><span data-en="Bilingual notes with matching pages">中文和英文讲义同页对照</span></p>
     </div>
   </header>
+    <nav class="series-switch" aria-label="课程系列">
+      <a id="bkl" href="index.html" aria-current="page" data-en="The BKL Conjecture">BKL 猜想</a>
+      <a id="riemann" href="riemann/" data-en="Riemannian Geometry">黎曼几何</a>
+    </nav>
   <main id="library">
     <article id="lecture-1">
       <div class="num">01</div>
@@ -217,6 +222,9 @@
         document.title = 'The BKL Conjecture · Chao Liu';
         document.querySelector('.tools').setAttribute('aria-label', 'Navigation');
         document.querySelector('#home').href = '../index.html';
+        document.querySelector('#bkl').href = 'index.html?lang=en';
+        document.querySelector('#riemann').href = 'riemann/index.html?lang=en';
+        document.querySelector('.series-switch').setAttribute('aria-label', 'Video courses');
         document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.dataset.en);
         Object.assign(switcher, {lang:'zh-CN', hreflang:'zh-CN', href:'index.html?lang=zh', textContent:'中文'});
         document.querySelectorAll('article').forEach(article => {
