@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f48">
+<title>Interactive lab · General Relativity, Lecture 1</title>
+<style>
+:root{--ink:#102f48;--gray:#4c6571;--teal:#006e64;--line:#cedfdf;--mist:#eaf6f3;--mint:#a1eadd;--rust:#ad4723;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f5f8f7;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(92%,1080px);margin:auto}nav,.row,.control,.buttons,footer,.bar{display:flex;align-items:center;gap:14px;justify-content:space-between}header{background:var(--ink)}nav{min-height:62px}
+a{color:var(--teal);font-weight:600;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}nav a{color:var(--mint)}#language{color:white;border:1px solid #90a9b9;border-radius:24px;padding:4px 15px;white-space:nowrap}a,button,input,summary{touch-action:manipulation;cursor:pointer}:focus-visible{outline:3px solid #c5652b;outline-offset:3px}
+h1,h2,h3,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.24;text-wrap:balance}h1{font-size:clamp(27px,3.4vw,42px);margin:27px 0 12px}h2{font-size:clamp(22px,2.4vw,30px)}.links{display:flex;gap:8px 25px;flex-wrap:wrap;margin-bottom:26px}
+section{scroll-margin:12px;padding:23px 26px;background:white;border-radius:14px;border:1px solid var(--line);margin-bottom:24px}
+.eyebrow{font-size:14px;font-weight:680;color:var(--teal);letter-spacing:.06em;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;gap:28px;margin:20px 0}
+.figure{background:#102f48;border-radius:10px;overflow:hidden}
+svg{display:block;width:100%}svg text{font:19px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#effffd;text-anchor:middle}
+.rule{color:var(--ink);background:var(--mist);font:20px/1.5 var(--serif);text-align:center;padding:9px}
+label{font-weight:580}output{color:var(--rust);font-weight:680;white-space:nowrap}.control{gap:7px}.slider{margin:0 0 12px;min-width:0}input{display:block;width:100%;height:28px;accent-color:var(--teal);margin:0}
+.ticks{color:var(--gray);font-size:13px;display:flex;justify-content:space-between}
+.buttons,.bar{flex-wrap:wrap;gap:8px}button{padding:9px 12px;font-family:inherit;line-height:1.35;color:var(--teal);border-radius:7px;border:1px solid var(--teal);background:white;font-size:14px;font-weight:600}
+button[aria-pressed=true],#run{color:white;background:var(--teal)}button:hover:enabled,#run:hover:enabled{color:white;background:var(--ink)}
+button:disabled{opacity:.55;cursor:default}.setting{display:grid;grid-template-columns:1.26fr 1fr;gap:8px 36px;margin-top:19px}
+.math{font:24px/1.36 var(--serif);white-space:nowrap}small{font-size:14px;color:var(--gray);display:block}
+p{line-height:1.72}p+p{margin-top:9px}footer{padding:4px 0 32px}
+#cabins{display:flex;gap:2px;margin:18px 0 10px;border-radius:12px;overflow:hidden}
+.cabin{width:100%;min-width:0;background:#102f48;text-align:center;color:white;padding:13px 0 15px}
+.cabin h3{font-size:17px;font-weight:600;padding:0 5px;text-wrap:balance}
+.cabin svg{max-height:215px;margin:0 auto}.cabin output{color:#ffd094;font:600 28px/1.15 var(--serif)}
+.cabin small{color:#c0e4e7;line-height:1.38;margin:4px 0}.cabin .ruleText{color:var(--mint);font:italic 20px/1.4 Georgia,serif;padding-top:3px}
+.cabin h3 b{color:var(--mint);font-size:14px;margin-right:8px}
+.caption{color:var(--gray);font-size:14px;margin-bottom:13px}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}summary{color:var(--teal);font-weight:620}details p{margin-top:10px}
+.stats{margin-block:14px}.stats div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding:8px 0}.stats output{font-size:20px}
+.supplement{border-top:1px solid var(--line);padding-top:22px;margin:35px 0 16px;color:var(--gray);font-size:15px}
+.supplement b{color:var(--teal);margin-right:12px}button+button{margin:0}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:16px}.figure{width:min(100%,505px);margin:auto}section{padding:17px}.setting{grid-template-columns:1fr;gap:0}body{font-size:15px}.links{font-size:14px}.rule{font-size:18px}.buttons button{min-height:42px}.cabin h3{font-size:15px}.cabin output{font-size:23px}.cabin .ruleText{font-size:18px}.cabin small{font-size:13px;padding-inline:3px}.cabin h3 b{display:block;margin:0}.buttons{justify-content:start}}
+@media(min-width:571px) and (max-width:970px){html[lang=en] #cabins:not(.solo) .cabin h3{min-height:4.4em;line-height:1.4}html[lang=en] #cabins:not(.solo) h3 b{display:block;margin:0}}
+@media(max-width:570px){main,nav{width:94%}section{padding:13px}.bar{gap:11px}.switch{display:grid;grid-template-columns:1fr 1fr;width:100%}nav{font-size:14px}#language{padding:4px 10px}.cabin h3{font-size:14px}.caption,footer{font-size:13px}.cabin output{font-size:20px}.cabin small{font-size:12px}.links{column-gap:13px}.eyebrow{font-size:13px}.stats output{font-size:18px}.cabin{padding:10px 0}.cabin h3 b{font-size:12px}.cabin .ruleText{font-size:16px}.cabin h3{padding:0 1px}#cabins:not(.solo) .cabin svg{max-height:170px}html[lang=en] #cabins:not(.solo) .cabin h3{font-size:clamp(11px,2.9vw,14px);line-height:1.35;min-height:4.1em}html[lang=en] #cabins:not(.solo) .cabin h3 b{font-size:inherit}html[lang=en] #cabins:not(.solo) .cabin small{min-height:2.8em}html[lang=en] #cabins:not(.solo) .cabin output{font-size:clamp(16px,4.5vw,20px)}}
+@media(max-width:370px){section{padding:10px}.cabin small{font-size:11px}.cabin output{font-size:16px}.cabin h3{font-size:13px}.switch button{padding:8px 4px;font-size:13px}.control{font-size:14px}.stats output{font-size:16px}}
+</style></head>
+<body>
+<header><nav><a href="1en.html">← General Relativity · Lecture 1</a><a id="language" href="1zh-lab.html" lang="zh-Hans">中文版</a></nav></header>
+<main>
+<h1>The Limits of Newtonian Gravity and the Equivalence Principle</h1>
+<div class="links"><a href="#elevator">1.7.4　Elevators and spacecraft</a><a href="#tides">1.10　Tidal stretching</a><a href="#light">1.11　Light in a spacecraft</a></div>
+<section id="elevator">
+<div class="eyebrow">1.7.4　Interactive calculation · Compare three experiments</div>
+<h2>How far does the ball fall relative to the cabin?</h2>
+<div class="setting"><div class="slider"><div class="control"><label for="g">Acceleration due to gravity or acceleration of the frame g</label><output id="gOut" for="g">9.8 m/s²</output></div><input type="range" id="g" min="0" max="25" step="0.1" value="9.8"><div class="ticks"><span>0 m/s²</span><span>25 m/s²</span></div></div><div class="slider"><div class="control"><label for="t">Elapsed time t</label><output id="tOut" for="t">1.0 s</output></div><input type="range" id="t" min="0" max="4" step="0.1" value="1.0"><div class="ticks"><span>0 s</span><span>4 s</span></div></div></div>
+<div class="bar">
+<div class="buttons switch" role="group" aria-label="Choose an experiment">
+<button data-show="all" aria-pressed="true">Compare all</button>
+<button data-show="A" aria-pressed="false">Stationary elevator</button>
+<button data-show="B" aria-pressed="false">Free fall</button>
+<button data-show="C" aria-pressed="false">Accelerating spacecraft</button></div>
+<div class="buttons"><button id="run">Play from zero</button><button id="elevatorReset">Reset example</button></div>
+</div>
+<div id="cabins"><div class="cabin" id="labA"><h3><b>A</b>Stationary elevator</h3><svg id="gaugeA" viewBox="0 0 232 226" aria-hidden="true"></svg><output for="g t" id="dropA" aria-label="Stationary elevator · Relative distance fallen">4.90 m</output><small>Relative distance fallen</small><div class="ruleText">d = ½gt²</div></div><div class="cabin" id="labB"><h3><b>B</b>Free fall</h3><svg id="gaugeB" viewBox="0 0 232 226" aria-hidden="true"></svg><output for="g t" id="dropB" aria-label="Free fall · Relative distance fallen">0.00 m</output><small>Relative distance fallen</small><div class="ruleText">d = 0</div></div><div class="cabin" id="labC"><h3><b>C</b>Accelerating spacecraft</h3><svg id="gaugeC" viewBox="0 0 232 226" aria-hidden="true"></svg><output for="g t" id="dropC" aria-label="Accelerating spacecraft · Relative distance fallen">4.90 m</output><small>Relative distance fallen</small><div class="ruleText">d = ½gt²</div></div></div>
+<p class="caption">Each panel shows the cabin’s frame. The dashed line marks the release height and the orange ball marks its current position. The panels share a scale that adapts to the range of the experiment. Green arrows show the direction of the cabin’s acceleration.</p>
+<p>We use an ideal uniform gravitational field and Newtonian kinematics. We neglect collisions with the floor, tidal forces, and higher-order relativistic corrections.</p>
+<details><summary>Why do A and C agree while B always reads zero?</summary>
+<p>Take upward as positive. The ball is at height z and the cabin origin is at Z, so the height in the cabin is z′ = z − Z. The ball starts at height z₀ at rest relative to the cabin.</p>
+<p><b>A</b>　The elevator is stationary. The ball drops by ½gt² while the elevator stays put.</p>
+<p><b>B</b>　Both the ball and the elevator fall by ½gt². Subtracting gives z′ = z₀.</p>
+<p><b>C</b>　In the inertial frame comoving with the spacecraft at release, the ball stays put and the spacecraft rises by ½gt². As in A, the cabin reading is z′ = z₀ − ½gt².</p>
+</details></section>
+<p class="supplement"><b>Supplementary demonstrations</b>The next two diagrams illustrate tidal deformation and light deflection using the equations from this lecture. Adjust the parameters to explore each effect.</p>
+<section id="tides">
+<div class="eyebrow">1.10　Tides in a central gravitational field</div>
+<h2>Why does a freely falling cloud of particles change shape?</h2>
+<div class="grid">
+<div class="figure">
+<svg viewBox="0 0 560 340" role="img" aria-label="The central body is on the left. A dashed circle marks the initial cloud. The solid outline stretches horizontally and contracts vertically.">
+<defs><radialGradient id="planet" cx=".28" cy=".45" r=".72"><stop stop-color="#0f2337"/><stop offset=".78" stop-color="#1a4b5e"/><stop offset="1" stop-color="#ffd18c"/></radialGradient></defs>
+<g fill="none" stroke="#34677b" stroke-width="1.2">
+<path d="M26 170H546M310 25V316" stroke-dasharray="4 5"/><circle cx="26" cy="170" r="82"/><circle cx="26" cy="170" r="120"/><circle cx="26" cy="170" r="158"/>
+</g>
+<circle cx="26" cy="170" r="57" stroke="#ffce84" fill="url(#planet)" stroke-width="2"/>
+<circle cx="310" cy="170" r="75" stroke="#c7dee5" fill="none" stroke-width="1.8" stroke-dasharray="5 5"/>
+<g id="cloud"></g>
+<text x="310" y="28">Transverse</text><text x="310" y="317">Radial</text>
+</svg>
+<div class="rule">λ₁ = 2GM/r³　 λ₂ = λ₃ = −GM/r³</div>
+</div>
+<div><div class="slider"><div class="control"><label for="q">Distance relative to release r/r₀</label><output id="qOut" for="q">0.75</output></div><input type="range" id="q" min="0.5" max="1" step="0.01" value="0.75"><div class="ticks"><span>0.5</span><span>1</span></div></div>
+<div class="stats" aria-live="polite">
+<div><span>Radial length ratio</span><output id="radial"></output></div>
+<div><span>Transverse length ratio</span><output id="tangent"></output></div>
+<div><span>Tidal strength relative to release</span><output id="strength"></output></div>
+<div><span>Trace of the tidal tensor</span><output>0</output></div>
+</div>
+<div class="buttons"><button id="initial">Return to release</button><button id="tidesReset">Reset example</button></div>
+</div>
+</div>
+<p>Release a small cloud from rest and let its center fall radially. Decrease r/r₀ slowly from 1. The dashed circle marks the initial size. The solid outline shows the cloud in a frame centered on it. Orange arrows indicate radial stretching and green arrows indicate transverse compression. Arrows show directions only. The source and cloud are drawn at different scales.</p>
+<details><summary>How are the length ratios calculated?</summary>
+<p>In the Newtonian point-mass field, the distance from the cloud center to the source decreases from r₀ to r. Use the linearized relative-motion equations of Section 1.10.1 with zero initial relative velocity. Write q = r/r₀ = cos²θ, with 0 ≤ θ &lt; π/2. The radial and transverse separations relative to their initial values are given below.</p>
+<p class="rule">Lᵣ / Lᵣ₀ = q + ³⁄₂ tan θ (θ + sin θ cos θ)<br>L<sub>⊥</sub> / L<sub>⊥0</sub> = q</p>
+<p>Both transverse eigenvalues are equal. The three eigenvalues are proportional to 2, −1, and −1. Their sum vanishes even as each grows in magnitude when r decreases.</p>
+</details></section>
+<section id="light">
+<div class="eyebrow">1.11　An upward-accelerating spacecraft</div>
+<h2>How far does a beam appear to drop as it crosses the cabin?</h2>
+<div class="grid">
+<div class="figure">
+<svg viewBox="0 0 560 338" role="img" aria-label="The ray is horizontal in the initial comoving inertial frame and bends downward in the accelerating cabin. Vertical displacement is exaggerated.">
+<g id="beamGrid"></g><g id="ray"></g>
+</svg>
+<div class="rule">z′ ≃ −g (x′)² / (2c²)</div></div>
+<div><div class="slider"><div class="control"><label for="acc">Upward acceleration g</label><output id="accOut" for="acc">9.8 m/s²</output></div><input type="range" id="acc" min="0" max="25" step="0.1" value="9.8"><div class="ticks"><span>0 m/s²</span><span>25 m/s²</span></div></div><div class="slider"><div class="control"><label for="x">Distance traveled x′</label><output id="xOut" for="x">30 m</output></div><input type="range" id="x" min="0" max="50" step="1" value="30"><div class="ticks"><span>0 m</span><span>50 m</span></div></div>
+<div class="stats" aria-live="polite"><div><span>Transit time</span><output id="flight"></output></div>
+<div><span>Downward shift</span><output id="shift"></output></div></div>
+<div class="buttons"><button id="inertial">Turn off acceleration</button><button id="lightReset">Reset example</button></div>
+</div></div>
+<p>The dashed line marks the emission height. The horizontal axis gives the distance traveled across the cabin in meters. Read the magnified vertical shift downward in femtometers. One femtometer is 10⁻¹⁵ meters. With c = 299 792 458 m/s, the local low-speed approximation gives a transit time of x′/c. In that time the spacecraft rises by approximately ½g(x′/c)².</p>
+<p>This local calculation cannot predict the full deflection of light near the Sun.</p>
+</section>
+<footer><a href="#elevator">↑ First experiment</a><a href="1en.html">Return to Lecture 1 →</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const value=id=>Number($(id).value);
+const set=(id,t)=>{$(id).textContent=t};
+const groups={elevator:['g','t'],tides:['q'],light:['acc','x']};
+const params=new URLSearchParams(location.search), other=$('language').getAttribute('href');
+const modes=[...document.querySelectorAll('[data-show]')];
+const sectionKey=()=>Object.keys(groups).includes(location.hash.slice(1))?location.hash.slice(1):'elevator';
+let section=sectionKey(), mode=modes.some(b=>b.dataset.show===params.get('mode'))?params.get('mode'):'all';
+function link(){
+  const query=new URLSearchParams();
+  for(const id of Object.values(groups).flat())query.set(id,$(id).value);
+  query.set('mode',mode);
+  $('language').href=other+'?'+query+'#'+section;
+}
+function show(){
+  modes.forEach(b=>b.setAttribute('aria-pressed',String(mode===b.dataset.show)));
+  for(const id of 'ABC')$('lab'+id).hidden=mode!=='all'&&mode!==id;
+  $('cabins').classList.toggle('solo',mode!=='all');
+}
+function level(distance){
+  // Hold the ruler steady during replays. Pick the first legible 1, 2, 5 step.
+  const min=Math.max(5,distance-1e-10), base=10**Math.floor(Math.log10(min));
+  return [1,2,5,10].map(k=>k*base).find(n=>n>=min);
+}
+function drawCabin(id,d,top){
+  const y=49+139*d/top;
+  let ticks='';
+  for(let i=0;i<=5;i++){
+    const v=i*top/5, pos=49+i*139/5;
+    ticks+='<path d="M39 '+pos+'h10" stroke="#7cc5c7" stroke-width="1.8"/><text x="21" y="'+(pos+5)+'" style="font-size:16px">'+v+'</text>';
+  }
+  const base=id==='A'?'<path d="M57 202H199M72 202l-9 10M89 202l-9 10M106 202l-9 10M123 202l-9 10M140 202l-9 10M157 202l-9 10M174 202l-9 10M191 202l-9 10" stroke="#8bb2c4" stroke-width="2"/>':'';
+  const arrow=!value('g')?'':id==='B'?'<path d="M205 72v64m-8 -9l8 9 8 -9"/>':id==='C'?'<path d="M205 136V72m-8 9l8 -9 8 9"/>':'';
+  const idOut='drop'+id;
+  // Eighths and other exact half-cent values should round up, not down.
+  set(idOut,(Math.round((d+1e-10)*100)/100).toFixed(2)+' m');
+  $('gauge'+id).innerHTML='<text x="21" y="24" style="fill:#9fe4dd;font-size:16px">m</text>'+ticks+
+   '<rect x="66" y="25" width="121" height="177" rx="6" fill="#173e58" stroke="#7ec4ca" stroke-width="2"/>'+base+
+   '<path d="M67 49H186" stroke-dasharray="6 5" stroke="#b6eee7" stroke-width="2"/>'+
+   '<path d="M126 49V'+y+'" stroke="#ffbe79" opacity=".87" stroke-width="3" stroke-linecap="round"/>'+
+   '<circle cx="126" cy="49" r="9" fill="none" stroke="#fadbab" stroke-width="2"/>'+
+   '<circle cx="126" cy="'+y+'" r="15" fill="#ffb35d" opacity=".12"/><circle cx="126" cy="'+y+'" r="9" fill="#f9a252" stroke="#ffe4b2" stroke-width="2"/><circle cx="123" cy="'+(y-3)+'" r="2.8" fill="#fff8d9"/>'+
+   '<g fill="none" stroke="#93ebd8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">'+arrow+'</g>';
+}
+function elevator(time=value('t')){
+  const g=value('g'), drop=.5*g*time*time, top=level(.5*g*value('t')**2);
+  set('gOut',g.toFixed(1)+' m/s²');set('tOut',time.toFixed(1)+' s');
+  for(const id of 'ABC')drawCabin(id,id==='B'?0:drop,top);
+}
+let animation=0;
+function stop(){
+  if(animation){cancelAnimationFrame(animation);animation=0}
+  set('run','Play from zero');$('run').disabled=value('t')===0;
+}
+$('run').onclick=()=>{
+  section='elevator';link();
+  if(animation){stop();elevator();return}
+  const end=value('t'),start=performance.now();
+  const duration=Math.max(800,1000*end);
+  set('run','End replay');
+  function frame(now){
+    const u=Math.max(0,Math.min(1,(now-start)/duration));
+    elevator(end*u);
+    if(u<1)animation=requestAnimationFrame(frame);
+    else stop();
+  }
+  animation=requestAnimationFrame(frame);
+};
+function tides(){
+  const q=value('q'),theta=Math.acos(Math.sqrt(q));
+  // For release from rest t is proportional to r0^(3/2) (theta + sin theta cos theta).
+  // Differentiate r=r0 cos²(theta) at fixed t for the radial separation.
+  const ratio=q+1.5*Math.tan(theta)*(theta+Math.sin(theta)*Math.cos(theta));
+  const a=75*ratio, b=75*q;
+  set('qOut',q.toFixed(2));set('radial',ratio.toFixed(3));set('tangent',q.toFixed(3));set('strength',(1/q**3).toFixed(3)+' ×');
+  let out='<ellipse rx="'+a+'" ry="'+b+'" fill="#84e5d5" fill-opacity=".09" stroke="#88f8df" stroke-width="2.5"/>';
+  for(let k=0;k<32;k++){
+    const angle=k*Math.PI/16, c=Math.cos(angle),s=Math.sin(angle);
+    out+='<path d="M'+75*c+' '+75*s+'L'+a*c+' '+b*s+'" stroke="#82e0d8" stroke-width="1" opacity=".45"/>';
+    out+='<circle cx="'+a*c+'" cy="'+b*s+'" r="4.6" fill="'+(Math.abs(c)>.8?'#ffbf76':'#89eedb')+'" stroke="#fff" stroke-width="1"/>';
+  }
+  for(const sign of [1,-1]){
+    out+='<g transform="scale('+sign+')"><path d="M'+(a-56)+' 0h43l-9 -6m9 6l-9 6" stroke="#ffb767"/><path d="M0 '+(b+48)+'v-38l-6 9m6 -9l6 9" stroke="#8ef0dd"/></g>';
+  }
+  $('cloud').innerHTML='<g transform="translate(310 170)" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5">'+out+'<circle r="4" fill="white"/></g>';
+}
+const c=299792458, X=x=>61+x*9.42,Y=fm=>50+fm*.68;
+function grid(){
+  let out='<text x="37" y="25">fm</text><text x="490" y="25">x′ (m)</text>';
+  for(let x=0;x<=50;x+=10)out+='<path d="M'+X(x)+' 50V288" stroke="#356278"/><text x="'+X(x)+'" y="318">'+x+'</text>';
+  for(let y=0;y<=350;y+=50)out+='<path d="M61 '+Y(y)+'H532" stroke="#356278"/><text x="30" y="'+(Y(y)+6)+'">'+y+'</text>';
+  $('beamGrid').innerHTML=out+'<path d="M61 288V50H532" fill="none" stroke="#cee7ef" stroke-width="1.8" stroke-dasharray="6 4"/>';
+}
+function light(){
+  const g=value('acc'), x=value('x'), shift=u=>.5*g*(u/c)**2*1e15;
+  const curve=u=>'M61 50 Q'+X(u/2)+' 50 '+X(u)+' '+Y(shift(u));
+  set('accOut',g.toFixed(1)+' m/s²');set('xOut',x+' m');
+  set('flight',(x/c*1e9).toFixed(3)+' ns');set('shift',shift(x).toFixed(3)+' fm');
+  $('ray').innerHTML='<g fill="none"><path d="'+curve(50)+'" stroke="#ffcb88" opacity=".5" stroke-width="2" stroke-dasharray="4 5"/>'+
+  '<path d="M'+X(x)+' 50V'+Y(shift(x))+'" stroke="#96efdf" stroke-width="3"/>'+
+  '<path d="'+curve(x)+'" stroke="#ffbf76" stroke-width="4"/></g><circle cx="'+X(x)+'" cy="'+Y(shift(x))+'" r="6.2" fill="#ffc781" stroke="#fff" stroke-width="2"/>';
+}
+const render={elevator,tides,light};
+function change(key,props={}){
+  section=key;
+  for(const [id,v] of Object.entries(props))$(id).value=v;
+  if(key==='elevator'){stop();show()}
+  render[key]();link();
+}
+for(const [key,ids] of Object.entries(groups)){
+  for(const id of ids){
+    const el=$(id),v=Number(params.get(id)),q=(v-el.min)/el.step;
+    if(params.has(id)&&params.get(id)!==''&&v>=Number(el.min)&&v<=Number(el.max)&&Math.abs(q-Math.round(q))<1e-7)el.value=v;
+    el.addEventListener('input',()=>change(key));
+  }
+  $(key+'Reset').onclick=()=>{
+    for(const id of ids)$(id).value=$(id).defaultValue;
+    if(key==='elevator')mode='all';
+    change(key);
+  };
+}
+modes.forEach(button=>button.onclick=()=>{mode=button.dataset.show;change('elevator')});
+$('initial').onclick=()=>change('tides',{q:1});
+$('inertial').onclick=()=>change('light',{acc:0});
+window.addEventListener('hashchange',()=>{section=sectionKey();link()});
+show();stop();grid();elevator();tides();light();link();
+</script>
+</body></html>
