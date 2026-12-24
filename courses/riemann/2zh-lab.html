@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>几何实验 · 黎曼几何第二讲</title>
+<style>
+:root{--ink:#102f48;--gray:#4e6876;--teal:#00746b;--line:#cedfdf;--mist:#eaf6f3;--mint:#a1eadd;--rust:#b64824;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f5f8f7;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(92%,1080px);margin:auto}nav,.row,.control,.out,.buttons{display:flex;align-items:center;gap:14px;justify-content:space-between}header{background:var(--ink)}nav{min-height:62px}
+a{color:var(--teal);font-weight:600;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}nav a{color:var(--mint)}#language{color:white;border:1px solid #90a9b9;border-radius:24px;padding:4px 15px}a,button,input{touch-action:manipulation;cursor:pointer}:focus-visible{outline:3px solid #c5652b;outline-offset:3px}
+h1,h2,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.24;text-wrap:balance}h1{font-size:clamp(27px,3.4vw,42px);margin:27px 0 10px}h2{font-size:clamp(22px,2.4vw,30px)}.links{display:flex;gap:8px 25px;flex-wrap:wrap;margin-bottom:26px}
+section{scroll-margin:14px;padding:23px 26px;background:white;border-radius:14px;border:1px solid var(--line);margin-bottom:24px}
+.eyebrow{font-size:15px;font-weight:680;color:var(--teal);letter-spacing:.06em;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;gap:28px;margin:20px 0}
+.figure{background:#f3f8f7;border-radius:10px;overflow:hidden}
+svg{display:block;width:100%}svg text{font:italic 28px Georgia,serif;text-anchor:middle;stroke:#f3f8f7;stroke-width:5px;paint-order:stroke;fill:var(--ink)}
+.rule{color:var(--ink);background:var(--mist);font:21px/1.6 var(--serif);text-align:center;padding:8px 7px}
+label{font-weight:550}output{color:var(--rust);font-weight:680}.control{gap:7px}.slider{margin:0 0 12px}input{display:block;width:100%;height:28px;accent-color:var(--teal);margin:0}
+.ticks{color:var(--gray);font-size:14px;display:flex;justify-content:space-between}
+.buttons{flex-wrap:wrap;justify-content:start;gap:8px}button{padding:9px 11px;font-family:inherit;line-height:1.35;color:var(--teal);border-radius:7px;border:1px solid var(--teal);background:white;font-size:14px;font-weight:600}
+button:first-child{color:white;background:var(--teal)}button:hover{color:white;background:var(--ink)}
+.out{flex-wrap:wrap;justify-content:space-evenly;border-block:1px solid var(--line);padding:17px 0;margin-bottom:16px;gap:20px}
+.math{font:24px/1.36 var(--serif);white-space:nowrap}.metric,.matrix{display:flex;align-items:center;gap:12px}.matrix{display:grid;grid-template-columns:repeat(2,minmax(3em,1fr));gap:3px 15px;text-align:center;padding:5px 10px;border-inline:2px solid var(--ink);border-radius:14px/45%;color:var(--teal);font:21px/1.32 ui-monospace,Menlo,monospace}
+.matrix span:nth-child(2),.matrix span:nth-child(3){color:var(--rust)}small{font-size:15px;color:var(--gray);display:block;margin-bottom:5px}.out div{text-align:center}p{line-height:1.72}footer{padding:4px 0 32px}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:16px}.figure{width:min(100%,505px);margin:auto}section{padding:17px}.out{gap:16px}body{font-size:15px}.links{font-size:14px}.matrix{font-size:18px}.math{font-size:22px}.rule{font-size:19px}.buttons button{min-height:42px}}
+
+svg .note{font:600 21px -apple-system,sans-serif;stroke:none}svg .scale{font:21px Georgia,serif;stroke:none}
+#plot{touch-action:pan-y;cursor:crosshair}.key{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.key output{font:700 22px var(--serif);color:inherit}
+.hyp{color:var(--rust)}.flat{color:var(--ink)}.pos{color:var(--teal)}
+table{width:100%;border-collapse:collapse;text-align:center;font-variant-numeric:tabular-nums;margin:13px 0}td,th{padding:4px 2px;border-bottom:1px solid var(--line)}th{font-weight:600}tr.chosen{background:#d9f2ea;font-weight:bold}
+td button{min-width:64px;background:none!important;color:var(--teal)!important;border:none;padding:6px 8px;text-decoration:underline;text-underline-offset:3px}
+details{margin-top:16px}summary{color:var(--teal);cursor:pointer;font-weight:600}footer{display:flex;justify-content:space-between}
+@media(max-width:510px){table{font-size:13px}td button{min-width:45px}.rule{font-size:17px}.links{column-gap:17px}.eyebrow{font-size:14px}}
+</style></head>
+<body><header><nav><a href="2zh.html">← 黎曼几何 · 第二讲</a><a id="language" href="2en-lab.html">English</a></nav></header>
+<main>
+<h1>第一基本形式与内蕴几何</h1>
+<div class="links"><a href="#basis">2.4.3　第一基本形式</a><a href="#roll">2.7.4　卷曲纸张</a><a href="#sphere">2.9.1　球面坐标</a><a href="#circle">2.10.3　内蕴圆</a><a href="#chart">2.11　三种几何</a></div>
+<section id="basis">
+<div class="eyebrow">2.4.3　第一基本形式</div>
+<h2>坐标切向量怎样决定第一基本形式？</h2>
+<div class="grid">
+<div class="figure">
+<svg viewBox="0 0 560 330" role="img" aria-label="以同一个原点为起点的两个基向量及其夹角">
+<defs><pattern id="grid" x="194" y="262" width="39.5" height="39.5" patternUnits="userSpaceOnUse"><path d="M0 39.5V0H39.5" fill="none" stroke="#bdd6d1" stroke-width="1.3"/></pattern>
+<marker id="tip1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00746b"/></marker>
+<marker id="tip2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#102f48"/></marker></defs>
+<rect x="18" y="18" width="524" height="294" fill="url(#grid)"/>
+<path id="par" fill="#b8e4db" fill-opacity=".6" stroke="#478d86" stroke-width="2" stroke-dasharray="6 4"/><path id="angle" fill="#f6deca" stroke="#b64824" stroke-width="2.5"/>
+<line id="v1" x1="194" y1="262" stroke="#00746b" stroke-width="6" marker-end="url(#tip1)"/>
+<line id="v2" x1="194" y1="262" stroke="#102f48" stroke-width="6" marker-end="url(#tip2)"/>
+<circle cx="194" cy="262" r="5.5" fill="#102f48"/>
+<text x="174" y="292">O</text><text id="label1" style="fill:#00746b">Xᵤ</text><text id="label2">Xᵥ</text></svg>
+<div class="rule"><i>F</i> = ‖<i>X</i><sub>u</sub>‖ ‖<i>X</i><sub>v</sub>‖ cos <i>α</i></div>
+</div>
+<div>
+<div class="slider"><div class="control"><label for="a">坐标切向量 ‖Xᵤ‖</label><output id="aOut" for="a">1.6</output></div><input type="range" id="a" min="0.5" max="2" step="0.1" value="1.6"><div class="ticks"><span>0.5</span><span>2</span></div></div><div class="slider"><div class="control"><label for="b">坐标切向量 ‖Xᵥ‖</label><output id="bOut" for="b">1.2</output></div><input type="range" id="b" min="0.5" max="2" step="0.1" value="1.2"><div class="ticks"><span>0.5</span><span>2</span></div></div><div class="slider"><div class="control"><label for="alpha">夹角 α</label><output id="alphaOut" for="alpha">60°</output></div><input type="range" id="alpha" min="15" max="165" step="1" value="60"><div class="ticks"><span>15°</span><span>90°</span><span>165°</span></div></div>
+<div class="buttons"><button id="orthogonal">恢复单位正交基</button><button id="basisReset">还原示例</button></div>
+</div></div>
+<div class="out" aria-live="polite">
+<div><small>对应的度规矩阵</small><div class="metric"><div class="math">(<i>g</i><sub>ij</sub>) =</div><div class="matrix"><span id="g11"></span><span id="g12"></span><span id="g21"></span><span id="g22"></span></div></div></div>
+<div><small>行列式</small><div class="math">det (<i>g</i><sub>ij</sub>) = <output id="det"></output></div></div>
+<div><small>面积缩放因子</small><div class="math">√(EG − F²) = <output id="area"></output></div></div>
+</div>
+<p>绿色平行四边形的面积就是面积缩放因子。当两个基向量垂直时，非对角元素变为零。当基向量的长度又同时等于 1 时，度规矩阵就是单位矩阵。</p>
+</section>
+<section id="roll">
+<div class="eyebrow">2.7.4　圆柱面</div>
+<h2>把一张纸卷起来，哪些量保持不变？</h2>
+<div class="grid"><div class="figure">
+<svg viewBox="0 0 560 350" role="img" aria-label="同一条橙色曲线随着网格纸一起弯曲"><g id="sheet"></g></svg>
+<div class="rule"><i>X</i>ₖ = (sin(ks)/k, (1 − cos(ks))/k, z)　k &gt; 0<br><i>X</i>₀ = (s, 0, z)</div></div>
+<div><div class="slider"><div class="control"><label for="k">卷曲程度 k</label><output id="kOut" for="k">0.65</output></div><input type="range" id="k" min="0" max="1" step="0.01" value="0.65"><div class="ticks"><span>平面</span><span>近圆柱</span></div></div>
+<div class="buttons"><button id="unroll">展开纸张</button><button id="curl">卷曲纸张</button><button id="rollReset">还原示例</button></div>
+</div></div>
+<div class="out" aria-live="polite">
+<div><small>橙色曲线的实际长度</small><div class="math">L = <output id="actual"></output></div></div>
+<div><small>投影曲线的长度</small><div class="math">L<sub>proj</sub> ≈ <output id="proj"></output></div></div>
+<div><small>内蕴度规</small><div class="math">gₖ = ds² + dz²</div></div></div>
+<p>橙色曲线取 z = 0，−2.4 ≤ s ≤ 2.4。只要纸张没有拉伸或压缩，长度、角度和面积均保持不变。图中的投影长度会变，真实弧长始终是 4.8。</p>
+</section>
+<section id="sphere">
+<div class="eyebrow">2.9.1　单位球面</div>
+<h2>极角和方位角怎样确定球面上的点？</h2>
+<div class="grid"><div class="figure">
+<svg viewBox="0 0 560 365" role="img" aria-label="绿色纬线圆与橙色经线弧相交于所选点"><g id="globe"></g></svg>
+<div class="rule">X = (sin θ cos φ, sin θ sin φ, cos θ)</div></div>
+<div><div class="slider"><div class="control"><label for="theta">极角 θ</label><output id="thetaOut" for="theta">55°</output></div><input type="range" id="theta" min="1" max="179" step="1" value="55"><div class="ticks"><span>1°</span><span>90°</span><span>179°</span></div></div><div class="slider"><div class="control"><label for="phi">方位角 φ</label><output id="phiOut" for="phi">35°</output></div><input type="range" id="phi" min="0" max="360" step="1" value="35"><div class="ticks"><span>0°</span><span>360°</span></div></div>
+<div class="buttons"><button id="equator">移到赤道</button><button id="sphereReset">还原示例</button></div>
+</div></div>
+<div class="out" aria-live="polite">
+<div><small>纬线圆半径（R = 1）</small><div class="math">sin θ = <output id="lat"></output></div></div>
+<div><small>角向度规分量</small><div class="math">g<sub>φφ</sub> = sin² θ = <output id="angular"></output></div></div>
+</div>
+<p>绿色纬线固定极角 θ，橙色经线弧从北极 N 出发，保持方位角 φ 不变。虚线标出背面。只改变 φ，观察 P 的位置和纬线圆半径。</p>
+</section>
+<section id="circle">
+<div class="eyebrow">2.10.3　内蕴圆</div>
+<h2>内蕴半径相同，圆周长也相同吗？</h2>
+<div class="grid"><div class="figure">
+<svg viewBox="0 0 560 343" role="img" aria-label="左侧单位球面和右侧欧氏平面上内蕴半径相同的圆">
+<g id="compare"></g><text class="note" x="140" y="316" style="fill:var(--teal)">单位球面</text><text class="note" x="420" y="316">欧氏平面</text>
+</svg>
+<div class="rule">C<sub>球面</sub> / C<sub>平面</sub> = sin ρ / ρ</div></div>
+<div><div class="slider"><div class="control"><label for="rho">内蕴半径 ρ（R = 1）</label><output id="rhoOut" for="rho">1.00</output></div><input type="range" id="rho" min="0.05" max="3.14" step="0.01" value="1.00"><div class="ticks"><span>0.05</span><span>3.14</span></div></div>
+<div class="buttons"><button id="small">缩小半径</button><button id="circleReset">还原示例</button></div></div></div>
+<div class="out" aria-live="polite">
+<div><small>欧氏平面圆周长</small><div class="math">2πρ ≈ <output id="euclid"></output></div></div>
+<div><small>球面内蕴圆周长</small><div class="math">2π sin ρ ≈ <output id="spherical"></output></div></div>
+<div><small>球面与平面的周长比</small><div class="math"><output id="ratio"></output></div></div></div>
+<p>两图使用同一比例尺。橙色半径在球面上沿经线测量，在平面上沿直线测量。半径越小，周长比越接近 1，但对 0 &lt; ρ &lt; π，球面圆周长始终较短。</p>
+</section>
+<section id="chart">
+<div class="eyebrow">2.11　三种几何</div>
+<h2>曲率如何影响圆周长？</h2>
+<div class="grid"><div class="figure">
+<svg id="plot" viewBox="0 0 560 372" role="img" aria-label="横轴为内蕴半径，纵轴为双曲平面、欧氏平面与单位球面的圆周长"><g id="lines"></g><g id="probe"></g></svg>
+<div class="rule">C(ρ) = 2π f(ρ)</div></div>
+<div><div class="slider"><div class="control"><label for="radius">内蕴半径 ρ</label><output id="radiusOut" for="radius">1.00</output></div><input type="range" id="radius" min="0" max="2.5" step="0.25" value="1.00"><div class="ticks"><span>0</span><span>2.5</span></div></div>
+<div aria-live="polite">
+<div class="key hyp"><div><b>双曲平面</b>　K = −1<br>2π sinh ρ</div><output id="hyp"></output></div>
+<div class="key flat"><div><b>欧氏平面</b>　K = 0<br>2πρ</div><output id="flat"></output></div>
+<div class="key pos"><div><b>单位球面</b>　K = 1<br>2π sin ρ</div><output id="pos"></output></div></div>
+<div class="buttons"><button id="chartReset">还原示例</button></div>
+</div></div>
+<p>点选曲线图或表格中的半径，比较三种几何。双曲平面上的周长增长最快，球面圆越过赤道后周长反而减小。曲线按公式绘制，读数按原表取到小数点后一位，省略末尾的零。</p>
+<details open><summary>圆周长数值表</summary>
+<table><thead><tr><th scope="col">ρ</th><th scope="col" class="hyp">双曲平面<br>K = −1</th><th scope="col" class="flat">欧氏平面<br>K = 0</th><th scope="col" class="pos">单位球面<br>K = 1</th></tr></thead><tbody id="samples"></tbody></table></details>
+</section>
+<footer><a href="#basis">↑ 回到第一项</a><a href="2zh.html">返回第二讲 →</a></footer>
+</main>
+<script>
+'use strict';
+const $=key=>document.getElementById(key), set=(k,v)=>{$(k).textContent=v}, val=k=>Number($(k).value);
+const attr=(k,pairs)=>{for(const [key,v] of Object.entries(pairs)) $(k).setAttribute(key,v)};
+const {sin,cos,PI,hypot}=Math,rad=t=>t*PI/180,teal='#00746b',ink='#102f48',rust='#b64824';
+const pt=p=>p.slice(0,2).map(x=>x.toFixed(2)).join(',');
+const path=(points,c,w=2,custom='')=>'<path d="M'+points.map(pt).join('L')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" '+custom+'/>';
+const sample=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n));
+const dot=([x,y],r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="white" stroke-width="2"/>';
+const label=(x,y,s,cl='')=>'<text x="'+x+'" y="'+y+'" class="'+cl+'">'+s+'</text>';
+function basis(){
+ const a=val('a'),b=val('b'),deg=val('alpha'),t=rad(deg),c=deg===90?0:cos(t),s=sin(t);
+ set('aOut',a.toFixed(1));set('bOut',b.toFixed(1));set('alphaOut',deg+'°');
+ set('g11',(a*a).toFixed(2));set('g22',(b*b).toFixed(2));set('g12',(a*b*c).toFixed(2));set('g21',(a*b*c).toFixed(2));set('det',((a*b*s)**2).toFixed(4));set('area',(a*b*s).toFixed(4));
+ const x=194,y=262,u=x+79*a,v=x+79*b*c,w=y-79*b*s,h=Math.min(47,49*a,49*b);
+ attr('v1',{x2:u,y2:y});attr('v2',{x2:v,y2:w});
+ attr('label1',{x:u+8,y:y+32});attr('label2',{x:v,y:w-15});
+ attr('angle',{d:'M'+x+' '+y+'h'+h+'A'+h+' '+h+' 0 0 0 '+(x+h*c)+' '+(y-h*s)+'Z'});
+ attr('par',{d:'M'+x+' '+y+'L'+u+' '+y+'L'+(u+v-x)+' '+w+'L'+v+' '+w+'Z'});
+}
+function roll(){
+ const k=val('k'),h=s=>k?(1-cos(k*s))/k:0,mid=h(2.9)/2;
+ const X=(s,z)=>[280+84*(k?sin(k*s)/k:s),175-84*(Math.sqrt(.75)*z+.5*(h(s)-mid))];
+ set('kOut',k.toFixed(2));
+ const line=sample(240,t=>X(4.8*t-2.4,0));
+ let total=0;
+ for(let j=1;j<line.length;j++)total+=hypot(line[j][0]-line[j-1][0],line[j][1]-line[j-1][1])/84;
+ set('actual','4.8');set('proj',total.toFixed(3));
+ let s='';
+ for(let i=45;i>=0;i--)for(const sign of [-1,1]){
+  const a=sign*2.9*i/46,b=sign*2.9*(i+1)/46,shade=(.32+.38*(1+cos(k*(a+b)/2))/2).toFixed(2);
+  s+='<polygon points="'+[X(a,-1.48),X(b,-1.48),X(b,1.48),X(a,1.48)].map(pt).join(' ')+'" fill="#a6dcd3" stroke="#9dd8ce" opacity="'+shade+'"/>';
+ }
+ for(let j=-8;j<=8;j++)s+=path([X(2.9*j/8,-1.48),X(2.9*j/8,1.48)],teal,1.4,'opacity=".57"');
+ for(let i=-4;i<=4;i++)s+=path(sample(100,t=>X(5.8*t-2.9,1.48*i/4)),teal,Math.abs(i)==4?2.5:1.3,'opacity=".78"');
+ $('sheet').innerHTML=s+path(line,rust,5)+dot(line[0],6,rust)+dot(line.at(-1),6,rust);
+}
+function globe(cx,cy,r,t,p,names){
+ const tilt=.39;
+ function X(a,b){
+  const x=sin(a)*cos(b),y=sin(a)*sin(b),z=cos(a);
+  return [cx+r*y,cy+r*(sin(tilt)*x-cos(tilt)*z),cos(tilt)*x+sin(tilt)*z];
+ }
+ function curve(points,color,w){
+  let out='',side=points[0][2]>=0,last=0;
+  for(let j=1;j<points.length;j++){
+   if((points[j][2]>=0)!==side||j===points.length-1){
+    out+=path(points.slice(last,j+1),color,w,side?'':'stroke-dasharray="6 5" opacity=".56"');
+    side=!side;last=j;
+   }
+  }
+  return out;
+ }
+ let s='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#e1f2ee" stroke="#557e87" stroke-width="2"/>';
+ for(let i=1;i<6;i++)s+=curve(sample(104,f=>X(PI*i/6,2*PI*f)),'#9dbfbb',i===3?2:1);
+ for(let i=0;i<12;i++)s+=curve(sample(64,f=>X(PI*f,PI*i/6)),'#a2c4be',1);
+ const N=X(0,0),P=X(t,p);
+ s+=curve(sample(200,f=>X(t,2*PI*f)),teal,5)+curve(sample(104,f=>X(t*f,p)),rust,5);
+ s+=dot(N,4.5,ink)+dot(P,6,P[2]<0?'#67838e':ink);
+ if(names){
+  const sign=P[0]>=cx?1:-1;
+  s+=label(cx-20,N[1]+3,'N')+label(P[0]+sign*21,P[1]+(P[1]<cy?22:-10),'P');
+ }
+ return s;
+}
+function sphere(){
+ const t=rad(val('theta')),p=rad(val('phi'));
+ set('thetaOut',val('theta')+'°');set('phiOut',val('phi')+'°');
+ set('lat',sin(t).toFixed(3));set('angular',(sin(t)**2).toFixed(3));
+ $('globe').innerHTML=globe(280,182,154,t,p,true);
+}
+function circle(){
+ const r=val('rho'),scale=119/Math.max(1,r),u=scale*r;
+ set('rhoOut',r.toFixed(2));set('euclid',(2*PI*r).toFixed(3));set('spherical',(2*PI*sin(r)).toFixed(3));set('ratio',(100*sin(r)/r).toFixed(2)+'%');
+ const end=[420+u*cos(.65),152-u*sin(.65)];
+ $('compare').innerHTML=globe(140,152,scale,r,.72,false)+'<circle cx="420" cy="152" r="'+u+'" fill="#dde9ed" stroke="'+ink+'" stroke-width="4"/>'+path([[420,152],end],rust,5)+dot([420,152],4.5,ink)+dot(end,5,ink);
+}
+const samples=[[0, 0, 0, 0], [0.25, 1.6, 1.6, 1.6], [0.5, 3.3, 3.1, 3], [0.75, 5.2, 4.7, 4.3], [1, 7.4, 6.3, 5.3], [1.25, 10.1, 7.9, 6], [1.5, 13.4, 9.4, 6.3], [1.75, 17.5, 11, 6.2], [2, 22.8, 12.6, 5.7], [2.25, 29.5, 14.1, 4.9], [2.5, 38, 15.7, 3.8]];
+const models=[['hyp',Math.sinh,rust],['flat',x=>x,ink],['pos',sin,teal]];
+const X=r=>53+188*r,Y=c=>316-7*c;
+function axes(){
+ let s='';
+ for(let a=0;a<=40;a+=10)s+=path([[53,Y(a)],[523,Y(a)]],'#bcd5d0',1.6)+label(30,Y(a)+7,a,'scale');
+ for(let i=0;i<=5;i++)s+=path([[X(i/2),36],[X(i/2),316]],'#bcd5d0',1.3)+label(X(i/2),344,i/2,'scale');
+ s+=path([[53,23],[53,316],[537,316]],ink,2)+label(28,24,'C')+label(541,309,'ρ');
+ for(const [id,f,c] of models)s+=path(sample(200,u=>[X(2.5*u),Y(2*PI*f(2.5*u))]),c,4);
+ $('lines').innerHTML=s;
+ $('samples').innerHTML=samples.map(([r,...v],j)=>'<tr id="row'+j+'"><td><button id="pick'+j+'">'+r+'</button></td>'+v.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+ samples.forEach(([r],j)=>$('pick'+j).onclick=()=>change('chart',{radius:r}));
+}
+function chart(){
+ const r=val('radius'),i=Math.round(r*4);
+ let s=path([[X(r),28],[X(r),316]],ink,2,'stroke-dasharray="5 5"');
+ set('radiusOut',r.toFixed(2));
+ models.forEach(([id,f,c],j)=>{set(id,samples[i][j+1]);s+=dot([X(r),Y(2*PI*f(r))],6,c)});
+ $('probe').innerHTML=s;
+ samples.forEach((_,j)=>{$('row'+j).className=j===i?'chosen':'';attr('pick'+j,{'aria-pressed':String(j===i)})});
+}
+function move(event){
+ const rect=$('plot').getBoundingClientRect();
+ change('chart',{radius:Math.max(0,Math.min(10,Math.round(((event.clientX-rect.left)*560/rect.width-53)/47)))/4});
+}
+$('plot').onpointerdown=e=>{$('plot').setPointerCapture(e.pointerId);move(e)};
+$('plot').onpointermove=e=>{if($('plot').hasPointerCapture(e.pointerId))move(e)};
+const groups={basis:['a','b','alpha'],roll:['k'],sphere:['theta','phi'],circle:['rho'],chart:['radius']};
+const render={basis,roll,sphere,circle,chart};
+const lang=$('language').getAttribute('href'),initial=new URLSearchParams(location.search);
+function target(){return Object.keys(groups).includes(location.hash.slice(1))?location.hash.slice(1):'basis'}
+let section=target(),animation=0;
+function link(){
+ const params=new URLSearchParams();
+ for(const k of Object.values(groups).flat())params.set(k,$(k).value);
+ $('language').href=lang+'?'+params.toString()+'#'+section;
+}
+function change(name,values={}){
+ if(name==='roll')cancelAnimationFrame(animation);
+ section=name;for(const [k,v] of Object.entries(values))$(k).value=v;
+ render[name]();link();
+}
+function animate(k){
+ cancelAnimationFrame(animation);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){change('roll',{k});return}
+ const start=performance.now(),a=val('k');
+ function frame(now){
+  const t=Math.min(1,Math.max(0,(now-start)/660));
+  change('roll',{k:(a+(k-a)*t*t*(3-2*t)).toFixed(2)});
+  if(t<1)animation=requestAnimationFrame(frame);
+ }
+ animation=requestAnimationFrame(frame);
+}
+axes();
+for(const [name,keys] of Object.entries(groups)){
+ for(const key of keys){
+  const el=$(key),v=Number(initial.get(key)),q=(v-el.min)/el.step;
+  if(initial.has(key)&&v>=Number(el.min)&&v<=Number(el.max)&&Math.abs(q-Math.round(q))<1e-7)el.value=v;
+  el.addEventListener('input',()=>change(name));
+ }
+ $(name+'Reset').onclick=()=>{for(const key of keys)$(key).value=$(key).defaultValue;change(name)};
+ render[name]();
+}
+$('orthogonal').onclick=()=>change('basis',{a:1,b:1,alpha:90});
+$('equator').onclick=()=>change('sphere',{theta:90});
+$('small').onclick=()=>change('circle',{rho:.1});
+$('unroll').onclick=()=>animate(0);$('curl').onclick=()=>animate(1);
+window.addEventListener('hashchange',()=>{section=target();link()});link();
+</script></body></html>

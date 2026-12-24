@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>几何实验 · 黎曼几何第一章</title>
+<style>
+:root{--ink:#102f48;--gray:#4e6876;--teal:#00746b;--line:#cedfdf;--mist:#eaf6f3;--mint:#a1eadd;--rust:#b64824;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f5f8f7;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(92%,1080px);margin:auto}nav,.row,.control,.out,.buttons{display:flex;align-items:center;gap:14px;justify-content:space-between}header{background:var(--ink)}nav{min-height:62px}
+a{color:var(--teal);font-weight:600;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}nav a{color:var(--mint)}#language{color:white;border:1px solid #90a9b9;border-radius:24px;padding:4px 15px}a,button,input{touch-action:manipulation;cursor:pointer}:focus-visible{outline:3px solid #c5652b;outline-offset:3px}
+h1,h2,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.24;text-wrap:balance}h1{font-size:clamp(27px,3.4vw,42px);margin:27px 0 10px}h2{font-size:clamp(22px,2.4vw,30px)}.links{display:flex;gap:8px 25px;flex-wrap:wrap;margin-bottom:26px}
+section{scroll-margin:14px;padding:23px 26px;background:white;border-radius:14px;border:1px solid var(--line);margin-bottom:24px}
+.eyebrow{font-size:15px;font-weight:680;color:var(--teal);letter-spacing:.06em;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;gap:28px;margin:20px 0}
+.figure{background:#f3f8f7;border-radius:10px;overflow:hidden}
+svg{display:block;width:100%}svg text{font:italic 28px Georgia,serif;text-anchor:middle;stroke:#f3f8f7;stroke-width:5px;paint-order:stroke;fill:var(--ink)}
+.rule{color:var(--ink);background:var(--mist);font:21px/1.6 var(--serif);text-align:center;padding:8px 7px}
+label{font-weight:550}output{color:var(--rust);font-weight:680}.control{gap:7px}.slider{margin:0 0 12px}input{display:block;width:100%;height:28px;accent-color:var(--teal);margin:0}
+.ticks{color:var(--gray);font-size:14px;display:flex;justify-content:space-between}
+.buttons{flex-wrap:wrap;justify-content:start;gap:8px}button{padding:9px 11px;font-family:inherit;line-height:1.35;color:var(--teal);border-radius:7px;border:1px solid var(--teal);background:white;font-size:14px;font-weight:600}
+button:first-child{color:white;background:var(--teal)}button:hover{color:white;background:var(--ink)}
+.out{flex-wrap:wrap;justify-content:space-evenly;border-block:1px solid var(--line);padding:17px 0;margin-bottom:16px;gap:20px}
+.math{font:24px/1.36 var(--serif);white-space:nowrap}.metric,.matrix{display:flex;align-items:center;gap:12px}.matrix{display:grid;grid-template-columns:repeat(2,minmax(3em,1fr));gap:3px 15px;text-align:center;padding:5px 10px;border-inline:2px solid var(--ink);border-radius:14px/45%;color:var(--teal);font:21px/1.32 ui-monospace,Menlo,monospace}
+.matrix span:nth-child(2),.matrix span:nth-child(3){color:var(--rust)}small{font-size:15px;color:var(--gray);display:block;margin-bottom:5px}.out div{text-align:center}p{line-height:1.72}footer{padding:4px 0 32px}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:16px}.figure{width:min(100%,505px);margin:auto}section{padding:17px}.out{gap:16px}body{font-size:15px}.links{font-size:14px}.matrix{font-size:18px}.math{font-size:22px}.rule{font-size:19px}.buttons button{min-height:42px}}
+</style></head>
+<body><header><nav><a href="1zh.html">← 黎曼几何 · 第一章</a><a id="language" href="1en-lab.html">English</a></nav></header>
+<main>
+<h1>从基向量到度规</h1>
+<div class="links"><a href="#basis">1.4.4　度规矩阵</a><a href="#polar">1.6.3　极坐标与弧长</a></div>
+<section id="basis">
+<div class="eyebrow">1.4.4　一个交互式例子</div>
+<h2>基向量怎样决定度规矩阵？</h2>
+<div class="grid">
+<div class="figure">
+<svg viewBox="0 0 560 330" role="img" aria-label="以同一个原点为起点的两个基向量及其夹角">
+<defs><pattern id="grid" x="221" y="262" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M0 48V0H48" fill="none" stroke="#bdd6d1" stroke-width="1.3"/></pattern>
+<marker id="tip1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#00746b"/></marker>
+<marker id="tip2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#102f48"/></marker></defs>
+<rect x="18" y="18" width="524" height="294" fill="url(#grid)"/>
+<path id="angle" fill="#f6deca" stroke="#b64824" stroke-width="2.5"/>
+<line id="v1" x1="221" y1="262" stroke="#00746b" stroke-width="6" marker-end="url(#tip1)"/>
+<line id="v2" x1="221" y1="262" stroke="#102f48" stroke-width="6" marker-end="url(#tip2)"/>
+<circle cx="221" cy="262" r="5.5" fill="#102f48"/>
+<text x="200" y="292">O</text><text id="label1" style="fill:#00746b">e₁</text><text id="label2">e₂</text></svg>
+<div class="rule"><i>g</i>₁₂ = <i>g</i>₂₁ = ‖<i>e</i>₁‖ ‖<i>e</i>₂‖ cos <i>θ</i></div>
+</div>
+<div>
+<div class="slider"><div class="control"><label for="a">基向量 e₁ 的长度</label><output id="aOut" for="a">1.5</output></div><input type="range" id="a" min="0.5" max="2" step="0.1" value="1.5"><div class="ticks"><span>0.5</span><span>2</span></div></div><div class="slider"><div class="control"><label for="b">基向量 e₂ 的长度</label><output id="bOut" for="b">1.0</output></div><input type="range" id="b" min="0.5" max="2" step="0.1" value="1.0"><div class="ticks"><span>0.5</span><span>2</span></div></div><div class="slider"><div class="control"><label for="theta">两个基向量的夹角 θ</label><output id="thetaOut" for="theta">60°</output></div><input type="range" id="theta" min="30" max="150" step="5" value="60"><div class="ticks"><span>30°</span><span>90°</span><span>150°</span></div></div>
+<div class="buttons"><button id="orthogonal">恢复标准正交基</button><button id="basisReset">还原示例</button></div>
+</div></div>
+<div class="out" aria-live="polite">
+<div><small>对应的度规矩阵</small><div class="metric"><div class="math"><i>G</i> =</div><div class="matrix"><span id="g11"></span><span id="g12"></span><span id="g21"></span><span id="g22"></span></div></div></div>
+<div><small>行列式</small><div class="math">det <i>G</i> = <output id="det"></output></div></div>
+</div>
+<p>尤其注意，当两个基向量垂直时，非对角元素变为零。当基向量的长度又同时等于 1 时，度规矩阵就是单位矩阵。</p>
+</section>
+<section id="polar">
+<div class="eyebrow">1.6.3　极坐标</div>
+<h2>为什么角度方向的度规分量是 r²？</h2>
+<div class="grid"><div class="figure">
+<svg viewBox="0 0 560 330" role="img" aria-label="由半径和角度变化确定的扇形，橙色曲线为所求圆弧">
+<path d="M22 266H538" stroke="#bdd6d1" stroke-width="2"/>
+<g id="rings" fill="none" stroke="#bdd6d1" stroke-width="1.6"><path d="M219 266a51 51 0 0 1 102 0"/><path d="M168 266a102 102 0 0 1 204 0"/><path d="M117 266a153 153 0 0 1 306 0"/><path d="M66 266a204 204 0 0 1 408 0"/></g>
+<path id="sector" fill="#b8e4db" fill-opacity=".75" stroke="#00746b" stroke-width="3.5"/>
+<path id="arc" stroke="#b64824" fill="none" stroke-width="7" stroke-linecap="round"/>
+<circle cx="270" cy="266" r="5.5" fill="#102f48"/><text x="249" y="298">O</text>
+<text id="radiusLabel" style="fill:#00746b">r</text><text id="deltaLabel" style="fill:#b64824">Δθ</text>
+</svg>
+<div class="rule"><i>g</i><sub>θθ</sub> = <i>r</i>²　 ·　 Δ<i>s</i> = <i>r</i> |Δ<i>θ</i>|</div></div>
+<div>
+<div class="slider"><div class="control"><label for="r">半径 r</label><output id="rOut" for="r">2</output></div><input type="range" id="r" min="0.5" max="4" step="0.5" value="2"><div class="ticks"><span>0.5</span><span>4</span></div></div><div class="slider"><div class="control"><label for="delta">角度变化 Δθ</label><output id="deltaOut" for="delta">45°</output></div><input type="range" id="delta" min="10" max="150" step="5" value="45"><div class="ticks"><span>10°</span><span>150°</span></div></div>
+<div class="buttons"><button id="polarReset">还原示例</button></div>
+</div></div>
+<div class="out" aria-live="polite">
+<div><small>角度变化（弧度）</small><div class="math">Δ<i>θ</i> ≈ <output id="radians"></output></div></div>
+<div><small>角方向度规分量</small><div class="math"><i>g</i><sub>θθ</sub> = <output id="gtt"></output></div></div>
+<div><small>圆弧长度</small><div class="math"><i>r</i>Δ<i>θ</i> ≈ <output id="length"></output></div></div></div>
+<p>半径越大，同样的角度变化所对应的实际位移就越大。保持角度变化不变，试着把半径从 2 调到 4，观察弧长和度规分量各增加到原来的几倍。</p>
+</section><footer class="row"><a href="1zh.html">← 返回学习页</a><a href="#basis">回到第一个示例 ↑</a></footer>
+</main>
+<script>
+'use strict';
+const $=key=>document.getElementById(key), set=(k,v)=>{$(k).textContent=v}, val=k=>Number($(k).value);
+const attr=(k,pairs)=>{for(const [key,v] of Object.entries(pairs)) $(k).setAttribute(key,v)};
+const rad=t=>t*Math.PI/180, ids=['a','b','theta','r','delta'];
+const lang=$('language').getAttribute('href'),initial=new URLSearchParams(location.search);
+let section=location.hash==='#polar'?'polar':'basis';
+function link(){
+ const params=new URLSearchParams();
+ for(const id of ids) params.set(id,$(id).value);
+ $('language').href=lang+'?'+params.toString()+'#'+section;
+}
+function basis(){
+ const a=val('a'),b=val('b'),deg=val('theta'),t=rad(deg),c=deg===90?0:Math.cos(t),s=Math.sin(t);
+ set('aOut',a.toFixed(1));set('bOut',b.toFixed(1));set('thetaOut',deg+'°');
+ set('g11',(a*a).toFixed(2));set('g22',(b*b).toFixed(2));set('g12',(a*b*c).toFixed(2));set('g21',(a*b*c).toFixed(2));set('det',((a*b*s)**2).toFixed(4));
+ const x=221,y=262,u=x+96*a,v=x+96*b*c,w=y-96*b*s,h=Math.min(58,68*a,68*b);
+ attr('v1',{x2:u,y2:y});attr('v2',{x2:v,y2:w});
+ attr('label1',{x:u+24,y:y+23});attr('label2',{x:v+24*c,y:w-24*s+3});
+ attr('angle',{d:'M'+x+' '+y+'h'+h+'A'+h+' '+h+' 0 0 0 '+(x+h*c)+' '+(y-h*s)+'Z'});
+}
+function polar(){
+ const r=val('r'),deg=val('delta'),t=rad(deg),x=270,y=266,h=r*51;
+ set('rOut',r.toFixed(1).replace(/\.0$/,''));set('deltaOut',deg+'°');set('gtt',(r*r).toFixed(2));set('radians',t.toFixed(4));set('length',(r*t).toFixed(3));
+ const part='A'+h+' '+h+' 0 0 0 '+(x+h*Math.cos(t))+' '+(y-h*Math.sin(t));
+ attr('sector',{d:'M'+x+' '+y+'h'+h+part+'Z'});attr('arc',{d:'M'+(x+h)+' '+y+part});
+ attr('radiusLabel',{x:x+h*.58+10,y:y+32});
+ attr('deltaLabel',{x:x+(h+37)*Math.cos(t/2),y:y-(h+37)*Math.sin(t/2)+5});
+}
+function refresh(id){
+ section=['delta','r','polarReset'].includes(id)?'polar':'basis';
+ basis();polar();link();
+}
+for(const key of ids){
+ const el=$(key),v=Number(initial.get(key));
+ if(initial.has(key)&&v>=Number(el.min)&&v<=Number(el.max)&&Math.abs((v-el.min)/el.step-Math.round((v-el.min)/el.step))<1e-7)el.value=v;
+ el.addEventListener('input',()=>refresh(key));
+}
+for(const [id,keys] of [['basisReset',ids.slice(0,3)],['polarReset',ids.slice(3)]]){
+ $(id).onclick=()=>{for(const k of keys)$(k).value=$(k).defaultValue;refresh(id)};
+}
+$('orthogonal').onclick=()=>{$('a').value=1;$('b').value=1;$('theta').value=90;refresh('a')};
+window.addEventListener('hashchange',()=>{section=location.hash==='#polar'?'polar':'basis';link()});
+basis();polar();link();
+</script></body></html>
