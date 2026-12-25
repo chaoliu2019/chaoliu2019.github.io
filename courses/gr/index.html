@@ -10,6 +10,11 @@
   <link rel="alternate" hreflang="zh-CN" href="./">
   <link rel="stylesheet" href="catalog.css">
   <link rel="stylesheet" href="series.css">
+<style>
+@media(max-width:700px){html[lang=en] .series-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+html[lang=en] .series-switch a{display:block;min-width:0;padding:10px 0 8px;align-self:stretch;text-wrap:balance;overflow-wrap:anywhere;font-size:clamp(12px,3.3vw,14px)}}
+@media(max-width:430px){.series-switch{justify-content:space-between;gap:4px}.series-switch a{font-size:clamp(12px,3.4vw,14px)}}
+</style>
 </head>
 <body>
   <a class="skip" href="#library" data-en="Skip to lectures">跳到课程目录</a>
@@ -31,6 +36,7 @@
       <a id="bkl" href="../index.html" data-en="The BKL Conjecture">BKL 猜想</a>
       <a id="riemann" href="../riemann/" data-en="Riemannian Geometry">黎曼几何</a>
       <a id="gr" href="index.html" aria-current="page" data-en="General Relativity">广义相对论</a>
+      <a id="qm" href="../qm/" data-en="Quantum Mechanics">量子力学</a>
     </nav>
   <main id="library">
     <article id="lecture-1">
@@ -89,5 +95,13 @@
   <footer data-en="Each study page includes the notes and transcript. Switch languages to return to the same line.">学习页内可查阅讲义和字幕。切换语言时可回到同一行。</footer>
   <script src="sources.js"></script>
   <script src="catalog.js"></script>
+<script>
+if(new URLSearchParams(location.search).get('lang')==='en'){
+  for(const id of ["qm"]){
+    const a=document.getElementById(id);
+    a.href=a.getAttribute('href')+'index.html?lang=en';
+  }
+}
+</script>
 </body>
 </html>
