@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f48">
+<title>量子力学第一讲 · 交互演示</title>
+<style>
+:root{--ink:#102f48;--muted:#476274;--teal:#006c61;--line:#cbdddc;--soft:#e8f5f1;--blue:#548cc8;--orange:#d48b44;--paper:#f5f8f7;--serif:"Iowan Old Style",Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);font-weight:620;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,a{cursor:pointer;touch-action:manipulation}button,input{font:inherit}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #c55d28;outline-offset:4px}
+header{position:sticky;z-index:10;top:0;background:var(--ink)}main,nav{width:min(92%,1096px);margin:auto}
+nav,footer,.row,.actions,.navlinks,.titlebar,.ticks,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{min-height:58px}nav a{color:#b2f0df;font-size:15px}#language{border:1px solid #7797aa;color:white;border-radius:24px;padding:3px 16px;white-space:nowrap}
+h1,h2,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.24;text-wrap:balance}h1{font-size:clamp(28px,3.2vw,42px);margin:26px 0 13px}h2{font-size:clamp(22px,2.35vw,30px)}
+.navlinks{justify-content:flex-start;gap:8px 28px;flex-wrap:wrap;margin-bottom:24px}.navlinks span{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);padding-right:6px}
+section{scroll-margin-top:73px;background:white;border-radius:13px;border:1px solid var(--line);margin-bottom:22px;padding:21px 26px}
+.titlebar{font-weight:640;color:var(--muted);font-size:14px;margin-bottom:6px}.titlebar a{white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;margin:19px 0 17px;align-items:center}
+figure,.pairfig{border-radius:10px;overflow:hidden;background:#f4f8fb;border:1px solid #dbe6ec}
+svg{display:block;width:100%;max-height:355px;margin:auto;color:#163650;padding:8px}svg text{font-family:inherit}.halo{paint-order:stroke;stroke:#f4f8fb;stroke-width:2.5px;stroke-linejoin:round}
+figcaption,.formula{padding:12px 8px;background:var(--soft);display:flex;align-items:center;justify-content:space-evenly;gap:2px 13px;flex-wrap:wrap;font:20px/1.45 Georgia,"Times New Roman",serif;text-align:center}
+.formula{border-radius:8px;margin-top:13px}figcaption span,.formula span{white-space:nowrap}sup{line-height:0;font-size:.75em}
+label{font-weight:630}.slider+.slider{margin-top:12px}.ticks{font-size:13px;color:var(--muted)}.ticks span:last-child{text-align:right}.ticks .edge{max-width:46%}
+output{white-space:nowrap;font-weight:650;color:#a5421f;letter-spacing:.01em}input{margin:0;display:block;accent-color:var(--teal);height:34px;width:100%}
+.readings{margin:13px 0 15px}.reading{border-top:1px solid var(--line);padding:9px 0}.reading output{font-size:20px}
+.actions{justify-content:flex-start;gap:7px;flex-wrap:wrap}button{background:white;color:var(--teal);border:1px solid #80a9a3;border-radius:7px;padding:8px 12px;min-height:39px;font-size:14px;font-weight:620;line-height:1.35}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.reset{border-color:var(--line);color:var(--muted)}
+.track{height:6px;margin-top:6px;background:#e1eaf0;border-radius:8px;overflow:hidden}.track i{height:100%;display:block;background:var(--blue)}.alt .track i{background:var(--orange)}
+.legend{justify-content:center;font-size:14px;gap:24px;padding-top:8px}.swatch{display:inline-block;vertical-align:middle;width:21px;margin-right:6px;border-top:3px solid var(--blue)}.alt .swatch{border-color:var(--orange)}.dash .swatch{border-top:2px dashed #667986}
+p{line-height:1.76}.fine{font-size:14px;color:var(--muted);margin-top:7px}.caption{font-size:14px;line-height:1.6;color:var(--muted)}
+#phase .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}#phase .panel{padding:0 9px}
+#phase svg{max-height:275px}#phase #outputs{padding-top:0}#phase #interferometer{padding-bottom:0}
+#phase .controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;margin-bottom:16px}#phase .actions{margin-top:12px}#phase .readings{margin:0}
+#bloch figcaption{font-size:21px}#bloch .readings{margin-bottom:6px}#coords{font:17px/1.45 Georgia,serif;font-variant-numeric:tabular-nums;text-align:center;padding:5px 6px 8px}
+#visibility .legend{flex-wrap:wrap;gap:5px 18px}#visibility .reading:first-child output{color:#075a94;font-size:25px}
+footer{font-size:15px;padding:0 0 35px}
+@media(max-width:860px){.grid,#phase .grid,#phase .controls{gap:15px}.grid{grid-template-columns:1fr 1fr}section{padding:17px}.titlebar{font-size:13px}.navlinks{gap:8px 18px}body{font-size:15px}button{padding:8px 10px}figcaption,.formula,#bloch figcaption{font-size:18px}.reading output{font-size:18px}}
+@media(max-width:720px){main,nav{width:94%}.grid,#phase .grid,#phase .controls{grid-template-columns:minmax(0,1fr);gap:13px}.grid{margin:15px 0}.titlebar{margin-bottom:8px}.navlinks{display:grid;grid-template-columns:auto auto;justify-content:start;margin-bottom:17px}.navlinks a{font-size:14px}figure{width:min(100%,530px);margin:auto}section{padding:14px}svg{max-height:300px;padding:5px}#phase svg{max-height:220px}#phase .panel{padding:0}#phase .grid{grid-template-columns:1fr 1fr}button{min-height:42px}#coords{font-size:16px}.actions{gap:6px}.readings{margin:11px 0}.ticks{font-size:12px}#language{padding:3px 10px}nav a{font-size:14px}}
+@media(max-width:560px){#phase .grid{grid-template-columns:minmax(0,1fr)}#phase svg{max-height:200px}.navlinks{gap:7px 14px}.navlinks span{font-size:12px}#phase .legend{padding-top:3px}#phase .actions{margin-top:8px}.titlebar,footer{font-size:13px}h1{margin-top:20px}.reading{padding:6px 0}#visibility .legend{font-size:13px}section{padding:12px}}
+@media(max-width:370px){body{font-size:14px}.navlinks a,nav a{font-size:13px}.navlinks{gap:8px}.navlinks span{padding-right:3px}section{padding:10px}#coords{font-size:14px}.formula,figcaption,#bloch figcaption{font-size:16px}.reading output{font-size:16px}.actions button{padding:7px 8px}.titlebar,footer{font-size:12px}}
+</style>
+</head>
+<body>
+<header><nav><a id="back" href="1zh.html#line=172">← 量子力学 · 第一讲</a><a id="language" href="1en-lab.html" lang="en">English</a></nav></header>
+<main>
+<h1>从经典轨道到量子干涉</h1>
+<div class="navlinks">
+<a href="#oscillator"><span>1.2.2</span>谐振子</a>
+<a href="#phase"><span>1.7.4</span>相位与探测</a>
+<a href="#bloch"><span>1.8.2</span>Bloch 球</a>
+<a href="#visibility"><span>1.10.3</span>干涉可见度</a>
+</div>
+<section id="oscillator">
+<div class="titlebar"><span>演示 01　·　§ 1.2.2</span><a href="1zh.html#line=172">回到本段课程 →</a></div>
+<h2>经典谐振子的相空间演化</h2>
+<div class="grid">
+<figure><svg fill="currentColor" width="100%" viewBox="0 0 340 265" id="orbit" role="img" aria-label="相空间椭圆上，橙色点标出当前的位置和动量。"><defs><marker id="axisarrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="currentColor" /></marker></defs><g stroke="currentColor" opacity=".1" stroke-width=".7"><path d="M140 20V240 M200 20V240 M35 100H305 M35 160H305" /><path d="M110 20V240 M230 20V240 M35 70H305 M35 190H305" /><path d="M80 20V240 M260 20V240 M35 40H305 M35 220H305" /><path d="M50 20V240 M290 20V240 M35 10H305 M35 250H305" /></g><path d="M25 130H315 M170 250V14" stroke="currentColor" stroke-width="1.2" marker-end="url(#axisarrow)" fill="none" /><ellipse cx="170" cy="130" rx="103" ry="88" fill="#64748b" fill-opacity=".05" stroke="#648bc0" stroke-width="2" /><path d="M170 42 A103 88 0 0 1 273 130" fill="none" stroke="#648bc0" stroke-width="2.5" /><path d="M264 119 L273 130 L278 116" fill="none" stroke="#648bc0" stroke-width="2" /><path d="M170 130H248.90257764125474V186.56530965241546" fill="none" stroke="currentColor" opacity=".4" stroke-dasharray="4 4" id="projection" /><circle cx="273" cy="130" r="3" fill="#648bc0" /><g fill="currentColor" font-size="12"><text x="319" y="145">q</text><text x="181" y="20">p</text><text x="155" y="145">O</text><text x="283" y="116">初态</text></g><text x="12" y="254" fill="currentColor" opacity=".85" font-size="11">H = 常数</text><circle cx="248.90257764125474" cy="186.56530965241546" r="6.5" fill="#dc7845" stroke="white" stroke-width="1.4" id="bodyPoint" /></svg><figcaption><span>q/A = cos(ωt)</span><span>p/(mωA) = −sin(ωt)</span></figcaption></figure>
+<div><div class="slider"><div class="row"><label for="time">演化时间 ωt</label><output id="timeOut" for="time"></output></div><input id="time" type="range" min="0" max="360" step="1" value="40"><div class="ticks" aria-hidden="true"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div></div>
+<div class="readings" aria-live="polite">
+<div class="reading row"><span>归一化位置 q/A</span><output for="time" id="q"></output></div>
+<div class="reading row"><span>归一化动量 p/(mωA)</span><output for="time" id="p"></output></div>
+</div>
+<div class="actions"><button id="play">播放一周</button><button data-set="time=0">0°</button><button data-set="time=90">90°</button><button data-set="time=180">180°</button><button data-set="time=270">270°</button><button class="reset" data-set="time=40">还原</button></div>
+</div></div>
+<p>取初始条件 q(0) = A，p(0) = 0。改变时间，状态沿固定的相空间椭圆运动。</p>
+<p class="fine">从最右端出发，先向下走。四分之一个周期后，位置为零，动量达到负的最大幅度。</p>
+</section>
+<section id="phase">
+<div class="titlebar"><span>演示 02　·　§ 1.7.4</span><a href="1zh.html#line=406">回到本段课程 →</a></div>
+<h2>改变相位，观察两个探测器的概率</h2>
+<div class="grid">
+<figure><svg fill="currentColor" width="100%" viewBox="0 -7 340 200" id="interferometer" role="img" aria-label="单光子干涉仪。下方路径 B 上的调节器改变相对相位。"><defs><marker id="ia" markerWidth="5" markerHeight="5" refX="4" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5Z" fill="currentColor" /></marker></defs><path d="M14 130H77" stroke="#64748b" stroke-width="2.5" /><circle cx="36" cy="130" r="4.5" fill="#64748b" /><path d="M77 130V37H217 M77 130H217V37" fill="none" stroke-width="2.5" stroke="#548cc8" /><path d="M77 130H217V37" stroke="#d48b44" stroke-width="2.5" fill="none" /><g stroke="currentColor" stroke-width="4" opacity=".8"><path d="M66 26L88 48" /><path d="M206 119L228 141" /></g><g stroke="#8097ad" stroke-width="6"><path d="M66 141L88 119" /><path d="M206 48L228 26" /></g><rect x="125" y="114" width="45" height="32" rx="4" fill="#fff1de" fill-opacity="1" stroke="#d48b44" /><text x="147" y="134" text-anchor="middle" fill="currentColor" font-size="12" id="plate">0°</text><path d="M217 37H273" stroke="#548cc8" stroke-opacity="1" stroke-width="8" id="beam0" /><path d="M217 37V8H273" stroke="#d48b44" stroke-opacity="0.12" stroke-width="1" id="beam1" /><rect x="274" y="25" width="55" height="25" rx="5" fill="#548cc8" fill-opacity="0.75" stroke="#548cc8" id="box0" /><rect x="274" y="0" width="55" height="21" rx="5" fill="#d48b44" fill-opacity="0.1" stroke="#d48b44" id="box1" /><text x="301" y="41" font-size="11" text-anchor="middle" fill="currentColor" font-weight="700">D₀</text><text x="301" y="14" font-size="11" text-anchor="middle" fill="currentColor" font-weight="700">D₁</text><g fill="currentColor" font-size="11"><text x="3" y="153">单光子</text><text x="95" y="28">路径 A</text><text x="103" y="116" text-anchor="middle">路径 B</text><text x="147" y="166" text-anchor="middle">相位调节</text></g></svg><figcaption><span>P(D₀) = cos²(φ/2)</span><span>P(D₁) = sin²(φ/2)</span></figcaption></figure>
+<figure><div class="legend"><span><i class="swatch"></i>D₀</span><span class="alt"><i class="swatch"></i>D₁</span></div><svg fill="currentColor" width="100%" viewBox="0 0 340 185" id="outputs" role="img" aria-label="两个探测器的概率曲线，横轴为相对相位，竖虚线标出当前相位。"><line x1="34" x2="324" y1="144" y2="144" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3" /><text x="27" y="148" text-anchor="end" font-size="10" fill="currentColor">0</text><line x1="34" x2="324" y1="113.5" y2="113.5" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3" /><text x="27" y="117.5" text-anchor="end" font-size="10" fill="currentColor">0.25</text><line x1="34" x2="324" y1="83" y2="83" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3" /><text x="27" y="87" text-anchor="end" font-size="10" fill="currentColor">0.5</text><line x1="34" x2="324" y1="52.5" y2="52.5" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3" /><text x="27" y="56.5" text-anchor="end" font-size="10" fill="currentColor">0.75</text><line x1="34" x2="324" y1="22" y2="22" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3" /><text x="27" y="26" text-anchor="end" font-size="10" fill="currentColor">1</text><path d="M34 20V144H325" stroke="currentColor" stroke-opacity=".55" fill="none" /><polyline points="" stroke="#548cc8" stroke-width="2.3" fill="none" id="curve0" /><polyline points="" stroke="#d48b44" stroke-width="2.3" fill="none" id="curve1" /><line x1="34" x2="34" y1="19" y2="145" stroke="currentColor" stroke-opacity=".55" stroke-dasharray="4 3" id="cursor" /><circle cx="34" cy="22" r="5.1" fill="#548cc8" id="dot0" stroke="white" stroke-width="1" /><circle cx="34" cy="144" r="3.4" fill="#d48b44" id="dot1" stroke="white" stroke-width="1" /><text x="34" y="161" font-size="11" text-anchor="middle" fill="currentColor">0</text><text x="106.5" y="161" font-size="11" text-anchor="middle" fill="currentColor">π/2</text><text x="179" y="161" font-size="11" text-anchor="middle" fill="currentColor">π</text><text x="251.5" y="161" font-size="11" text-anchor="middle" fill="currentColor">3π/2</text><text x="324" y="161" font-size="11" text-anchor="middle" fill="currentColor">2π</text><text x="178" y="179" font-size="11" fill="currentColor" text-anchor="middle">相位 φ</text></svg></figure>
+</div>
+<div class="controls">
+<div class="panel"><div class="slider"><div class="row"><label for="phaseAngle">相对相位 φ</label><output id="phaseAngleOut" for="phaseAngle"></output></div><input id="phaseAngle" type="range" min="0" max="360" step="1" value="0"><div class="ticks" aria-hidden="true"><span>0</span><span>π/2</span><span>π</span><span>3π/2</span><span>2π</span></div></div>
+<div class="actions"><button data-set="phaseAngle=0">0</button><button data-set="phaseAngle=90">π/2</button><button data-set="phaseAngle=180">π</button><button data-set="phaseAngle=270">3π/2</button><button data-set="phaseAngle=360">2π</button></div></div>
+<div class="readings" aria-live="polite">
+<div class="reading"><div class="row"><span>探测器 D₀</span><output for="phaseAngle" id="d0"></output></div><div class="track"><i id="d0bar"></i></div></div>
+<div class="reading alt"><div class="row"><span>探测器 D₁</span><output for="phaseAngle" id="d1"></output></div><div class="track"><i id="d1bar"></i></div></div>
+</div></div>
+<p>这些概率由理想量子模型计算得出，并非实际采集的实验数据。每次测量只得到一个探测结果，重复大量实验才会显示出这样的概率分布。</p>
+</section>
+<section id="bloch">
+<div class="titlebar"><span>演示 03　·　§ 1.8.2</span><a href="1zh.html#line=465">回到本段课程 →</a></div>
+<h2>Bloch 球上的二维纯态</h2>
+<div class="grid">
+<figure><svg fill="currentColor" width="100%" viewBox="15 0 310 236" id="sphere" role="img" aria-label="橙色向量的末端是球面上的量子态。北极和南极对应基矢 A 和 B。"><defs><radialGradient id="blsphere" cx="35%" cy="25%"><stop offset="0" stop-color="#789cce" stop-opacity=".04" /><stop offset="1" stop-color="#789cce" stop-opacity=".17" /></radialGradient><marker id="blv" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#dc7845" /></marker></defs><circle cx="170" cy="123" r="83" fill="url(#blsphere)" stroke="currentColor" stroke-opacity=".4" /><polyline points="241.878,102.25 239.13035862550078,100.03431690374937 236.1098913081634,97.90926886665706 232.8285184525691,95.88324248248335 229.29919013826228,93.96423355176319 225.53583501170272,92.15981552603432 221.5533053162616,90.47710961888414 217.36731827720206,88.92275670177295 212.99439407297163,87.50289109554828 208.45179063760548,86.22311636108303 203.75743555154486,85.08848318458064 198.92985528966756,84.10346944482421 193.98810210575564,83.27196254103457 188.9516788419537,82.59724405108159 183.84046195996106,82.0819767805956 178.67462309771807,81.72819425408994 173.4745494611667,81.5372926895689 168.26076336526273,81.510025488293 163.05384124177448,81.64650026144847 157.87433243350685,81.94617840545507 152.7426780954336,82.40787722758832 147.67913052279724,83.0297746135274 142.70367322455215,83.80941621840788 137.83594205758425,84.74372515299967 133.09514773295473,85.8290141267831 128.5,87.061 124.06863380749874,88.43482068724961 119.81853773331412,89.9450543459183 115.76648496496671,91.58574077371544 111.92846710352637,93.35040493086886 108.31963105206867,95.23208249414863 104.9542192377683,97.22334734186919 101.8455134035459,99.31634086139898 99.00578219109656,101.50280296351418 96.44623272216603,103.77410468119727 94.1769663691613,106.12128222422757 92.20693888964843,108.53507235516622 90.54392508206914,111.00594894712219 89.19448810216322,113.52416057902315 88.1639535611912,116.07976902001946 87.4563885081799,118.66268845114097 87.0745853791378,121.26272526941663 87.02005097658599,123.86961831736863 87.29300052289693,126.47307937911275 87.89235681091013,129.06283378324656 88.81575445517663,131.6286609522832 90.05954922705477,134.16043473860137 91.61883243681574,136.64816338772394 93.48745030599933,139.08202897120788 95.65802825356619,141.45242613352264 98.12199999999999,143.75 100.8696413744992,145.96568309625064 103.89010869183659,148.09073113334296 107.1714815474309,150.11675751751665 110.70080986173772,152.0357664482368 114.46416498829726,153.84018447396568 118.4466946837384,155.52289038111587 122.63268172279794,157.07724329822705 127.00560592702837,158.49710890445172 131.54820936239452,159.77688363891696 136.2425644484551,160.91151681541936 141.07014471033244,161.8965305551758 146.01189789424433,162.72803745896542 151.0483211580463,163.4027559489184 156.15953804003897,163.9180232194044 161.32537690228193,164.27180574591006 166.52545053883333,164.46270731043109 171.73923663473724,164.489974511707 176.94615875822558,164.35349973855153 182.12566756649318,164.05382159454493 187.2573219045664,163.5921227724117 192.3208694772028,162.9702253864726 197.29632677544788,162.19058378159212 202.16405794241575,161.25627484700033 206.9048522670453,160.1709858732169 211.5,158.93900000000002 215.93136619250123,157.56517931275042 220.18146226668588,156.0549456540817 224.23351503503326,154.41425922628457 228.07153289647363,152.64959506913112 231.68036894793133,150.76791750585136 235.0457807622317,148.7766526581308 238.15448659645406,146.68365913860106 240.99421780890344,144.4971970364858 243.55376727783394,142.22589531880274 245.8230336308387,139.87871777577243 247.79306111035157,137.4649276448338 249.45607491793083,134.99405105287786 250.80551189783677,132.47583942097685 251.8360464388088,129.92023097998052 252.54361149182012,127.33731154885903 252.9254146208622,124.73727473058337 252.979949023414,122.13038168263141 252.70699947710307,119.52692062088725 252.10764318908986,116.93716621675343 251.1842455448234,114.3713390477168 249.9404507729452,111.83956526139865 248.38116756318425,109.35183661227607 246.51254969400068,106.91797102879212 244.34197174643379,104.54757386647735 241.87800000000001,102.25000000000001" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 3" fill="none" /><polyline points="241.878,102.25 241.7361651859673,97.77768842238538 241.31122050108203,93.40491778558953 240.6048430078767,89.14894541758699 239.61982045560376,85.02656769694548 238.36004027826306,81.05405376519309 236.83047425267574,77.2470813199495 235.03715887715256,73.6206747422158 232.98717154819283,70.18914580200673 230.68860262923383,66.96603717633288 228.1505235216825,63.964069002441455 225.38295086423818,61.19508867724606 222.39680700179622,58.67002410106343 219.2038768799423,56.39884055018349 215.81676153515633,54.390501348476505 212.24882836427838,52.65293249324871 208.5141583695003,51.19299137495199 204.6274905870831,50.01643971419658 200.60416391911428,49.127920822872184 196.46005659786928,48.5309412791172 192.21152352168247,48.22785708845679 187.87533170963542,48.219864385725515 183.46859412979273,48.50699471446953 179.00870216213508,49.088114902458656 174.513256962728,49.96093153379944 170,51.122 165.48674303727202,52.56673809426594 160.99129783786495,54.28944409537728 156.5314058702073,56.283319269777095 152.12466829036455,58.540494703067 147.78847647831756,61.0520623550171 143.53994340213075,63.80811021553133 139.39583608088572,66.79776142282272 135.37250941291688,70.00921718941777 131.48584163049966,73.42980336658036 127.75117163572162,77.04602046338633 124.18323846484367,80.84359692304713 120.7961231200577,84.80754544622408 117.6031929982038,88.922222139052 114.61704913576183,93.17138825244129 111.84947647831754,97.53827426900177 109.31139737076617,102.00564608466647 107.01282845180717,106.55587302382709 104.96284112284746,111.17099741955559 103.16952574732427,115.83280548431192 101.63995972173696,120.52289919144197 100.38017954439626,125.22276888378363 99.3951569921233,129.91386632282757 98.68877949891797,134.57767789014034 98.26383481403269,139.19579765215863 98.122,143.75 98.26383481403269,148.22231157761462 98.68877949891797,152.59508221441047 99.39515699212332,156.851054582413 100.38017954439626,160.97343230305452 101.63995972173696,164.94594623480688 103.16952574732426,168.7529186800505 104.96284112284744,172.37932525778416 107.01282845180718,175.81085419799325 109.31139737076616,179.0339628236671 111.84947647831751,182.03593099755852 114.61704913576182,184.80491132275392 117.60319299820375,187.32997589893654 120.79612312005771,189.60115944981652 124.1832384648437,191.6094986515235 127.75117163572162,193.34706750675127 131.4858416304997,194.807008625048 135.3725094129169,195.98356028580343 139.39583608088574,196.87207917712783 143.53994340213072,197.4690587208828 147.78847647831753,197.7721429115432 152.12466829036458,197.78013561427449 156.5314058702073,197.49300528553047 160.99129783786492,196.91188509754136 165.48674303727202,196.03906846620055 170,194.878 174.51325696272795,193.43326190573407 179.00870216213505,191.7105559046227 183.46859412979268,189.7166807302229 187.87533170963545,187.459505296933 192.21152352168247,184.94793764498291 196.46005659786925,182.19188978446869 200.60416391911423,179.20223857717733 204.62749058708312,175.9907828105822 208.51415836950034,172.57019663341964 212.24882836427838,168.95397953661367 215.81676153515627,165.1564030769529 219.20387687994224,161.19245455377597 222.3968070017962,157.077777860948 225.38295086423818,152.82861174755868 228.15052352168246,148.46172573099824 230.68860262923383,143.99435391533353 232.9871715481928,139.44412697617298 235.03715887715254,134.8290025804444 236.83047425267574,130.16719451568807 238.36004027826306,125.47710080855805 239.61982045560376,120.77723111621638 240.6048430078767,116.08613367717243 241.31122050108203,111.42232210985968 241.7361651859673,106.80420234784134 241.878,102.25000000000001" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 3" fill="none" /><polyline points="128.5,87.061 128.58189077022672,82.61866044428837 128.82723989544917,78.33568758732392 129.2350790947594,74.22898436626895 129.80379881316182,70.31475806256269 130.53115457375114,66.608456339186 131.41427583563757,63.124706275792846 132.4496773226602,59.877256642309426 133.63327277817967,56.878923638820496 134.96039109166637,54.141540315882764 136.4257947334397,51.675909874880375 138.02370042480476,49.491763032724606 139.7478019620114,47.597719619159605 141.59129510395942,46.001254558232645 143.54690442542937,44.708668368183666 145.60691202986237,43.725062296178336 147.76318800837163,43.054318186016005 150.00722252477883,42.69908315826562 152.3301594000495,42.660759163290294 154.72283106358586,42.93949744838963 157.1757947334397,43.53419796089571 159.67936968265852,44.44251368957853 162.22367544469242,45.660859927226966 164.79867080708135,47.18442841785043 167.3941934395335,49.00720633266869 170,51.122 172.6058065604665,53.52046329539668 175.20132919291862,56.19313057998549 177.77632455530758,59.12945405701967 180.32063031734148,62.317845399213965 182.8242052665603,65.74572148257818 185.2771689364141,69.3995540462589 187.66984059995053,73.2649230824046 189.9927774752212,77.32657374534874 192.23681199162837,81.56847655551633 194.39308797013763,85.9738906604567 196.45309557457063,90.52542990333998 198.40870489604058,95.20513143817493 200.25219803798856,99.99452662095581 201.97629957519524,104.87471389696276 203.5742052665603,109.82643339656285 205.0396089083336,114.83014294511656 206.36672722182033,119.86609518701333 207.5503226773398,124.91441551946195 208.58572416436243,129.95518052846856 209.46884542624886,134.96849661744903 210.19620118683818,139.9345785181664 210.7649209052406,144.83382737414564 211.17276010455083,149.64690808840595 211.41810922977328,154.35482563025565 211.5,158.939 211.41810922977328,163.38133955571163 211.17276010455083,167.66431241267608 210.7649209052406,171.77101563373105 210.1962011868382,175.6852419374373 209.4688454262489,179.39154366081397 208.58572416436243,182.87529372420715 207.5503226773398,186.12274335769055 206.36672722182033,189.12107636117952 205.03960890833363,191.85845968411724 203.57420526656034,194.3240901251196 201.97629957519524,196.5082369672754 200.2521980379886,198.40228038084038 198.40870489604058,199.99874544176737 196.45309557457063,201.29133163181632 194.39308797013763,202.27493770382165 192.23681199162834,202.94568181398398 189.99277747522117,203.30091684173436 187.6698405999505,203.33924083670968 185.27716893641414,203.06050255161037 182.8242052665603,202.4658020391043 180.32063031734145,201.55748631042144 177.77632455530758,200.33914007277303 175.20132919291865,198.81557158214957 172.6058065604665,196.99279366733128 170,194.87800000000001 167.39419343953352,192.47953670460333 164.79867080708138,189.8068694200145 162.22367544469245,186.87054594298036 159.67936968265852,183.68215460078602 157.1757947334397,180.25427851742182 154.7228310635859,176.60044595374112 152.33015940004952,172.73507691759545 150.0072225247788,168.67342625465125 147.76318800837163,164.43152344448367 145.60691202986237,160.0261093395433 143.5469044254294,155.47457009666005 141.59129510395945,150.79486856182515 139.74780196201144,146.0054733790442 138.02370042480473,141.1252861030372 136.4257947334397,136.17356660343717 134.9603910916664,131.16985705488344 133.63327277817967,126.13390481298676 132.4496773226602,121.08558448053805 131.41427583563757,116.04481947153141 130.53115457375114,111.03150338255097 129.80379881316182,106.0654214818336 129.2350790947594,101.16617262585437 128.82723989544917,96.35309191159408 128.58189077022672,91.64517436974432 128.5,87.06100000000002" stroke="currentColor" stroke-opacity=".2" stroke-dasharray="4 3" fill="none" /><line x1="170" y1="123" x2="267.0353" y2="94.9875" stroke="currentColor" stroke-opacity=".6" /><text x="272.0353" y="94.9875" font-size="12" fill="currentColor">x</text><line x1="170" y1="123" x2="113.975" y2="74.48235" stroke="currentColor" stroke-opacity=".6" /><text x="102" y="69" font-size="12" fill="currentColor">y</text><line x1="170" y1="123" x2="170" y2="20.933240000000012" stroke="currentColor" stroke-opacity=".6" /><text x="175" y="20.933240000000012" font-size="12" fill="currentColor">z</text><line x1="191.48048979888495" y1="82.9148236813158" x2="191.48048979888495" y2="82.9148236813158" stroke="#dc7845" stroke-opacity=".6" stroke-dasharray="4 4" id="vertical" /><line x1="170" y1="123" x2="191.48048979888495" y2="82.9148236813158" stroke="#dc7845" stroke-width="2.8" marker-end="url(#blv)" id="vector" /><circle cx="170" cy="51.122" r="3" fill="#548cc8" /><circle cx="170" cy="194.878" r="3" fill="#548cc8" /><text x="202" y="55.122" font-size="12" fill="currentColor" class="halo">|A⟩</text><text x="202" y="198.878" font-size="12" fill="currentColor" class="halo">|B⟩</text><circle cx="191.48048979888495" cy="82.9148236813158" r="4.5" fill="#dc7845" id="statePoint" stroke="white" stroke-width=".9" /><text x="198.48048979888495" y="74.9148236813158" font-size="13" fill="#dc7845" id="psiLabel" class="halo" font-weight="700" text-anchor="middle">ψ</text></svg><div id="coords"></div>
+<figcaption><span>|ψ⟩ ≈ <b id="ampA"></b>|A⟩ + <b id="ampB"></b>e<sup id="exponent"></sup>|B⟩</span></figcaption></figure>
+<div><div class="slider"><div class="row"><label for="theta">极角 θ</label><output id="thetaOut" for="theta"></output></div><input id="theta" type="range" min="0" max="180" step="1" value="90"><div class="ticks" aria-hidden="true"><span>0°</span><span>45°</span><span>90°</span><span>135°</span><span>180°</span></div></div><div class="slider"><div class="row"><label for="phi">相对相位 φ</label><output id="phiOut" for="phi"></output></div><input id="phi" type="range" min="0" max="360" step="1" value="45"><div class="ticks" aria-hidden="true"><span>0°</span><span>90°</span><span>180°</span><span>270°</span><span>360°</span></div></div>
+<div class="readings" aria-live="polite">
+<div class="reading"><div class="row"><span>测得 A 的概率</span><output for="theta" id="probA"></output></div><div class="track"><i id="probAbar"></i></div></div>
+<div class="reading alt"><div class="row"><span>测得 B 的概率</span><output for="theta" id="probB"></output></div><div class="track"><i id="probBbar"></i></div></div>
+</div>
+<div class="actions"><button data-set="theta=0">|A⟩</button><button data-set="theta=180">|B⟩</button><button data-set="theta=90&phi=0">|+⟩</button><button data-set="theta=90&phi=180">|−⟩</button><button class="reset" data-set="theta=90&phi=45">还原</button></div>
+</div></div>
+<p>固定极角 θ，改变相对相位 φ，球面上的点沿纬线移动，A、B 基下的测量概率保持不变。两极是例外，此时改变 φ，球面上的点也不动。改变 θ 才会改变这两个概率。</p>
+<p class="fine">态矢量中的相位以弧度表示，显示的数值经过四舍五入。</p>
+</section>
+<section id="visibility">
+<div class="titlebar"><span>演示 04　·　§ 1.10.3</span><a href="1zh.html#line=580">回到本段课程 →</a></div>
+<h2>路径信息与量子退相干</h2>
+<div class="grid">
+<figure><div class="legend"><span class="dash"><i class="swatch"></i>完整干涉</span><span><i class="swatch"></i>当前干涉</span></div><svg fill="currentColor" width="100%" viewBox="0 0 340 210" id="contrast" role="img" aria-label="蓝色曲线表示探测器 D₀ 的概率随相位的变化，虚线表示完整干涉。"><line x1="33" x2="324" y1="165" y2="165" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3" /><text x="27" y="169" text-anchor="end" fill="currentColor" font-size="10">0</text><line x1="33" x2="324" y1="130" y2="130" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3" /><text x="27" y="134" text-anchor="end" fill="currentColor" font-size="10">0.25</text><line x1="33" x2="324" y1="95" y2="95" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3" /><text x="27" y="99" text-anchor="end" fill="currentColor" font-size="10">0.5</text><line x1="33" x2="324" y1="60" y2="60" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3" /><text x="27" y="64" text-anchor="end" fill="currentColor" font-size="10">0.75</text><line x1="33" x2="324" y1="25" y2="25" stroke="currentColor" stroke-opacity=".12" stroke-dasharray="3 3" /><text x="27" y="29" text-anchor="end" fill="currentColor" font-size="10">1</text><path d="M33 25V165H325" stroke="currentColor" stroke-opacity=".5" fill="none" /><polyline points="" fill="none" stroke="currentColor" stroke-opacity=".64" stroke-dasharray="5 4" id="ideal" stroke-width="1.65" /><polyline points="" fill="none" stroke="#548cc8" stroke-width="3" id="fringe" /><text x="33" y="184" text-anchor="middle" fill="currentColor" font-size="11">0</text><text x="105.75" y="184" text-anchor="middle" fill="currentColor" font-size="11">π/2</text><text x="178.5" y="184" text-anchor="middle" fill="currentColor" font-size="11">π</text><text x="251.25" y="184" text-anchor="middle" fill="currentColor" font-size="11">3π/2</text><text x="324" y="184" text-anchor="middle" fill="currentColor" font-size="11">2π</text><text x="177" y="202" fill="currentColor" font-size="11" text-anchor="middle">相位 φ</text><text x="39" y="15" fill="currentColor" font-size="11">P(D₀)</text></svg><figcaption><span>P(D₀) = ½ [1 + |γ| cos φ]</span><span>δ = 0</span></figcaption></figure>
+<div><div class="slider"><div class="row"><label for="overlap">仪器状态重叠程度 |γ|</label><output id="overlapOut" for="overlap"></output></div><input id="overlap" type="range" min="0" max="1" step="0.01" value="1"><div class="ticks" aria-hidden="true"><span class="edge">完全区分路径</span><span class="edge">完全不能区分路径</span></div></div>
+<div class="readings" aria-live="polite">
+<div class="reading row"><span>干涉可见度 𝒱</span><output id="fringeV" for="overlap"></output></div>
+<div class="reading row"><span>最大概率 P<sub>max</sub></span><output id="pmax" for="overlap"></output></div>
+<div class="reading row"><span>最小概率 P<sub>min</sub></span><output id="pmin" for="overlap"></output></div></div>
+<div class="actions"><button data-set="overlap=0">0</button><button data-set="overlap=0.5">0.50</button><button data-set="overlap=1">1.00</button></div>
+</div></div>
+<p>虚线表示完整干涉。蓝线表示仪器记录路径信息后的干涉，取 δ = 0。把滑块向左拖，两种仪器状态越来越容易区分。它们正交时，蓝线变平，任意相位下 D₀ 的探测概率都是 50%。</p>
+</section>
+<footer><a href="#oscillator">↑ 回到第一个演示</a><a href="1zh.html#line=585">继续听课 →</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), val=id=>Number($(id).value);
+const put=(id,v)=>{$(id).textContent=v}, attr=(id,k,v)=>$(id).setAttribute(k,String(v));
+const set=(id,attrs)=>{for(const [k,v] of Object.entries(attrs))attr(id,k,v)};
+const point=(id,cx,cy)=>set(id,{cx,cy});
+const degree=Math.PI/180, {sin,cos}=Math;
+const fixed=(v,n=3)=>(Math.abs(v)<.5*10**(-n)?0:v).toFixed(n);
+const pct=p=>fixed(100*p,1)+'%';
+const sections={oscillator:172,phase:406,bloch:465,visibility:580};
+const controls={time:'oscillator',phaseAngle:'phase',theta:'bloch',phi:'bloch',overlap:'visibility'};
+const target=$('language').getAttribute('href'), back=$('back').getAttribute('href').split('#')[0];
+const anchor=()=>Object.prototype.hasOwnProperty.call(sections,location.hash.slice(1))?location.hash.slice(1):'oscillator';
+let current=anchor();
+const params=new URLSearchParams(location.search);
+for (const id of Object.keys(controls)){
+  const el=$(id), v=Number(params.get(id)), steps=(v-Number(el.min))/Number(el.step);
+  if(params.get(id)?.trim()&&v>=Number(el.min)&&v<=Number(el.max)&&Math.abs(Math.round(steps)-steps)<1e-7)el.value=String(v);
+}
+function sync(){
+  const p=new URLSearchParams();
+  for(const k of Object.keys(controls))p.set(k,$(k).value);
+  attr('language','href',target+'?'+p+'#'+current);
+  attr('back','href',back+'#line='+sections[current]);
+}
+window.addEventListener('hashchange',()=>{current=anchor();sync()});
+window.addEventListener('scroll',()=>{
+  let next='oscillator';
+  const bottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;
+  for(const k of Object.keys(sections)){
+    if($(k).getBoundingClientRect().top<=Math.min(window.innerHeight*.4,245))next=k;
+  }
+  if(bottom)next='visibility';
+  if(next!==current){current=next;sync()}
+},{passive:true});
+function readSlider(id){
+  const v=id==='overlap'?fixed(val(id),2):val(id)+'°';
+  put(id+'Out',v);attr(id,'aria-valuetext',v);
+}
+function probability(id,p){
+  put(id,pct(p));$(id+'bar').style.width=pct(p);
+}
+function oscillator(){
+  const t=degree*val('time'), q=cos(t), p=-sin(t);
+  const x=170+103*q, y=130-88*p;
+  put('q',fixed(q));put('p',fixed(p));
+  point('bodyPoint',x,y);
+  attr('projection','d','M170 '+y+'H'+x+'V130');
+}
+const fringe=(a,g=1)=>(1+g*cos(a))/2;
+function curve(id,x0,width,y0,height,f){
+  const pts=[];
+  for(let n=0;n<=360;n++)pts.push(fixed(x0+width*n/360)+','+fixed(y0-height*f(n*degree)));
+  attr(id,'points',pts.join(' '));
+}
+function phase(){
+  const a=val('phaseAngle'), x=34+290*a/360, p=fringe(a*degree);
+  put('plate',a+'°');
+  set('cursor',{x1:x,x2:x});
+  for(const [i,prob] of [p,1-p].entries()){
+    probability('d'+i,prob);
+    set('beam'+i,{'stroke-width':1+7*prob,'stroke-opacity':.12+.88*prob});
+    attr('box'+i,'fill-opacity',.10+.65*prob);
+    point('dot'+i,x,144-122*prob);
+  }
+}
+function bloch(){
+  const t=val('theta')*degree,f=val('phi')*degree;
+  const x=sin(t)*cos(f),y=sin(t)*sin(f),z=cos(t);
+  // Orthographic projection used by the lecture SVG, 30 degree camera azimuth and elevation.
+  const r=83, c=Math.sqrt(3)/2;
+  const u=170+r*(c*x-.5*y), v0=123-r*(.25*x+.5*c*y), v=v0-r*c*z;
+  set('vertical',{x1:u,x2:u,y1:v0,y2:v});
+  set('vector',{x2:u,y2:v});point('statePoint',u,v);
+  // Keep the moving label clear of fixed labels and both basis states.
+  const labels=[[107,65],[179,17],[276,91],[212,51],[212,195],[170,51],[170,195],[170,123]];
+  const shifts=[[12,-12],[-12,-12],[12,12],[-12,12],[0,20],[0,-20],[20,0],[-20,0]];
+  const [du,dv]=shifts.find(([a,b])=>labels.every(([m,n])=>Math.abs(u+a-m)>17||Math.abs(v+b-n)>12))||[-22,0];
+  set('psiLabel',{x:u+du,y:v+dv+4});
+  put('coords','(x, y, z) = ('+[x,y,z].map(w=>fixed(w)).join(', ')+')');
+  put('ampA',fixed(cos(t/2)));put('ampB',fixed(sin(t/2)));put('exponent','i'+fixed(f,2));
+  probability('probA',(1+z)/2);probability('probB',(1-z)/2);
+}
+function visibility(){
+  const g=val('overlap');
+  curve('fringe',33,291,165,140,a=>fringe(a,g));
+  put('fringeV',Math.round(100*g)+'%');
+  put('pmax',pct((1+g)/2));put('pmin',pct((1-g)/2));
+}
+const render={oscillator,phase,bloch,visibility};
+const presets=Array.from(document.querySelectorAll('[data-set]')).map(b=>[b,new URLSearchParams(b.dataset.set)]);
+function show(key){
+  for(const [id,s] of Object.entries(controls))if(s===key)readSlider(id);
+  render[key]();
+  for(const [b,p] of presets){
+    if(!b.classList.contains('reset')&&controls[p.keys().next().value]===key)
+      b.setAttribute('aria-pressed',String(Array.from(p).every(([id,v])=>val(id)===Number(v))));
+  }
+}
+let frame=null;
+function stop(){
+  if(frame!==null)cancelAnimationFrame(frame);
+  frame=null;put('play','播放一周');
+}
+function update(section){
+  if(section==='oscillator')stop();
+  current=section;show(section);sync();
+}
+$('play').onclick=()=>{
+  if(frame!==null){stop();return}
+  current='oscillator';
+  const start=performance.now(),initial=val('time');
+  function tick(now){
+    const f=Math.min(1,Math.max(0,(now-start)/7200));
+    $('time').value=String(f===1?(initial||360):(initial+Math.floor(360*f))%360);
+    show('oscillator');sync();
+    if(f<1)frame=requestAnimationFrame(tick);else stop();
+  }
+  put('play','暂停');frame=requestAnimationFrame(tick);
+};
+for(const [id,s] of Object.entries(controls))$(id).addEventListener('input',()=>update(s));
+for(const [b,p] of presets)b.onclick=()=>{
+  for(const [k,v] of p)$(k).value=v;
+  update(controls[p.keys().next().value]);
+};
+curve('curve0',34,290,144,122,a=>fringe(a));
+curve('curve1',34,290,144,122,a=>1-fringe(a));
+curve('ideal',33,291,165,140,a=>fringe(a));
+for(const k of Object.keys(sections))show(k);
+sync();
+</script>
+</body></html>
