@@ -1,1 +1,1 @@
-window.RG_MEDIA={"1zh":{"bvid":"BV1r8SWzCEM3","aid":"117839759417312","cid":"44726946627"},"1en":{"bvid":"BV1ZvSWzgEWk","aid":"117839776254356","cid":"44727075890"}};
+window.RG_MEDIA={"1zh":{"bvid":"BV1r8SWzCEM3","aid":"117839759417312","cid":"44726946627"},"1en":{"bvid":"BV1ZvSWzgEWk","aid":"117839776254356","cid":"44727075890"},"2zh":{"bvid":"BV1h7STzmE7N","aid":"117846168309612","cid":"44763971801"},"2en":{"bvid":"BV1egSTzpEZN","aid":"117846185084946","cid":"44764040067"}};

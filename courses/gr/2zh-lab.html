@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f48">
+<title>交互演示 · 广义相对论第二讲</title>
+<style>
+:root{--ink:#102f48;--gray:#4c6571;--teal:#006e64;--line:#cedfdf;--mist:#eaf6f3;--mint:#a1eadd;--rust:#a74624;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f7;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(92%,1080px);margin:auto}header{background:var(--ink)}nav,footer,.links,.pair,.actions,.ticks,.time{display:flex;align-items:center;justify-content:space-between;gap:12px}nav{min-height:62px}
+a{text-decoration:none;font-weight:600;color:var(--teal)}a:hover{text-decoration:underline;text-underline-offset:4px}nav a{color:var(--mint)}#language{color:white;border:1px solid #90a9b9;border-radius:24px;padding:4px 15px;white-space:nowrap}
+button,input,summary,a{touch-action:manipulation;cursor:pointer}:focus-visible{outline:3px solid #c5652b;outline-offset:3px}
+h1,h2,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.24;text-wrap:balance}h1{font-size:clamp(27px,3.4vw,42px);margin:27px 0 12px}h2{font-size:clamp(22px,2.4vw,30px)}
+.links{justify-content:flex-start;gap:8px 25px;flex-wrap:wrap;margin-bottom:26px}section{scroll-margin:12px;background:white;border-radius:14px;border:1px solid var(--line);margin-bottom:24px;padding:22px 26px}
+.eyebrow{font-size:14px;font-weight:680;color:var(--teal);letter-spacing:.06em;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);align-items:center;gap:28px;margin:20px 0 16px}
+.figure{background:var(--ink);border-radius:10px;overflow:hidden}svg{width:100%;display:block}svg text{font:19px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#eefcfb;text-anchor:middle}svg .math{font:italic 23px Georgia,serif}.faint{stroke:#42637a;stroke-width:1.1;fill:none}.lit{fill:#a1eadd}.warm{fill:#ffc27e}
+.rule{color:var(--ink);background:var(--mist);font:21px/1.45 var(--serif);text-align:center;padding:10px;display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:4px 15px;align-items:center}.rule span{white-space:nowrap}.frac{display:inline-flex;flex-direction:column;text-align:center;font:inherit;vertical-align:middle;line-height:1.38}.frac span{padding:0 5px}.frac span+span{border-top:1px solid}
+label{font-weight:600}output{font-weight:680;color:var(--rust);white-space:nowrap}.slider{margin-bottom:13px}input{display:block;width:100%;margin:0;height:31px;accent-color:var(--teal)}.ticks{font-size:13px;color:var(--gray)}
+.actions{justify-content:flex-start;gap:8px;flex-wrap:wrap}button{background:white;color:var(--teal);border:1px solid var(--teal);border-radius:7px;line-height:1.35;font-family:inherit;font-size:14px;font-weight:600;padding:9px 12px;min-height:40px}button:hover,button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}.primary{color:white;background:var(--teal)}
+.readings{margin:14px 0 16px}.readings .pair{border-top:1px solid var(--line);padding:8px 0;gap:8px}.readings output{font-size:20px}.readings small{font-size:14px;display:block;color:var(--gray)}.readings .track,.time .track{height:5px;background:#e1eeec;border-radius:5px;overflow:hidden}.readings .track{margin:0 0 9px}.track i{display:block;height:100%;background:var(--teal)}
+p{line-height:1.73}p+p{margin-top:8px}.fine{color:var(--gray);font-size:14px}.fine b{color:var(--teal)}.comparison{padding-top:14px;border-top:1px solid var(--line);margin:15px 0 10px}.time{display:grid;grid-template-columns:minmax(120px,1fr) minmax(55px,2fr) auto;padding-top:9px}.time .track{height:10px}.time strong{color:var(--teal)}.time.ground i{background:var(--rust)}.time.ground strong{color:var(--rust)}
+#clock .grid{grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:22px}.clock-controls{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}#phase{color:var(--gray);font-size:14px;font-weight:600}#clock .rule{font-size:19px}
+#clock .actions{gap:6px}#clock button{padding-inline:10px}#calc{font-size:20px;margin:0 0 16px;border-radius:8px;gap:6px}#calc .frac{font-size:18px}
+footer{padding:4px 0 32px}details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}summary{color:var(--teal);font-weight:620}details p{margin-top:8px}
+@media(max-width:930px){.grid,#clock .grid{grid-template-columns:1fr;gap:16px}.grid{align-items:start}.figure{width:min(100%,580px);margin:auto}.grid>div{min-width:0}.slider{margin-bottom:9px}section{padding:17px}.links{font-size:15px}body{font-size:15px}.time{grid-template-columns:minmax(140px,1fr) minmax(60px,2fr) auto}button{min-height:42px}}
+@media(max-width:580px){main,nav{width:94%}section{padding:13px}.links,nav{font-size:14px}#language{padding:4px 10px}.eyebrow,footer,.fine{font-size:13px}.links{gap:6px 13px;margin-bottom:17px}.rule{font-size:18px;padding:9px;gap:4px 12px}.grid{margin:14px 0}.readings output{font-size:18px}.readings small{font-size:13px}.actions{gap:6px}button{padding:7px 9px}.time{grid-template-columns:minmax(116px,1fr) minmax(45px,1fr) auto}.clock-controls{gap:6px}#clock button{padding:7px}#clock .rule{font-size:17px}#clock .actions button{font-size:13px}#calc{font-size:17px}#calc .frac{font-size:16px}}
+@media(max-width:370px){section{padding:10px}.pair{font-size:14px}.readings output{font-size:16px}.rule,#clock .rule{font-size:16px}.time{gap:7px;font-size:14px}button{font-size:13px}.ticks{font-size:12px}#clock button{padding-inline:5px}#calc{font-size:16px}#calc .frac{font-size:15px}}
+</style></head>
+<body>
+<header><nav><a href="2zh.html">← 广义相对论 · 第二讲</a><a id="language" href="2en-lab.html" lang="en">English</a></nav></header>
+<main>
+<h1>狭义相对论的基本原理与 Lorentz 变换</h1>
+<div class="links"><a href="#factor">2.6.2　洛伦兹因子</a><a href="#clock">2.7.3　光钟</a><a href="#addition">2.10.5　速度合成</a></div>
+<section id="factor">
+<div class="eyebrow">2.6.2　洛伦兹因子</div>
+<h2>速度接近光速时，钟和尺的读数怎么变？</h2>
+<div class="grid"><div class="figure">
+<svg viewBox="0 0 550 302" role="img" aria-label="横轴为速度比，纵轴为对数刻度的洛伦兹因子。橙色圆点标记当前读数。">
+<g id="axes"></g>
+<path id="curve" fill="none" stroke="#9af1dd" stroke-width="4" stroke-linejoin="round"/>
+<path id="guides" stroke="#ffc789" stroke-width="1.8" fill="none" stroke-dasharray="5 5"/>
+<g id="marker"><circle r="14" fill="#ffbb6a" opacity=".17"/><circle r="7" fill="#ffb55d" stroke="#fff4da" stroke-width="2"/></g>
+<text class="math lit" x="80" y="43">γ</text><text class="math" x="458" y="292">v/c</text>
+</svg>
+<div class="rule"><span>γ = 1 / √(1 − v²/c²)</span><span>Δτ = Δt / γ</span><span>L = L₀ / γ</span></div>
+</div>
+<div><div class="slider"><div class="pair"><label for="beta">参考系相对速度 v/c</label><output id="betaOut" for="beta">0.600c</output></div><input type="range" id="beta" min="0" max="0.999" step="0.001" value="0.600"><div class="ticks"><span>0</span><span>0.5c</span><span>0.999c</span></div></div>
+<div class="readings" aria-live="polite">
+<div class="pair"><span>洛伦兹因子 γ</span><output for="beta" id="gamma"></output></div>
+<div class="pair"><span>运动时钟经过 Δτ<small>静止系经过 Δt = 10 s</small></span><output for="beta" id="properTime"></output></div>
+<div class="track"><i id="timeBar"></i></div>
+<div class="pair"><span>运动物体长度 L<small>固有长度 L₀ = 100 m</small></span><output for="beta" id="length"></output></div>
+<div class="track"><i id="lengthBar"></i></div>
+</div>
+<div class="actions"><button data-beta="0">静止</button><button data-beta="0.99">0.99c</button><button data-beta="0.999">0.999c</button><button id="factorReset">还原示例</button></div>
+</div></div>
+<p>慢慢把速度调到 0.99c，再调到 0.999c。静止系经过同样的 10 秒，运动的钟走了多久？沿运动方向放置的尺，在静止系同一时刻量得多长？</p>
+<p class="fine">曲线的纵轴用对数刻度。两条短横条分别显示 Δτ 与 10 秒的比值、L 与 100 米的比值。</p>
+</section>
+<section id="clock">
+<div class="eyebrow">2.7.3 – 2.7.4　光钟与时间膨胀</div>
+<h2>同一次反射，飞船上和地面上看到的光路有什么不同？</h2>
+<div class="grid"><div>
+<div class="figure">
+<svg viewBox="0 0 600 270" role="img" aria-label="左图中光在飞船里垂直往返。右图中光沿斜线往返，两面镜子随飞船向右平移。">
+<path d="M177 16V253" class="faint"/>
+<text x="88" y="31">飞船系 S′</text><text x="388" y="31">地面系 S</text>
+<g stroke="#8aceca" stroke-width="1.6" fill="none">
+<path d="M39 82V192M33 82H45M33 192H45M207 82V192M201 82H213M201 192H213"/>
+<path d="M355 55H463l-9 -6m9 6l-9 6" stroke="#9deada" stroke-width="2.6"/>
+</g>
+<text x="21" y="144" class="math lit">L</text>
+<text x="336" y="61" class="math lit">v</text>
+<path d="M100 192V82M237 192L383.666667 82L530.333333 192" stroke="#bbd7df" fill="none" stroke-width="2.8" stroke-dasharray="6 5"/>
+<path d="M237 192H383.666667V82M371.666667 192v-12h12" stroke="#7eaab9" stroke-width="2" fill="none"/>
+<text x="307" y="227" class="math">vΔt</text><text x="402" y="151" class="math">L</text>
+<text class="math warm" x="290" y="129" transform="rotate(-36.87 290 129)">cΔt</text>
+<text class="math warm" x="95" y="235">cΔτ = L</text>
+<text x="485" y="241" class="lit">v = 0.8c</text>
+<g fill="#9ee8dc" stroke="#efffff">
+<path d="M65 75h70v7H65ZM65 192h70v7H65Z"/>
+<path id="mirrors" d="M-21 75H21v7H-21ZM-21 192H21v7H-21Z"/>
+</g>
+<g stroke="#ffbe73" stroke-width="3.8" fill="none" stroke-linejoin="round"><path id="shipPath"/><path id="groundPath"/></g>
+<g id="shipPulse"><circle r="13" fill="#ffbd68" opacity=".23"/><circle r="6.5" stroke="#fff4d6" stroke-width="2" fill="#ffb75c"/></g>
+<g id="groundPulse"><circle r="13" fill="#ffbd68" opacity=".23"/><circle r="6.5" stroke="#fff4d6" stroke-width="2" fill="#ffb75c"/></g>
+</svg>
+<div class="rule"><span>cΔτ = L</span><span>(cΔt)² = L² + (vΔt)²</span></div>
+</div>
+<div class="clock-controls">
+<div class="actions"><button id="play" class="primary">播放往返</button><button data-stop="0">发射</button><button data-stop="0.5">反射</button><button data-stop="1">返回</button></div>
+<output id="phase"></output></div>
+</div>
+<div>
+<p><b>图示补充</b>　两面镜子相距 L，镜面平行于飞船的运动方向。飞船系中的光路垂直于运动方向。地面系中，光斜着追上移动的镜子。</p>
+<div class="comparison"><b>例 2.7.4　飞船速度为 0.8c</b>
+<div class="time ground"><span>地面坐标时间</span><div class="track"><i style="width:100%"></i></div><strong id="earthYears">5 年</strong></div>
+<div class="time"><span>飞船固有时间</span><div class="track"><i style="width:60%"></i></div><strong id="shipYears">3 年</strong></div></div>
+<p class="fine">取飞船世界线上的两个事件。γ = 5/3，所以飞船上的钟走过 3 年时，地面系经过 5 年。</p>
+</div></div>
+<details><summary>单程时间怎么测？为什么往返一趟也有同样的时间比？</summary>
+<p>图中的 Δτ 和 Δt 只计从下镜到上镜的单程。飞船系中用两面镜子旁的同步钟计时。地面系中，光走了 cΔt，镜子前进了 vΔt，三角形的第三条边是 L。代入 L = cΔτ，得到 Δt = γΔτ。</p>
+<p>往返一次，两边的时间都加倍。发射和返回发生在飞船里的同一地点，飞船上的一只钟就能测出这段固有时间。</p></details>
+</section>
+<section id="addition">
+<div class="eyebrow">2.10.5　牛顿与爱因斯坦的速度合成</div>
+<h2>飞船向前发射粒子，地球上测得的粒子速度是多少？</h2>
+<div class="grid">
+<div class="figure">
+<svg viewBox="0 0 550 280" role="img" aria-label="两种合成速度使用同一把标尺，中央竖虚线是光速。">
+<g class="faint"><path d="M40 54V230M157.5 54V230M392.5 54V230M510 54V230M40 230H510"/></g>
+<g fill="none" stroke="#2e536b" stroke-width="13" stroke-linecap="butt"><path d="M40 92H510M40 187H510"/></g>
+<path id="classicalBar" stroke="#ffbb75" stroke-width="13" stroke-linecap="butt"/>
+<path id="relativeBar" stroke="#95e9d4" stroke-width="13" stroke-linecap="butt"/>
+<path d="M275 41V230" stroke="#e3fbfa" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="275" y="29">光速</text>
+<text x="40" y="65" style="text-anchor:start" class="warm">牛顿</text><text x="510" y="65" style="text-anchor:end" id="classicalLabel"/>
+<text x="40" y="160" style="text-anchor:start" class="lit">相对论</text><text x="510" y="160" style="text-anchor:end" id="relativeLabel"/>
+<text x="40" y="259">0</text><text x="157.5" y="259">0.5c</text><text x="275" y="259">c</text><text x="392.5" y="259">1.5c</text><text x="510" y="259">2c</text>
+</svg>
+<div class="rule"><span>u<sub>N</sub> = u′ + v</span><span>u = <b class="frac"><span>u′ + v</span><span>1 + u′v/c²</span></b></span></div>
+</div>
+<div><div class="slider"><div class="pair"><label for="ship">飞船相对于地球的速度 v</label><output id="shipOut" for="ship">0.80c</output></div><input type="range" id="ship" min="0" max="0.99" step="0.01" value="0.80"><div class="ticks"><span>0</span><span>0.5c</span><span>0.99c</span></div></div><div class="slider"><div class="pair"><label for="particle">粒子相对于飞船的速度 u′</label><output id="particleOut" for="particle">0.80c</output></div><input type="range" id="particle" min="0" max="0.99" step="0.01" value="0.80"><div class="ticks"><span>0</span><span>0.5c</span><span>0.99c</span></div></div>
+<div class="readings" aria-live="polite"><div class="pair"><span>牛顿速度合成</span><output for="ship particle" id="classical"></output></div>
+<div class="pair"><span>相对论速度合成</span><output for="ship particle" id="relative"></output></div></div>
+<div class="rule" id="calc"><span><b class="frac"><span id="numerator"></span><span id="denominator"></span></b> c</span><span id="answer"></span></div>
+<div class="actions"><button id="rest">飞船静止</button><button id="both">两者均为 0.99c</button><button id="additionReset">还原示例</button></div>
+</div></div>
+<p>把两种速度都调到 0.99c，再把其中一个调回零。只要两种速度都低于光速，无论怎样调节，相对论合成速度就始终小于光速。</p>
+<details><summary>怎样从公式看出这个界限？</summary>
+<p>令 a = u′/c，b = v/c。两个因子 1 − a 和 1 − b 都大于零。用 1 减去速度比，就能直接看到结果。</p>
+<p class="rule"><span>1 − u/c = <b class="frac"><span>(1 − a)(1 − b)</span><span>1 + ab</span></b> &gt; 0</span></p></details>
+</section>
+<footer><a href="#factor">↑ 回到第一个实验</a><a href="2zh.html">返回第二讲 →</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), num=id=>Number($(id).value);
+const text=(id,v)=>{$(id).textContent=v}, attr=(id,k,v)=>$(id).setAttribute(k,String(v));
+const xy=(id,x,y)=>attr(id,'transform','translate('+x+' '+y+')');
+const line=(id,d)=>attr(id,'d',d);
+const query=new URLSearchParams(location.search), target=$('language').getAttribute('href');
+const controls=['beta','ship','particle'];
+const anchor=()=>['factor','clock','addition'].includes(location.hash.slice(1))?location.hash.slice(1):'factor';
+let section=anchor(), phase=query.has('phase')?Number(query.get('phase')):0;
+if(!Number.isFinite(phase)||phase<0||phase>1)phase=0;
+function sync(){
+  const p=new URLSearchParams();
+  for(const id of controls)p.set(id,$(id).value);
+  p.set('phase',phase.toFixed(4));
+  $('language').href=target+'?'+p+'#'+section;
+}
+window.addEventListener('hashchange',()=>{section=anchor();sync()});
+const lorentz=b=>1/Math.sqrt((1-b)*(1+b));
+const X=b=>59+450*b,Y=g=>242-222*Math.log(g)/Math.log(25);
+function graph(){
+  let grid='',d='';
+  for(const g of [1,2,5,10,20]){
+    const y=Y(g);
+    grid+='<path d="M59 '+y+'H509" class="faint"/><text x="30" y="'+(y+6)+'">'+g+'</text>';
+  }
+  for(const b of [0,.2,.4,.6,.8,1]){
+    const x=X(b);
+    grid+='<path d="M'+x+' 20V242" class="faint"/><text x="'+x+'" y="268">'+b+'</text>';
+  }
+  $('axes').innerHTML=grid;
+  for(let i=0;i<=999;i++){
+    const b=i/1000;
+    d+=(i?'L':'M')+X(b).toFixed(2)+' '+Y(lorentz(b)).toFixed(2);
+  }
+  line('curve',d);
+}
+function factor(){
+  const b=num('beta'),g=lorentz(b),x=X(b),y=Y(g);
+  text('betaOut',b.toFixed(3)+'c');
+  text('gamma',g.toFixed(3));text('properTime',(10/g).toFixed(3)+' s');text('length',(100/g).toFixed(2)+' m');
+  $('lengthBar').style.width=$('timeBar').style.width=(100/g)+'%';
+  attr('beta','aria-valuetext',b.toFixed(3)+'c');
+  line('guides','M59 '+y+'H'+x+'V242');xy('marker',x,y);
+  for(const btn of document.querySelectorAll('[data-beta]'))btn.setAttribute('aria-pressed',String(Number(btn.dataset.beta)===b));
+}
+function addition(){
+  const b=num('ship'),a=num('particle'),u=a+b;
+  // Form an exact integer ratio before rounding to avoid binary half-step errors.
+  const i=Math.round(100*a),j=Math.round(100*b),den=10000+i*j,top=(i+j)*100;
+  const r=top/den,rounded=Math.floor((200000*top+den)/(2*den))/100000;
+  const ship=b.toFixed(2),particle=a.toFixed(2);
+  text('shipOut',ship+'c');text('particleOut',particle+'c');
+  attr('ship','aria-valuetext',ship+'c');attr('particle','aria-valuetext',particle+'c');
+  for(const [id,value,y] of [['classical',u,92],['relative',r,187]]){
+    const reading=(id==='relative'?rounded:value).toFixed(5)+'c';text(id,reading);text(id+'Label',reading);
+    line(id+'Bar','M40 '+y+'H'+(40+235*value));
+  }
+  text('numerator',particle+' + '+ship);text('denominator','1 + '+particle+' × '+ship);
+  text('answer',(top*100000%den===0?'= ':'≈ ')+rounded.toFixed(5)+'c');
+}
+// In image units, L = 110. For v/c = 4/5, v Δt on one leg is 4L/3.
+const L=110, offset=4*L/3, stops=[...document.querySelectorAll('[data-stop]')];
+let raf=null;
+function clock(){
+  const y=192-2*L*Math.min(phase,1-phase),x=237+2*offset*phase;
+  xy('mirrors',x,0);xy('groundPulse',x,y);xy('shipPulse',100,y);
+  line('shipPath','M100 192'+(phase>.5?'V82':'')+'V'+y);
+  line('groundPath','M237 192'+(phase>.5?'L'+(237+offset)+' 82':'')+'L'+x+' '+y);
+  text('phase','往返进度 '+Math.round(phase*100)+'%');
+  for(const btn of stops)btn.setAttribute('aria-pressed',String(Number(btn.dataset.stop)===phase));
+}
+function pause(){
+  if(raf!==null)cancelAnimationFrame(raf);
+  raf=null;
+  text('play',phase===1?'重新播放':phase>0?'继续播放':'播放往返');
+}
+function jump(p){
+  section='clock';phase=p;pause();clock();sync();
+}
+$('play').onclick=()=>{
+  section='clock';
+  if(raf!==null){pause();sync();return}
+  if(phase===1)phase=0;
+  const start=performance.now()-phase*4800;
+  function frame(now){
+    phase=Math.max(0,Math.min(1,(now-start)/4800));clock();
+    if(phase<1)raf=requestAnimationFrame(frame);else{pause();sync()}
+  }
+  text('play','暂停');clock();sync();raf=requestAnimationFrame(frame);
+};
+for(const btn of stops)btn.onclick=()=>jump(Number(btn.dataset.stop));
+for(const id of controls){
+  const el=$(id),v=Number(query.get(id)),step=(v-el.min)/el.step;
+  if(query.get(id)?.trim()&&v>=Number(el.min)&&v<=Number(el.max)&&Math.abs(Math.round(step)-step)<1e-7)el.value=String(v);
+  el.addEventListener('input',()=>change(id==='beta'?'factor':'addition'));
+}
+function change(key,params={}){
+  section=key;
+  for(const [id,v] of Object.entries(params))$(id).value=String(v);
+  if(key==='factor')factor();else addition();
+  sync();
+}
+for(const btn of document.querySelectorAll('[data-beta]'))btn.onclick=()=>change('factor',{beta:btn.dataset.beta});
+$('factorReset').onclick=()=>change('factor',{beta:.6});
+$('additionReset').onclick=()=>change('addition',{ship:.8,particle:.8});
+$('rest').onclick=()=>change('addition',{ship:0});
+$('both').onclick=()=>change('addition',{ship:.99,particle:.99});
+$('language').addEventListener('click',sync);
+graph();factor();clock();addition();sync();
+</script>
+</body></html>
