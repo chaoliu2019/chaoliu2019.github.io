@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f48">
+<title>量子力学第三讲 · 交互演示</title>
+<style>
+:root{--ink:#102f48;--muted:#476274;--teal:#006c61;--line:#cbdddc;--soft:#e8f5f1;--blue:#548cc8;--orange:#d48b44;--paper:#f5f8f7;--serif:"Iowan Old Style",Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);font-weight:620;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,a{cursor:pointer;touch-action:manipulation}button,input{font:inherit}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #c55d28;outline-offset:4px}
+header{position:sticky;z-index:10;top:0;background:var(--ink)}main,nav{width:min(92%,1096px);margin:auto}
+nav,footer,.row,.actions,.navlinks,.titlebar,.ticks,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{min-height:58px}nav a{color:#b2f0df;font-size:15px}#language{border:1px solid #7797aa;color:white;border-radius:24px;padding:3px 16px;white-space:nowrap}
+h1,h2,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.24;text-wrap:balance}h1{font-size:clamp(28px,3.2vw,42px);margin:26px 0 13px}h2{font-size:clamp(22px,2.35vw,30px)}
+.navlinks{justify-content:flex-start;gap:8px 28px;flex-wrap:wrap;margin-bottom:24px}.navlinks span{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);padding-right:6px}
+section{scroll-margin-top:73px;background:white;border-radius:13px;border:1px solid var(--line);margin-bottom:22px;padding:21px 26px}
+.titlebar{font-weight:640;color:var(--muted);font-size:14px;margin-bottom:6px}.titlebar a{white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;margin:19px 0 17px;align-items:center}
+figure,.pairfig{border-radius:10px;overflow:hidden;background:#f4f8fb;border:1px solid #dbe6ec}
+svg{display:block;width:100%;max-height:355px;margin:auto;color:#163650;padding:8px}svg text{font-family:inherit}.halo{paint-order:stroke;stroke:#f4f8fb;stroke-width:2.5px;stroke-linejoin:round}
+figcaption,.formula{padding:12px 8px;background:var(--soft);display:flex;align-items:center;justify-content:space-evenly;gap:2px 13px;flex-wrap:wrap;font:20px/1.45 Georgia,"Times New Roman",serif;text-align:center}
+.formula{border-radius:8px;margin-top:13px}figcaption span,.formula span{white-space:nowrap}sup{line-height:0;font-size:.75em}
+label{font-weight:630}.slider+.slider{margin-top:12px}.ticks{font-size:13px;color:var(--muted)}.ticks span:last-child{text-align:right}.ticks .edge{max-width:46%}
+output{white-space:nowrap;font-weight:650;color:#a5421f;letter-spacing:.01em}input{margin:0;display:block;accent-color:var(--teal);height:34px;width:100%}
+.readings{margin:13px 0 15px}.reading{border-top:1px solid var(--line);padding:9px 0}.reading output{font-size:20px}
+.actions{justify-content:flex-start;gap:7px;flex-wrap:wrap}button{background:white;color:var(--teal);border:1px solid #80a9a3;border-radius:7px;padding:8px 12px;min-height:39px;font-size:14px;font-weight:620;line-height:1.35}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.reset{border-color:var(--line);color:var(--muted)}
+
+.legend{justify-content:center;font-size:14px;gap:24px;padding-top:8px}.swatch{display:inline-block;vertical-align:middle;width:21px;margin-right:6px;border-top:3px solid var(--blue)}.alt .swatch{border-color:var(--orange)}.dash .swatch{border-top:2px dashed #667986}
+p{line-height:1.76}.fine{font-size:14px;color:var(--muted);margin-top:7px}.caption{font-size:14px;line-height:1.6;color:var(--muted)}
+
+:root{--blue:#216496;--orange:#b74d1d}
+figure{align-self:center}
+svg{color:var(--ink);padding:0 5px}
+svg text{fill:currentColor;font-size:15px;font-variant-numeric:tabular-nums}
+svg .orange{fill:var(--orange)}svg .blue{fill:var(--blue)}svg .green{fill:var(--teal)}
+figcaption{font-size:18px;padding:11px 7px}
+figcaption sub{line-height:0;font-size:.75em}
+.axis{stroke:#869fac;stroke-width:1.2;fill:none}.gridline{stroke:#d4e1e8;stroke-width:1;fill:none}
+.line{stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.legend{gap:8px 21px;flex-wrap:wrap;padding:10px 8px 0}.legend .dash .swatch{border-color:#667986}
+.actions+.actions{margin-top:9px}.actions+.slider,.actions+input+.slider{margin-top:16px}.slider+.actions{margin-top:10px}
+.play{color:white;background:var(--teal)}.play:hover{background:var(--ink)}
+.status{font-size:15px;padding:9px 12px;background:var(--soft);border-left:3px solid var(--teal);margin-bottom:12px}
+.status[data-match=false]{background:#fff1e7;border-color:var(--orange)}
+footer{font-size:15px;padding:0 0 35px}
+@media(max-width:890px){.grid{gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}section{padding:17px}.titlebar{font-size:13px}.navlinks{gap:8px 18px}body{font-size:15px}button{padding:8px 10px}figcaption,.reading output{font-size:18px}}
+@media(max-width:720px){main,nav{width:94%}.grid{grid-template-columns:minmax(0,1fr);gap:16px;margin:15px 0}.titlebar{margin-bottom:8px}.navlinks{gap:5px 17px;margin-bottom:16px}.navlinks a{font-size:14px}figure{width:min(100%,530px);margin:auto}section{padding:14px}svg{max-height:290px}button{min-height:42px}.actions{gap:6px}.readings{margin:11px 0}.ticks{font-size:12px}#language{padding:3px 10px}nav a{font-size:14px}.titlebar,footer{font-size:13px}h1{margin-top:20px}.reading{padding:6px 0}}
+@media(max-width:450px){.navlinks span{font-size:12px}.navlinks{gap:6px 13px}.titlebar,footer{font-size:12px}.row label{font-size:14px}.reading output{font-size:17px}figcaption{font-size:16px}section{padding:12px}.slider+.slider{margin-top:6px}.legend{font-size:13px;gap:5px 12px}.status{font-size:14px}}
+@media(max-width:370px){body{font-size:14px}.navlinks a,nav a{font-size:13px}.navlinks span{padding-right:3px}section{padding:10px}.reading output{font-size:16px}.actions button{padding:7px 8px}.navlinks{display:grid;justify-items:start}.titlebar{font-size:11px}.legend{font-size:12px}}
+</style></head>
+<body>
+<header><nav><a id="back" href="3zh.html#line=133">← 量子力学 · 第三讲</a><a id="language" href="3en-lab.html" lang="en">English</a></nav></header>
+<main>
+<h1>波粒二象性：为什么物质也具有波动性质？</h1>
+<div class="navlinks">
+<a href="#ring"><span>3.2</span>闭合波与量子化</a>
+<a href="#speeds"><span>3.6</span>相位速度与群速度</a>
+<a href="#uncertainty"><span>3.8</span>位置与动量</a>
+<a href="#spreading"><span>3.8</span>自由波包展宽</a>
+<a href="#slits"><span>3.11</span>单电子双缝</a>
+</div>
+<section id="ring">
+<div class="titlebar"><span>演示 01　·　§ 3.2.3</span><a href="3zh.html#line=133">回到本段课程 →</a></div>
+<h2>一圈能容下几个波长？</h2>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 440 236" role="img" aria-label="左图把波的实部画在圆周上，右图比较初始相位与绕行一周后的相位。">
+<g text-anchor="middle" font-weight="600"><text x="110" y="25" class="blue">圆周上的波</text><text x="330" y="25" class="green">相位比较</text></g>
+<path class="gridline" d="M220 45V206"/>
+<circle class="axis" cx="110" cy="132" r="66" stroke-dasharray="4 4"/>
+<path d="M110 39V86" class="axis"/>
+<path class="line" id="ringTrace" stroke="#216496"/>
+<circle cx="110" cy="48" r="6" fill="white" stroke="#102f48" stroke-width="2"/>
+<circle id="endPoint" cx="110" r="4.3" fill="#b74d1d"/>
+<circle class="axis" cx="330" cy="132" r="66"/>
+<path d="M250 132H410 M330 52V212" class="gridline"/>
+<path d="M330 132H396" stroke="#102f48" stroke-width="3" stroke-dasharray="5 3"/>
+<circle cx="396" cy="132" r="6" fill="white" stroke="#102f48" stroke-width="2"/>
+<path id="phaseArc" class="line" stroke="#e69d68"/>
+<line id="endRadius" x1="330" y1="132" x2="396" y2="132" stroke="#b74d1d" stroke-width="2.5"/>
+<circle id="endPhase" r="4.3" fill="#b74d1d"/>
+<circle cx="330" cy="132" r="3" fill="#102f48"/>
+</svg>
+<figcaption><span>N = 2πr / λ</span><span>Δφ = 2πN</span><span>e<sup>iΔφ</sup> = 1 时闭合</span></figcaption>
+</figure>
+<div><div class="slider"><div class="row"><label for="turns">圆周上的波长数 N</label><output id="turnsOut" for="turns"></output></div><input id="turns" type="range" min="1" max="8" step="0.05" value="6"><div class="ticks" aria-hidden="true"><span>1</span><span>8</span></div></div>
+<div class="readings" aria-live="polite">
+<div class="reading row"><span>一圈的相位增量</span><output for="turns" id="phaseTotal"></output></div>
+<div class="reading row"><span>扣除整周后的余角</span><output for="turns" id="phaseRest"></output></div>
+</div>
+<p id="closure" class="status" aria-live="polite"></p>
+<div class="actions"><button data-set="turns=5.25">5.25 λ</button><button data-set="turns=5.5">5.50 λ</button><button data-set="turns=6">6 λ</button></div>
+</div></div>
+<p>从圆顶的空心点出发，沿蓝线绕一圈。把 6 改成 5.25，橙点离起点还差多少相位？右图中，空心点代表起始相位，橙点代表绕行一周后的相位。</p>
+<p class="fine">径向起伏表示波函数的实部。这是解释玻尔量子化条件的启发性模型，不能当成氢原子中电子的实际轨道。</p>
+</section>
+<section id="speeds">
+<div class="titlebar"><span>演示 02　·　§ 3.6.3</span><a href="3zh.html#line=402">回到本段课程 →</a></div>
+<h2>同一段时间，包络和等相位点各走多远？</h2>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 440 244" role="img" aria-label="在同一时间和距离尺度上比较包络中心、光信号与等相位点。">
+<g font-weight="600"><text x="24" y="28" class="green">包络中心</text><text x="24" y="91">光信号</text><text x="24" y="154" class="blue">等相位点</text></g>
+<g text-anchor="end"><text x="416" y="28" class="green" id="dGroup"></text><text x="416" y="91" id="dLight"></text><text x="416" y="154" class="blue" id="dPhase"></text></g>
+<path d="M24 50H416M24 113H416M24 176H416" stroke="#ccdae3" stroke-width="3"/>
+<path d="M24 38v24m0 39v24m0 39v24 M122 38v24m0 39v24m0 39v24 M220 38v24m0 39v24m0 39v24 M318 38v24m0 39v24m0 39v24 M416 38v24m0 39v24m0 39v24" stroke-dasharray="3 4" class="axis"/>
+<g class="line" stroke-width="4"><path id="pathGroup" stroke="#006c61"/><path id="pathLight" stroke="#476274"/><path id="pathPhase" stroke="#216496"/></g>
+<circle id="dotGroup" cy="50" r="6" fill="#006c61"/><circle id="dotLight" cy="113" r="6" fill="#476274"/><circle id="dotPhase" cy="176" r="6" fill="#216496"/>
+<g text-anchor="middle"><text x="24" y="205">0</text><text x="220" id="midScale" y="205"></text><text x="416" id="maxScale" y="205"></text><text x="220" y="232">位移（光秒）</text></g>
+</svg>
+<figcaption><span>v<sub>g</sub> = v</span><span>v<sub>ph</sub> = c² / v</span><span>v<sub>g</sub> v<sub>ph</sub> = c²</span></figcaption>
+</figure>
+<div><div class="slider"><div class="row"><label for="speed">粒子速度 v/c</label><output id="speedOut" for="speed"></output></div><input id="speed" type="range" min="0.1" max="0.99" step="0.01" value="0.5"><div class="ticks" aria-hidden="true"><span>0.10</span><span>0.99</span></div></div>
+<div class="readings" aria-live="polite">
+<div class="reading row"><span>群速度</span><output id="groupSpeed" for="speed"></output></div>
+<div class="reading row"><span>相位速度</span><output id="phaseSpeed" for="speed"></output></div>
+<div class="reading row"><span>经过时间</span><output id="elapsedOut" for="elapsed"></output></div>
+</div>
+<input type="hidden" id="elapsed" value="1">
+<div class="actions"><button class="play" id="race">同时出发</button><button data-set="speed=0.25">0.25c</button><button data-set="speed=0.8">0.80c</button><button class="reset" data-set="speed=0.5&amp;elapsed=1">还原</button></div>
+</div></div>
+<p>先取 v = 0.50c。经过一秒，包络中心走了半光秒，等相位点走了两光秒。把速度调高，哪一个走得更远，哪一个走得更近？</p>
+<p class="fine">横轴范围随速度调整。这里讨论自由、有质量的相对论粒子。相位速度可以超过光速，不能用它来传递可控信息。</p>
+</section>
+<section id="uncertainty">
+<div class="titlebar"><span>演示 03　·　§ 3.8.2</span><a href="3zh.html#line=545">回到本段课程 →</a></div>
+<h2>位置越确定，动量分布有多宽？</h2>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 440 242" role="img" aria-label="同一尺度上的高斯位置与动量概率密度，以及各自均值左右一个标准差的范围。">
+<g text-anchor="middle" font-weight="600"><text x="110" y="26" class="green">位置概率密度</text><text x="330" y="26" class="blue">动量概率密度</text></g>
+<path class="gridline" d="M16 58H204M16 98H204M16 138H204M236 58H424M236 98H424M236 138H424"/>
+<path d="M110 42V178 M330 42V178" stroke-dasharray="4 4" class="axis"/>
+<path id="shadeX" fill="#c6eae1"/><path id="shadeP" fill="#cadfee"/>
+<path id="curveX" stroke="#006c61" class="line"/><path id="curveP" stroke="#216496" class="line"/>
+<path class="axis" d="M16 178H204 M236 178H424"/>
+<path id="rangeX" stroke="#006c61" fill="none" stroke-width="2"/><path id="rangeP" stroke="#216496" fill="none" stroke-width="2"/>
+<g text-anchor="middle"><text x="24" y="202">−5</text><text x="197" y="202">5</text><text x="244" y="202">−5</text><text x="417" y="202">5</text>
+<text x="110" y="227" class="green">x</text><text x="330" y="227" class="blue">p − ⟨p⟩</text></g>
+</svg>
+<figcaption><span>ℏ = 1</span><span>Δx = σ</span><span>Δp = 1 / (2σ)</span></figcaption>
+</figure>
+<div><div class="slider"><div class="row"><label for="sigma">位置标准差 σ</label><output id="sigmaOut" for="sigma"></output></div><input id="sigma" type="range" min="0.25" max="2" step="0.01" value="1"><div class="ticks" aria-hidden="true"><span>0.25</span><span>2.00</span></div></div>
+<div class="readings" aria-live="polite">
+<div class="reading row"><span>位置标准差 Δx</span><output id="dx" for="sigma"></output></div>
+<div class="reading row"><span>动量标准差 Δp</span><output id="dp" for="sigma"></output></div>
+<div class="reading row"><span>乘积 Δx Δp</span><output id="product" for="sigma"></output></div>
+</div>
+<div class="actions"><button data-set="sigma=0.5">σ = 0.5</button><button data-set="sigma=2">σ = 2</button><button class="reset" data-set="sigma=1">还原</button></div>
+</div></div>
+<p>把 σ 从 1 减到 0.5，观察两条横标。位置分布的宽度减半，动量分布的宽度加倍，乘积仍然是 0.500。</p>
+<p class="fine">两图使用相同的坐标尺度。横标从均值左侧一个标准差延伸到右侧一个标准差。这组初始高斯态恰好达到不确定性下界。</p>
+</section>
+<section id="spreading">
+<div class="titlebar"><span>演示 04　·　§ 3.8.5</span><a href="3zh.html#line=615">回到本段课程 →</a></div>
+<h2>自由波包的中心和宽度怎样变化？</h2>
+<div class="grid">
+<figure>
+<div class="legend"><span class="dash"><i class="swatch"></i>初始概率密度</span><span><i class="swatch"></i>当前概率密度</span></div>
+<svg viewBox="0 0 440 234" role="img" aria-label="虚线为初始概率密度，蓝线为演化后的概率密度，橙色横标给出均值左右一个标准差的范围。">
+<path class="gridline" d="M39 26H415 M39 66H415 M39 106H415 M39 146H415"/>
+<g text-anchor="end"><text x="32" y="31">0.4</text><text x="32" y="71">0.3</text><text x="32" y="111">0.2</text><text x="32" y="151">0.1</text></g>
+<path id="shadeFree" fill="#c8e1f2"/>
+<path id="initial" stroke="#667986" stroke-dasharray="5 5" class="line"/>
+<path id="current" stroke="#216496" class="line"/>
+<path class="axis" d="M39 16V186H415"/>
+<g text-anchor="middle"><text x="39" y="218">−6</text><text x="109.5" y="218">−3</text><text x="180" y="218">0</text><text x="250.5" y="218">3</text><text x="321" y="218">6</text><text x="391.5" y="218">9</text><text x="425" y="190">x</text></g>
+<path id="centerMark" stroke="#006c61" stroke-width="1.8" stroke-dasharray="4 4"/>
+<circle id="peak" r="4.3" fill="#006c61"/>
+<path id="rangeFree" stroke="#b74d1d" fill="none" stroke-width="2.4"/>
+</svg>
+<figcaption><span>⟨x⟩ = v₀t</span><span>σ<sub>t</sub> = √(1 + (t / (2m))²)</span></figcaption>
+</figure>
+<div><div class="slider"><div class="row"><label for="time">时间 t</label><output id="timeOut" for="time"></output></div><input id="time" type="range" min="0" max="4" step="0.1" value="1.5"><div class="ticks" aria-hidden="true"><span>0</span><span>4</span></div></div><div class="slider"><div class="row"><label for="mass">粒子质量 m</label><output id="massOut" for="mass"></output></div><input id="mass" type="range" min="0.5" max="4" step="0.1" value="1"><div class="ticks" aria-hidden="true"><span>0.5</span><span>4.0</span></div></div>
+<div class="readings" aria-live="polite">
+<div class="reading row"><span>波包中心</span><output id="center" for="time"></output></div>
+<div class="reading row"><span>波包标准差</span><output id="spread" for="time mass"></output></div>
+</div>
+<div class="actions"><button class="play" id="propagate">从头播放</button><button data-set="mass=4">m = 4</button><button class="reset" data-set="mass=1&amp;time=1.5">还原</button></div>
+</div></div>
+<p>固定 t = 1.5，把质量从 1 调到 4。绿色圆点沿竖直方向移动，横坐标不变，橙色横标缩短。初始宽度和中心速度相同时，质量越大，展宽越慢。</p>
+<p class="fine">本图用无量纲单位，取 ℏ = 1、初始标准差 σ = 1、中心速度 v₀ = 1。橙色横标的全长为 2σₜ。</p>
+</section>
+<section id="slits">
+<div class="titlebar"><span>演示 05　·　§ 3.11.3</span><a href="3zh.html#line=790">回到本段课程 →</a></div>
+<h2>每次只来一个电子，条纹从哪里来？</h2>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 440 282" role="img" aria-label="左侧是逐个积累的模拟电子落点，右侧是同一高度的相对概率密度。">
+<g text-anchor="middle" font-weight="600"><text x="142" y="24">探测屏</text><text x="357" y="24" class="blue">相对密度</text></g>
+<rect x="12" y="38" width="260" height="218" rx="6" fill="#102f48"/>
+<path id="dots" stroke="#a3eae1" stroke-linecap="round" stroke-width="2.05" fill="none"/>
+<path d="M302 42V252H412 M412 42V252" class="axis"/>
+<path d="M302 57H412 M302 87H412 M302 117H412 M302 147H412 M302 177H412 M302 207H412 M302 237H412" class="gridline"/>
+<text x="282" y="152">0</text><text x="282" y="48">y</text>
+<path id="profileFill" fill="#c4dfef" fill-opacity=".68"/>
+<path id="profile" class="line" stroke="#216496"/>
+<text x="302" y="272" text-anchor="middle">0</text><text x="412" y="272" text-anchor="middle">1</text>
+</svg>
+<figcaption><span>Δy = λL / d</span><span id="model"></span></figcaption>
+</figure>
+<div>
+<div class="actions" role="group" aria-label="狭缝状态"><button data-set="slitCount=2">打开双缝</button><button data-set="slitCount=1">只打开单缝</button></div>
+<input id="slitCount" type="hidden" value="2">
+<div class="slider"><div class="row"><label for="events">探测次数</label><output id="eventsOut" for="events"></output></div><input id="events" type="range" min="1" max="3500" step="1" value="20"><div class="ticks" aria-hidden="true"><span>1</span><span>3500</span></div></div>
+<div class="actions"><button data-set="events=20">20</button><button data-set="events=250">250</button><button data-set="events=1000">1000</button><button data-set="events=3500">3500</button></div>
+<div class="actions"><button class="play" id="accumulate">逐点累积</button><button data-set="slitCount=2&amp;events=20" class="reset">还原</button></div>
+</div></div>
+<p>从 20 个落点开始，逐步加到 3500 个。右侧曲线的峰顶对应屏上哪些位置？保持次数不变，关闭一条缝，再看这些位置。</p>
+<p class="fine">这里按理想概率分布抽样模拟，忽略有限缝宽和衍射包络。在图示窗口内，单缝的相对密度取常数。每种设置复用同一串模拟落点，便于前后比较。</p>
+</section>
+<footer><a href="#ring">↑ 回到第一个演示</a><a href="3zh.html#line=794">继续听课 →</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), val=id=>Number($(id).value);
+const put=(id,v)=>{$(id).textContent=v}, attr=(id,k,v)=>$(id).setAttribute(k,String(v));
+const path=(id,d)=>attr(id,'d',d);
+const sections={ring:133,speeds:402,uncertainty:545,spreading:615,slits:790};
+const controls={turns:'ring',speed:'speeds',elapsed:'speeds',sigma:'uncertainty',time:'spreading',mass:'spreading',events:'slits',slitCount:'slits'};
+const fmt={turns:v=>v.toFixed(2),speed:v=>v.toFixed(2),elapsed:v=>v.toFixed(2)+' s',sigma:v=>v.toFixed(2),time:v=>v.toFixed(1),mass:v=>v.toFixed(1),events:String};
+const target=$('language').getAttribute('href'), back=$('back').getAttribute('href').split('#')[0];
+const anchor=()=>Object.prototype.hasOwnProperty.call(sections,location.hash.slice(1))?location.hash.slice(1):'ring';
+let current=anchor();
+const params=new URLSearchParams(location.search);
+for(const id of Object.keys(controls)){
+  const el=$(id), v=Number(params.get(id));
+  const [lo,hi,step]=id==='slitCount'?[1,2,1]:id==='elapsed'?[0,1,.01]:[+el.min,+el.max,+el.step];
+  const n=(v-lo)/step;
+  if(params.get(id)?.trim()&&v>=lo&&v<=hi&&Math.abs(Math.round(n)-n)<1e-7)el.value=String(Number((lo+Math.round(n)*step).toFixed(3)));
+}
+function sync(){
+  const p=new URLSearchParams();
+  for(const k of Object.keys(controls))p.set(k,$(k).value);
+  attr('language','href',target+'?'+p+'#'+current);
+  attr('back','href',back+'#line='+sections[current]);
+}
+window.addEventListener('hashchange',()=>{current=anchor();sync()});
+window.addEventListener('scroll',()=>{
+  let next='ring';
+  for(const k of Object.keys(sections)){
+    if($(k).getBoundingClientRect().top<=Math.min(window.innerHeight*.4,245))next=k;
+  }
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)next='slits';
+  if(next!==current){current=next;sync()}
+},{passive:true});
+const tau=Math.PI*2;
+function curve(n,point){
+  let d='';
+  for(let i=0;i<=n;i++){
+    const [x,y]=point(i/n);
+    d+=(i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);
+  }
+  return d;
+}
+function ring(){
+  const n=val('turns'), rest=(Math.round(n*20)%20)/20, phi=tau*rest;
+  path('ringTrace',curve(500,u=>{
+    const a=tau*u, r=66+18*Math.cos(n*a);
+    return [110+r*Math.sin(a),132-r*Math.cos(a)];
+  }));
+  attr('endPoint','cy',66-18*Math.cos(phi));
+  const x=330+66*Math.cos(phi),y=132-66*Math.sin(phi);
+  attr('endPhase','cx',x);attr('endPhase','cy',y);
+  attr('endRadius','x2',x);attr('endRadius','y2',y);
+  path('phaseArc',curve(90,u=>[330+32*Math.cos(phi*u),132-32*Math.sin(phi*u)]));
+  put('phaseTotal',Number((2*n).toFixed(2))+'π');
+  put('phaseRest',rest===0?'0':Number((2*rest).toFixed(2))+'π');
+  attr('closure','data-match',rest===0);
+  put('closure',rest===0?'相位重合，满足周期性条件。':'相位错开，不能形成周期模式。');
+}
+function speeds(){
+  const v=val('speed'),t=val('elapsed'),limit=Math.max(2,Math.ceil(1/v));
+  put('groupSpeed',v.toFixed(2)+'c');put('phaseSpeed',(1/v).toFixed(2)+'c');
+  put('maxScale',limit);put('midScale',limit/2);
+  for(const [id,rate,y] of [['Group',v,50],['Light',1,113],['Phase',1/v,176]]){
+    const d=rate*t,x=24+392*d/limit;
+    put('d'+id,d.toFixed(2));
+    path('path'+id,'M24 '+y+'H'+x);
+    attr('dot'+id,'cx',x);
+  }
+}
+function density(x,s){
+  return Math.exp(-.5*(x/s)**2)/(Math.sqrt(tau)*s);
+}
+function bracket(id,x,w,y){
+  path(id,'M'+(x-w)+' '+(y-5)+'v10m0 -5H'+(x+w)+'m0 -5v10');
+}
+function uncertainty(){
+  const dx=val('sigma'),dp=.5/dx;
+  put('dx',dx.toFixed(3));put('dp',dp.toFixed(3));put('product',(dx*dp).toFixed(3));
+  for(const [suffix,x,s] of [['X',110,dx],['P',330,dp]]){
+    const d=curve(260,u=>[x+188*(u-.5),178-80*density(10*u-5,s)]);
+    path('curve'+suffix,d);path('shade'+suffix,d+'V178H'+(x-94)+'Z');
+    bracket('range'+suffix,x,18.8*s,196);
+  }
+}
+const packet=(x,s)=>curve(320,u=>[39+376*u,186-400*density(16*u-6-x,s)]);
+path('initial',packet(0,1));
+function spreading(){
+  const t=val('time'),m=val('mass'),s=Math.hypot(1,t/(2*m));
+  const x=180+23.5*t,y=186-400*density(0,s),d=packet(t,s);
+  put('center',t.toFixed(2));put('spread',s.toFixed(2));
+  path('current',d);path('shadeFree',d+'V186H39Z');
+  attr('peak','cx',x);attr('peak','cy',y);
+  path('centerMark','M'+x+' '+y+'V186');
+  bracket('rangeFree',x,23.5*s,194);
+}
+// Seven fringe periods in the observation window. Conditional on the count,
+// the ideal single-slit distribution is uniform and the double-slit density
+// is proportional to cos²(π y / Δy). Reuse each prefix at higher counts.
+const weight=(u,two)=>two?Math.cos(Math.PI*7*(u-.5))**2:1;
+function sample(two){
+  let seed=214102+Number(two);
+  function uniform(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+  const dots=[];
+  while(dots.length<3500){
+    const x=uniform(),u=uniform();
+    if(uniform()<weight(u,two))
+      dots.push('M'+(16+x*252).toFixed(2)+' '+(42+210*u).toFixed(2)+'h.01');
+  }
+  return dots;
+}
+const samples={1:sample(false),2:sample(true)};
+function slits(){
+  const count=val('events'),slitCount=val('slitCount'),two=slitCount===2;
+  path('dots',samples[slitCount].slice(0,count).join(''));
+  attr('dots','stroke',two?'#a3eae1':'#d0e5f8');
+  const d=curve(560,u=>[302+110*weight(u,two),42+210*u]);
+  path('profile',d);path('profileFill',d+'H302V42Z');
+  put('model',two?'P(y) ∝ cos²(πy / Δy)':'P(y) ∝ 1');
+}
+const render={ring,speeds,uncertainty,spreading,slits};
+const presets=Array.from(document.querySelectorAll('[data-set]')).map(b=>[b,new URLSearchParams(b.dataset.set)]);
+function show(key){
+  for(const [id,s] of Object.entries(controls))if(s===key&&fmt[id]){
+    const v=fmt[id](val(id));put(id+'Out',v);attr(id,'aria-valuetext',v);
+  }
+  render[key]();
+  for(const [b,p] of presets){
+    if(!b.classList.contains('reset')&&controls[p.keys().next().value]===key)
+      b.setAttribute('aria-pressed',String(Array.from(p).every(([id,v])=>val(id)===Number(v))));
+  }
+}
+let active=null, frame=null, pausedAt=null;
+const players={
+  race:['elapsed',4000,u=>Math.round(100*u)/100],
+  propagate:['time',6000,u=>Math.round(40*u)/10],
+  accumulate:['events',8500,u=>1+Math.floor(3499*u*u)]
+};
+const titles=Object.fromEntries(Object.keys(players).map(k=>[k,$(k).textContent]));
+function stop(pause=false){
+  if(frame!==null)cancelAnimationFrame(frame);
+  if(pausedAt){put(pausedAt.button,titles[pausedAt.button]);pausedAt=null}
+  if(active)put(active,pause?'继续播放':titles[active]);
+  frame=active=null;
+}
+function update(key){
+  stop();current=key;show(key);sync();
+}
+for(const [button,[id,duration,fn]] of Object.entries(players)){
+  let progress=0;
+  $(button).onclick=()=>{
+    if(active===button){stop(true);pausedAt={button,progress};return}
+    progress=pausedAt?.button===button?pausedAt.progress:0;
+    stop();
+    active=button;current=controls[id];put(button,'暂停');
+    const now=performance.now(),start=now-progress*duration;
+    function tick(now){
+      const u=Math.max(0,Math.min(1,(now-start)/duration)),v=fn(u);
+      progress=u;
+      if(v!==val(id)||!u){$(id).value=String(v);show(controls[id]);sync()}
+      if(u<1)frame=requestAnimationFrame(tick);else stop();
+    }
+    tick(now);
+  };
+}
+for(const [id,s] of Object.entries(controls))$(id).addEventListener('input',()=>update(s));
+for(const [b,p] of presets)b.onclick=()=>{
+  for(const [k,v] of p)$(k).value=v;
+  update(controls[p.keys().next().value]);
+};
+for(const k of Object.keys(sections))show(k);
+sync();
+</script>
+</body></html>
