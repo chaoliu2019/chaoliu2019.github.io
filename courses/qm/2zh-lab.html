@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f48">
+<title>量子力学第二讲 · 交互演示</title>
+<style>
+:root{--ink:#102f48;--muted:#476274;--teal:#006c61;--line:#cbdddc;--soft:#e8f5f1;--blue:#548cc8;--orange:#d48b44;--paper:#f5f8f7;--serif:"Iowan Old Style",Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);font-weight:620;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,a{cursor:pointer;touch-action:manipulation}button,input{font:inherit}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #c55d28;outline-offset:4px}
+header{position:sticky;z-index:10;top:0;background:var(--ink)}main,nav{width:min(92%,1096px);margin:auto}
+nav,footer,.row,.actions,.navlinks,.titlebar,.ticks,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{min-height:58px}nav a{color:#b2f0df;font-size:15px}#language{border:1px solid #7797aa;color:white;border-radius:24px;padding:3px 16px;white-space:nowrap}
+h1,h2,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.24;text-wrap:balance}h1{font-size:clamp(28px,3.2vw,42px);margin:26px 0 13px}h2{font-size:clamp(22px,2.35vw,30px)}
+.navlinks{justify-content:flex-start;gap:8px 28px;flex-wrap:wrap;margin-bottom:24px}.navlinks span{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);padding-right:6px}
+section{scroll-margin-top:73px;background:white;border-radius:13px;border:1px solid var(--line);margin-bottom:22px;padding:21px 26px}
+.titlebar{font-weight:640;color:var(--muted);font-size:14px;margin-bottom:6px}.titlebar a{white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;margin:19px 0 17px;align-items:center}
+figure,.pairfig{border-radius:10px;overflow:hidden;background:#f4f8fb;border:1px solid #dbe6ec}
+svg{display:block;width:100%;max-height:355px;margin:auto;color:#163650;padding:8px}svg text{font-family:inherit}.halo{paint-order:stroke;stroke:#f4f8fb;stroke-width:2.5px;stroke-linejoin:round}
+figcaption,.formula{padding:12px 8px;background:var(--soft);display:flex;align-items:center;justify-content:space-evenly;gap:2px 13px;flex-wrap:wrap;font:20px/1.45 Georgia,"Times New Roman",serif;text-align:center}
+.formula{border-radius:8px;margin-top:13px}figcaption span,.formula span{white-space:nowrap}sup{line-height:0;font-size:.75em}
+label{font-weight:630}.slider+.slider{margin-top:12px}.ticks{font-size:13px;color:var(--muted)}.ticks span:last-child{text-align:right}.ticks .edge{max-width:46%}
+output{white-space:nowrap;font-weight:650;color:#a5421f;letter-spacing:.01em}input{margin:0;display:block;accent-color:var(--teal);height:34px;width:100%}
+.readings{margin:13px 0 15px}.reading{border-top:1px solid var(--line);padding:9px 0}.reading output{font-size:20px}
+.actions{justify-content:flex-start;gap:7px;flex-wrap:wrap}button{background:white;color:var(--teal);border:1px solid #80a9a3;border-radius:7px;padding:8px 12px;min-height:39px;font-size:14px;font-weight:620;line-height:1.35}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.reset{border-color:var(--line);color:var(--muted)}
+.track{height:6px;margin-top:6px;background:#e1eaf0;border-radius:8px;overflow:hidden}.track i{height:100%;display:block;background:var(--blue)}.alt .track i{background:var(--orange)}
+.legend{justify-content:center;font-size:14px;gap:24px;padding-top:8px}.swatch{display:inline-block;vertical-align:middle;width:21px;margin-right:6px;border-top:3px solid var(--blue)}.alt .swatch{border-color:var(--orange)}.dash .swatch{border-top:2px dashed #667986}
+p{line-height:1.76}.fine{font-size:14px;color:var(--muted);margin-top:7px}.caption{font-size:14px;line-height:1.6;color:var(--muted)}
+
+:root{--blue:#216496;--orange:#b74d1d}
+figure{align-self:center}
+svg{color:var(--ink);padding:0 5px}
+svg text{fill:currentColor;font-size:15px;font-variant-numeric:tabular-nums}
+svg .orange{fill:var(--orange)}svg .blue{fill:var(--blue)}svg .green{fill:var(--teal)}
+figcaption{font-size:18px;padding:11px 7px}
+figcaption sub{line-height:0;font-size:.75em}
+.data{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.bars{padding:20px 22px}.bars .track{height:15px;margin:8px 0 18px;background:#dce8ee;border-radius:3px}
+.bars .row{font-size:14px}.bars .energy{font-size:19px}.bars .energy output{font-size:21px}
+.bars .split{display:flex;height:17px;margin-bottom:9px}.split i:first-child{background:var(--teal)}.split i:last-child{background:var(--orange)}
+.bars .divider{margin:17px 0;border-top:1px solid #bcd2dc}.bars .group{font-size:14px}
+.bars .group:last-child{text-align:right}.bars .group output{font-size:21px;display:block}.group:first-child output{color:var(--teal)}
+.emphasis{font-weight:640}
+#thermal .slider{margin-bottom:15px}
+#thermal p{margin-top:17px}
+#photo .row,#collapse .row{gap:8px}
+#photo .slider+.slider{margin-top:5px}
+#photo .actions{margin-top:16px}
+#photo .statusline{display:flex;align-items:center;min-height:65px;border-left:4px solid var(--teal);padding:9px 14px;margin-bottom:10px;background:#eef7f4}
+#photo .statusline[data-status="blocked"]{background:#fcf3ee;border-color:var(--orange)}
+#photo .statusline[data-status="dark"]{background:#f4f8fb;border-color:var(--muted)}
+#collapse .actions button:first-child{background:var(--teal);color:white}
+#collapse .actions button:first-child:hover{background:var(--ink)}
+footer{font-size:15px;padding:0 0 35px}
+@media(max-width:860px){.grid{gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}section{padding:17px}.titlebar{font-size:13px}.navlinks{gap:8px 18px}body{font-size:15px}button{padding:8px 10px}figcaption,.reading output{font-size:18px}.bars{padding:15px}.bars .group output,.bars .energy output,.bars .energy{font-size:17px}}
+@media(max-width:720px){main,nav{width:94%}.grid{grid-template-columns:minmax(0,1fr);gap:16px;margin:15px 0}.titlebar{margin-bottom:8px}.navlinks{gap:5px 17px;margin-bottom:16px}.navlinks a{font-size:14px}figure{width:min(100%,530px);margin:auto}section{padding:14px}svg{max-height:290px}button{min-height:42px}.actions{gap:6px}.readings{margin:11px 0}.ticks{font-size:12px}#language{padding:3px 10px}nav a{font-size:14px}.titlebar,footer{font-size:13px}h1{margin-top:20px}.reading{padding:6px 0}}
+@media(max-width:450px){.navlinks span{font-size:12px}.navlinks{gap:6px 13px}.bars .data{font-size:14px}.bars .energy{align-items:flex-start;flex-wrap:wrap;gap:0 8px}.bars{padding:11px}.bars .track{height:12px;margin-bottom:12px}.bars .group{font-size:13px}.titlebar,footer{font-size:12px}.row label{font-size:14px}#thermal .ticks{gap:18px}.reading output{font-size:17px}.bars .group output{font-size:17px}figcaption{font-size:16px}section{padding:12px}.slider+.slider{margin-top:6px}}
+@media(max-width:370px){body{font-size:14px}.navlinks a,nav a{font-size:13px}.navlinks span{padding-right:3px}section{padding:10px}.reading output{font-size:16px}.actions button{padding:7px 8px}.bars .data{font-size:13px}.navlinks{display:grid;justify-items:start}}
+</style></head>
+<body>
+<header><nav><a id="back" href="2zh.html#line=459">← 量子力学 · 第二讲</a><a id="language" href="2en-lab.html" lang="en">English</a></nav></header>
+<main>
+<h1>自然界为什么需要量子化？</h1>
+<div class="navlinks">
+<a href="#thermal"><span>2.9</span>热激发</a>
+<a href="#photo"><span>2.14</span>光电效应</a>
+<a href="#collapse"><span>2.15</span>原子坍缩</a>
+</div>
+<section id="thermal">
+<div class="titlebar"><span>演示 01　·　§ 2.9.3</span><a href="2zh.html#line=459">回到本段课程 →</a></div>
+<h2>能量量子与热能的竞争</h2>
+<div class="grid">
+<figure>
+<div class="bars" aria-live="polite">
+<div class="data energy">经典平均能量<output for="x" id="classical">1.000 kᵦT</output></div>
+<div class="track alt"><i style="width:100%;background:var(--orange)"></i></div>
+<div class="data energy">量子平均激发能量<output for="x" id="quantum"></output></div>
+<div class="track"><i id="energyBar"></i></div>
+<div class="divider"></div>
+<div class="row"><div class="group">基态概率 P₀<output for="x" id="ground"></output></div><div class="group">任一激发态的总概率<output for="x" id="excited"></output></div></div>
+<div class="track split"><i id="groundBar"></i><i id="excitedBar"></i></div>
+</div>
+<figcaption><span>⟨E<sub>exc</sub>⟩ / (k<sub>B</sub>T) = x / (e<sup>x</sup> − 1)</span><span>P₀ = 1 − e<sup>−x</sup></span></figcaption>
+</figure>
+<div><div class="slider"><div class="row"><label for="x">能量比 x = hν/(kᵦT)</label><output id="xOut" for="x"></output></div><input id="x" type="range" min="0.1" max="10" step="0.1" value="2"><div class="ticks" aria-hidden="true"><span>经典极限附近</span><span>强量子效应</span></div></div>
+<div class="actions"><button data-set="x=0.1">x = 0.1</button><button data-set="x=1">x = 1</button><button data-set="x=10">x = 10</button><button class="reset" data-set="x=2">还原</button></div>
+<p>把 x 从 0.1 调到 10。第一对色条比较两种理论的能量预测。能量以 kᵦT 为单位，量子结果扣除了零点能。</p>
+</div></div>
+<p>移动滑块，相当于改变频率与温度的相对尺度。频率很高或者温度很低时，模式几乎不被热激发。</p>
+</section>
+<section id="photo">
+<div class="titlebar"><span>演示 02　·　§ 2.14.2</span><a href="2zh.html#line=714">回到本段课程 →</a></div>
+<h2>光的频率、强度与光电效应</h2>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 416 246" role="img" aria-label="入射光照射阴极。横条表示光子能量，竖线标出逸出功。">
+<rect x="25" y="48" width="366" height="101" rx="49" fill="white" stroke="#92b4c8" stroke-width="1.6"/>
+<rect x="58" y="68" width="16" height="61" rx="4" fill="#216496"/>
+<rect x="342" y="68" width="16" height="61" rx="4" fill="#006c61"/>
+<g text-anchor="middle">
+<text x="66" y="168">阴极</text><text x="350" y="168">阳极</text>
+<text id="waveLabel" x="233" y="29" class="blue" font-weight="600"></text>
+</g>
+<path id="beam" fill="none" stroke="#216496" stroke-linejoin="round" stroke-linecap="round"/>
+<path id="tip" d="M73 82 L82 64 L92 78 Z" fill="#216496"/>
+<g id="electrons" fill="#b74d1d" stroke="#b74d1d" stroke-width="1.6"><g id="electron0" opacity="0"><path d="M-42 0H-8m-6 -3 6 3-6 3" fill="none"/><circle r="3.6"/></g>
+<g id="electron1" opacity="0"><path d="M-42 0H-8m-6 -3 6 3-6 3" fill="none"/><circle r="3.6"/></g>
+<g id="electron2" opacity="0"><path d="M-42 0H-8m-6 -3 6 3-6 3" fill="none"/><circle r="3.6"/></g>
+<g id="electron3" opacity="0"><path d="M-42 0H-8m-6 -3 6 3-6 3" fill="none"/><circle r="3.6"/></g>
+<g id="electron4" opacity="0"><path d="M-42 0H-8m-6 -3 6 3-6 3" fill="none"/><circle r="3.6"/></g>
+<g id="electron5" opacity="0"><path d="M-42 0H-8m-6 -3 6 3-6 3" fill="none"/><circle r="3.6"/></g></g>
+<text id="electronLabel" x="286" y="104" class="orange" font-weight="700">e⁻</text>
+<rect x="32" y="190" width="352" height="15" rx="2" fill="#dce8ee"/>
+<rect id="paid" x="32" y="190" height="15" fill="#216496"/>
+<rect id="kineticBar" y="190" height="15" fill="#b74d1d"/>
+<line id="threshold" y1="181" y2="213" stroke="#102f48" stroke-width="2"/>
+<text id="workLabel" y="231" text-anchor="middle" font-weight="650">W</text>
+<text x="32" y="231">0 eV</text><text x="384" y="231" text-anchor="end">6.2</text>
+</svg>
+<div class="legend" style="padding:0 0 12px;gap:12px;flex-wrap:wrap"><span><i class="swatch"></i>克服逸出功的能量</span><span class="alt"><i class="swatch"></i>剩余动能</span></div>
+<figcaption><span>E<sub>γ</sub> = hc / λ</span><span>K<sub>max</sub> = E<sub>γ</sub> − W</span><span>E<sub>γ</sub> ≥ W</span></figcaption>
+</figure>
+<div>
+<div class="slider"><div class="row"><label for="wave">入射光波长 λ</label><output id="waveOut" for="wave"></output></div><input id="wave" type="range" min="200" max="800" step="1" value="400"><div class="ticks" aria-hidden="true"><span>200 nm</span><span>800 nm</span></div></div><div class="slider"><div class="row"><label for="work">金属逸出功 W</label><output id="workOut" for="work"></output></div><input id="work" type="range" min="1" max="5.5" step="0.1" value="2.3"><div class="ticks" aria-hidden="true"><span>1.0 eV</span><span>5.5 eV</span></div></div><div class="slider"><div class="row"><label for="intensity">相对入射光强</label><output id="intensityOut" for="intensity"></output></div><input id="intensity" type="range" min="0" max="100" step="1" value="50"><div class="ticks" aria-hidden="true"><span>0%</span><span>100%</span></div></div>
+<div class="readings" aria-live="polite">
+<div class="reading row"><span>单个光子能量</span><output id="photon" for="wave"></output></div>
+<div class="reading row"><span>光电子最大动能</span><output id="kinetic" for="wave work intensity"></output></div>
+</div>
+<div class="actions"><button data-set="wave=650">650 nm</button><button data-set="wave=300">300 nm</button><button class="reset" data-set="wave=400&amp;work=2.3&amp;intensity=50">还原</button></div>
+</div></div>
+<p id="status" class="statusline" aria-live="polite"></p>
+<p>试着保持波长不变，只改变光强，观察单个光电子的最大动能是否改变。</p>
+<p class="fine">本演示采用理想单光子模型，取 hc ≈ 1240 eV·nm。电子数量仅为示意，不代表实际量子效率。</p>
+</section>
+<section id="collapse">
+<div class="titlebar"><span>演示 03　·　§ 2.15.3</span><a href="2zh.html#line=848">回到本段课程 →</a></div>
+<h2>经典原子的辐射坍缩</h2>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 390 250" role="img" aria-label="电子沿近似圆轨道缓慢向内运动，橙线表示瞬时半径。">
+<path d="M206 126H315" stroke="#82a1b4"/><g transform="translate(195 125)" fill="none">
+<circle r="106" stroke="#82a1b4" stroke-dasharray="4 4" stroke-width="1.3"/>
+<circle id="ring" stroke="#cf7338" stroke-width="1" stroke-dasharray="3 4"/>
+<path id="future" stroke="#bbcfd8" stroke-width="1.5"/>
+<path id="trace" stroke="#173e60" stroke-width="2.6" stroke-linecap="round"/>
+<line id="radiusLine" stroke="#b74d1d" stroke-width="2.5"/>
+<circle r="8" fill="#006c61" stroke="#fff" stroke-width="1.5"/>
+<circle id="body" r="7" fill="#b74d1d" stroke="white" stroke-width="1.5"/>
+</g>
+<g fill="none" stroke="#82a1b4"><path d="M29 47H96L116 55"/></g>
+<text x="27" y="38">初始轨道</text>
+<text x="314" y="119" class="green">原子核</text>
+</svg>
+<figcaption><span>r/r₀ = (1 − t/t<sub>c</sub>)<sup>1/3</sup></span><span>P/P₀ = (r₀/r)<sup>4</sup></span></figcaption>
+</figure>
+<div><div class="slider"><div class="row"><label for="time">时间 t/t<sub>c</sub></label><output id="timeOut" for="time"></output></div><input id="time" type="range" min="0" max="99" step="0.1" value="50"><div class="ticks" aria-hidden="true"><span>0%</span><span>99%</span></div></div>
+<div class="readings" aria-live="polite">
+<div class="reading row"><span>剩余轨道半径 r/r₀</span><output id="radius" for="time"></output></div>
+<div class="reading row"><span>相对辐射功率 P/P₀</span><output id="power" for="time"></output></div>
+</div>
+<div class="actions"><button id="play">播放坍缩过程</button><button data-set="time=0">0%</button><button data-set="time=90">90%</button><button class="reset" data-set="time=50">还原</button></div>
+</div></div>
+<p>半径按照上式计算。角向运动仅为示意，并非实际轨道角速度的精确积分。</p>
+<p class="fine">演示在理论坍缩时间的 99% 处停止。接近坍缩末期时，非相对论近似和缓慢收缩的圆轨道近似都会失效。</p>
+</section>
+<footer><a href="#thermal">↑ 回到第一个演示</a><a href="2zh.html#line=856">继续听课 →</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), val=id=>Number($(id).value);
+const put=(id,v)=>{$(id).textContent=v}, attr=(id,k,v)=>$(id).setAttribute(k,String(v));
+const set=(id,attrs)=>{for(const [k,v] of Object.entries(attrs))attr(id,k,v)};
+const sections={thermal:459,photo:714,collapse:848};
+const controls={x:'thermal',wave:'photo',work:'photo',intensity:'photo',time:'collapse'};
+const fmt={x:v=>v.toFixed(1),wave:v=>v+' nm',work:v=>v.toFixed(1)+' eV',intensity:v=>v+'%',time:v=>v.toFixed(1)+'%'};
+const target=$('language').getAttribute('href'), back=$('back').getAttribute('href').split('#')[0];
+const anchor=()=>Object.prototype.hasOwnProperty.call(sections,location.hash.slice(1))?location.hash.slice(1):'thermal';
+let current=anchor();
+const params=new URLSearchParams(location.search);
+for (const id of Object.keys(controls)){
+  const el=$(id), v=Number(params.get(id)), steps=(v-Number(el.min))/Number(el.step);
+  if(params.get(id)?.trim()&&v>=Number(el.min)&&v<=Number(el.max)&&Math.abs(Math.round(steps)-steps)<1e-7)el.value=String(v);
+}
+function sync(){
+  const p=new URLSearchParams();
+  for(const k of Object.keys(controls))p.set(k,$(k).value);
+  attr('language','href',target+'?'+p+'#'+current);
+  attr('back','href',back+'#line='+sections[current]);
+}
+window.addEventListener('hashchange',()=>{current=anchor();sync()});
+window.addEventListener('scroll',()=>{
+  let next='thermal';
+  const bottom=window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2;
+  for(const k of Object.keys(sections)){
+    if($(k).getBoundingClientRect().top<=Math.min(window.innerHeight*.4,245))next=k;
+  }
+  if(bottom)next='collapse';
+  if(next!==current){current=next;sync()}
+},{passive:true});
+function thermal(){
+  const x=val('x'),exc=Math.exp(-x),q=x/Math.expm1(x);
+  put('quantum',q.toFixed(4)+' kᵦT');
+  put('ground',(100*(1-exc)).toFixed(3)+'%');
+  put('excited',(100*exc).toFixed(3)+'%');
+  $('energyBar').style.width=100*q+'%';
+  $('groundBar').style.width=100*(1-exc)+'%';
+  $('excitedBar').style.width=100*exc+'%';
+}
+function photo(){
+  const wave=val('wave'),work=val('work'),intensity=val('intensity');
+  const energy=1240/wave,kinetic=energy-work,blocked=kinetic < -1e-10,edge=Math.abs(kinetic)<1e-10;
+  const state=intensity===0?'dark':blocked?'blocked':edge?'edge':'free';
+  const labels={
+    dark:'光强为零，没有光子入射。能量条表示所选波长对应的单光子能量。',
+    blocked:'单个光子的能量低于逸出功。增加光强也无法引起单光子发射。',
+    edge:'恰好达到逸出阈值。光电子的最大动能为零。',
+    free:'单光子光电发射在能量上是允许的。'
+  };
+  put('status',labels[state]);attr('status','data-status',state);
+  put('waveLabel',wave+' nm');
+  put('photon',energy.toFixed(2)+' eV');
+  put('kinetic',state==='dark'||blocked?'—':kinetic>0&&!edge&&kinetic<.005?'< 0.005 eV':Math.max(0,kinetic).toFixed(2)+' eV');
+  const scale=352/6.2,barStart=32,workX=barStart+work*scale;
+  attr('paid','width',Math.min(energy,work)*scale);
+  set('kineticBar',{x:workX,width:Math.max(0,kinetic)*scale});
+  set('threshold',{x1:workX,x2:workX});attr('workLabel','x',workX);
+  const points=[];
+  for(let j=0;j<=144;j++){
+    const u=j/144,h=3.7*Math.sin(2*Math.PI*2100/wave*u)*Math.sin(Math.PI*u);
+    points.push((j?'L':'M')+(160-77*u+h).toFixed(2)+' '+(8+64*u+h).toFixed(2));
+  }
+  set('beam',{d:points.join(' '),'stroke-width':1+intensity*.032,opacity:intensity?1:0});
+  attr('tip','opacity',intensity?1:0);
+  const n=state==='free'?Math.ceil(intensity/18):0;
+  for(let i=0;i<6;i++){
+    const y=98.5+10.4*(i-(n-1)/2),end=127+53*(i%3);
+    set('electron'+i,{transform:'translate('+end+' '+y+')',opacity:i<n?1:0});
+  }
+  attr('electronLabel','opacity',n?1:0);
+}
+function coord(t){
+  const r=106*Math.cbrt(1-t),a=Math.PI/6+6*Math.PI*t;
+  return [r*Math.cos(a),-r*Math.sin(a)];
+}
+function trajectory(t0,t1){
+  const path=[],n=Math.max(1,Math.ceil(630*(t1-t0)));
+  for(let i=0;i<=n;i++){
+    const p=coord(t0+(t1-t0)*i/n);
+    path.push((i?'L':'M')+p[0].toFixed(2)+' '+p[1].toFixed(2));
+  }
+  return path.join(' ');
+}
+function collapse(){
+  const t=val('time')/100,r=Math.cbrt(1-t),[x,y]=coord(t);
+  put('radius',(100*r).toFixed(1)+'%');
+  put('power',(1/r**4).toFixed(2)+' 倍');
+  attr('ring','r',106*r);
+  attr('trace','d',trajectory(0,t));
+  set('body',{cx:x,cy:y});set('radiusLine',{x2:x,y2:y});
+}
+const render={thermal,photo,collapse};
+const presets=Array.from(document.querySelectorAll('[data-set]')).map(b=>[b,new URLSearchParams(b.dataset.set)]);
+function show(key){
+  for(const [id,s] of Object.entries(controls))if(s===key){
+    const v=fmt[id](val(id));put(id+'Out',v);attr(id,'aria-valuetext',v);
+  }
+  render[key]();
+  for(const [b,p] of presets){
+    if(!b.classList.contains('reset')&&controls[p.keys().next().value]===key)
+      b.setAttribute('aria-pressed',String(Array.from(p).every(([id,v])=>val(id)===Number(v))));
+  }
+}
+let frame=null;
+function stop(){
+  if(frame!==null)cancelAnimationFrame(frame);
+  frame=null;put('play','播放坍缩过程');
+}
+function update(section){
+  if(frame!==null)stop();
+  current=section;show(section);sync();
+}
+$('play').onclick=()=>{
+  if(frame!==null){stop();return}
+  current='collapse';
+  const start=performance.now(),initial=val('time')>=99?0:val('time');
+  function tick(now){
+    const next=Math.min(99,initial+Math.max(0,now-start)/120);
+    $('time').value=String(Math.min(990,Math.floor(next*10))/10);
+    show('collapse');sync();
+    if(next<99)frame=requestAnimationFrame(tick);else stop();
+  }
+  put('play','暂停');frame=requestAnimationFrame(tick);
+};
+for(const [id,s] of Object.entries(controls))$(id).addEventListener('input',()=>update(s));
+for(const [b,p] of presets)b.onclick=()=>{
+  for(const [k,v] of p)$(k).value=v;
+  update(controls[p.keys().next().value]);
+};
+attr('future','d',trajectory(0,.99));
+for(const k of Object.keys(sections))show(k);
+sync();
+</script>
+</body></html>
