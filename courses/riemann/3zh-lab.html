@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102f48">
+<title>黎曼几何 · 第三讲 · 交互演示</title>
+<style>:root{--ink:#102f48;--gray:#4e6876;--teal:#00746b;--line:#cedfdf;--mist:#eaf6f3;--mint:#a1eadd;--rust:#b64824;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f5f8f7;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{width:min(92%,1080px);margin:auto}nav,.row,.control,.out,.buttons{display:flex;align-items:center;gap:14px;justify-content:space-between}header{background:var(--ink)}nav{min-height:62px}
+a{color:var(--teal);font-weight:600;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}nav a{color:var(--mint)}#language{color:white;border:1px solid #90a9b9;border-radius:24px;padding:4px 15px}a,button,input{touch-action:manipulation;cursor:pointer}:focus-visible{outline:3px solid #c5652b;outline-offset:3px}
+h1,h2,p{margin:0}h1,h2{font-family:var(--serif);line-height:1.24;text-wrap:balance}h1{font-size:clamp(27px,3.4vw,42px);margin:27px 0 10px}h2{font-size:clamp(22px,2.4vw,30px)}.links{display:flex;gap:8px 25px;flex-wrap:wrap;margin-bottom:26px}
+section{scroll-margin:14px;padding:23px 26px;background:white;border-radius:14px;border:1px solid var(--line);margin-bottom:24px}
+.eyebrow{font-size:15px;font-weight:680;color:var(--teal);letter-spacing:.06em;margin:0 0 6px}
+.grid{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;gap:28px;margin:20px 0}
+.figure{background:#f3f8f7;border-radius:10px;overflow:hidden}
+svg{display:block;width:100%}svg text{font:italic 28px Georgia,serif;text-anchor:middle;stroke:#f3f8f7;stroke-width:5px;paint-order:stroke;fill:var(--ink)}
+.rule{color:var(--ink);background:var(--mist);font:21px/1.6 var(--serif);text-align:center;padding:8px 7px}
+label{font-weight:550}output{color:var(--rust);font-weight:680}.control{gap:7px}.slider{margin:0 0 12px}input{display:block;width:100%;height:28px;accent-color:var(--teal);margin:0}
+.ticks{color:var(--gray);font-size:14px;display:flex;justify-content:space-between}
+.buttons{flex-wrap:wrap;justify-content:start;gap:8px}button{padding:9px 11px;font-family:inherit;line-height:1.35;color:var(--teal);border-radius:7px;border:1px solid var(--teal);background:white;font-size:14px;font-weight:600}
+button:first-child{color:white;background:var(--teal)}button:hover{color:white;background:var(--ink)}
+.out{flex-wrap:wrap;justify-content:space-evenly;border-block:1px solid var(--line);padding:17px 0;margin-bottom:16px;gap:20px}
+.math{font:24px/1.36 var(--serif);white-space:nowrap}.metric,.matrix{display:flex;align-items:center;gap:12px}.matrix{display:grid;grid-template-columns:repeat(2,minmax(3em,1fr));gap:3px 15px;text-align:center;padding:5px 10px;border-inline:2px solid var(--ink);border-radius:14px/45%;color:var(--teal);font:21px/1.32 ui-monospace,Menlo,monospace}
+.matrix span:nth-child(2),.matrix span:nth-child(3){color:var(--rust)}small{font-size:15px;color:var(--gray);display:block;margin-bottom:5px}.out div{text-align:center}p{line-height:1.72}footer{padding:4px 0 32px}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:16px}.figure{width:min(100%,505px);margin:auto}section{padding:17px}.out{gap:16px}body{font-size:15px}.links{font-size:14px}.matrix{font-size:18px}.math{font-size:22px}.rule{font-size:19px}.buttons button{min-height:42px}}
+.grid>*{min-width:0}
+.math{font-size:clamp(18px,2vw,23px);white-space:normal;overflow-wrap:anywhere}
+.out{justify-content:space-evenly;gap:12px 22px;margin-bottom:12px}
+.out output{font-weight:600}
+.ticks{font-size:13px}
+h1{max-width:970px}
+header nav a:first-child{min-width:0}
+#language{white-space:nowrap}
+svg text{font:italic 23px Georgia,serif;stroke-width:4px}
+svg text.sub{font:550 20px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+svg text.small{font:19px Georgia,serif}
+button{min-height:42px}
+button:disabled{opacity:.56;cursor:default}
+button[disabled]:hover{background:var(--teal)}
+.ref{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:12px;font-size:15px}
+.links{margin:14px 0 24px}
+.tip{color:var(--gray);font-size:15px}
+footer{display:flex;flex-wrap:wrap;gap:8px}
+.figure svg{height:auto}.figure svg+svg{border-top:1px solid var(--line)}
+@media(max-width:460px){.out{gap:12px}.math{font-size:19px}section{padding:15px}nav{gap:5px;font-size:14px}#language{padding:4px 10px}svg text.sub{font-size:21px}}
+</style></head>
+<body><header><nav><a href="3zh.html">← 黎曼几何 · 第三讲</a><a id="language" href="3en-lab.html" lang="en">English</a></nav></header>
+<main><h1>拓扑流形与微分流形</h1>
+<p class="tip">拖动滑块，或用方向键调节数值。切换语言时会保留当前设置。</p>
+<div class="links">
+<a href="#balls">3.2.2　开集与开球</a>
+<a href="#intervals">3.2.4　开区间的交</a>
+<a href="#origins">3.7.4　双原点直线</a>
+<a href="#stereo">3.11.4　球极投影</a>
+<a href="#inverse">3.11.6　圆反演</a>
+<a href="#cubic">3.12.1　坐标与可微性</a>
+<a href="#scale">3.18.4　共形缩放</a>
+</div>
+<section id="balls">
+<div class="eyebrow">3.2.2　开集与开球</div>
+<h2>边界上的点能容下多小的开球？</h2>
+<div class="grid"><div class="figure"><svg viewBox="0 0 560 340" role="img" aria-label="左边的点在开矩形内，右边的点在闭矩形边上，两个开球的半径相同。"><g id="ballsPlot"></g></svg>
+<div class="rule">B<sub>ε</sub>(p) = {q ∈ ℝ² ∣ ‖q − p‖ &lt; ε}</div></div><div>
+<div class="slider"><div class="control"><label for="eps">开球半径 ε</label><output id="epsOut" for="eps">0.35</output></div>
+<input type="range" id="eps" min="0.02" max="0.65" step="0.01" value="0.35">
+<div class="ticks"><span>0.02</span><span>0.65</span></div></div>
+<div class="buttons">
+<button id="edge">恰好相切</button>
+<button id="tiny">缩小开球</button>
+<button id="ballsReset">还原示例</button>
+</div></div></div><div class="out" aria-live="polite">
+<div><small>左图 · 开矩形</small><div class="math"><output id="inside"></output></div></div>
+<div><small>右图 · 闭矩形</small><div class="math"><output id="outside"></output></div></div>
+</div><p>左图中，p 离最近的边恰好为 0.5。取 ε = 0.5 时，切点不属于开球，所以整个开球仍在矩形内。右图中的 p 就在边上，任取 ε &gt; 0，沿外法线走 ε/2 即可到达矩形外的球内点。</p><div class="ref">
+<a href="3zh.html#line=76">回到推导 · 3.2.2 →</a>
+</div></section>
+<section id="intervals">
+<div class="eyebrow">3.2.4　开区间的交</div>
+<h2>开区间越交越多，最后还剩什么？</h2>
+<div class="grid"><div class="figure"><svg viewBox="0 0 560 340" role="img" aria-label="各个开区间按同一比例尺排列，橙色为前 N 个区间的交集。"><g id="intervalsPlot"></g></svg>
+<div class="rule">U<sub>n</sub> = (−1/n, 1/n)</div></div><div>
+<div class="slider"><div class="control"><label for="count">开区间的数量 N</label><output id="countOut" for="count">4</output></div>
+<input type="range" id="count" min="1" max="8" step="1" value="4">
+<div class="ticks"><span>1</span><span>8</span></div></div>
+<div class="buttons">
+<button id="more">再交一个区间</button>
+<button id="intervalsReset">还原示例</button>
+</div></div></div><div class="out" aria-live="polite">
+<div><small>前 N 个区间的交集</small><div class="math"><output id="finite"></output></div></div>
+<div><small>所有区间的交集</small><div class="math"><output id="inf"></output></div></div>
+</div><p>这些开区间依次缩小。无论 N 多大，只要它有限，前 N 个区间的交集就是最后那个开区间。对于任意非零的 x，总能找到 n &gt; 1/|x| 使得 x 落在第 n 个区间外。因此无穷交集只含原点，它在实数轴上不是开集。</p><div class="ref">
+<a href="3zh.html#line=131">回到推导 · 3.2.4 →</a>
+</div></section>
+<section id="origins">
+<div class="eyebrow">3.7.4　双原点直线</div>
+<h2>两个原点的邻域能分开吗？</h2>
+<div class="grid"><div class="figure"><svg viewBox="0 0 560 340" role="img" aria-label="上下两条数轴上同一个非零点以虚线连接，两个原点互不相同。"><g id="originsPlot"></g></svg>
+<div class="rule">0 &lt; |x| &lt; min(ε, δ)</div></div><div>
+<div class="slider"><div class="control"><label for="a">原点 0<sub>a</sub> 的邻域半径 ε</label><output id="aOut" for="a">0.75</output></div>
+<input type="range" id="a" min="0.05" max="1" step="0.05" value="0.75">
+<div class="ticks"><span>0.05</span><span>1</span></div></div>
+<div class="slider"><div class="control"><label for="b">原点 0<sub>b</sub> 的邻域半径 δ</label><output id="bOut" for="b">0.45</output></div>
+<input type="range" id="b" min="0.05" max="1" step="0.05" value="0.45">
+<div class="ticks"><span>0.05</span><span>1</span></div></div>
+<div class="buttons">
+<button id="tight">同时缩小</button>
+<button id="originsReset">还原示例</button>
+</div></div></div><div class="out" aria-live="polite">
+<div><small>公共点 x = min(ε, δ) / 2</small><div class="math"><output id="common"></output></div></div>
+<div><small>交集的外半径</small><div class="math"><output id="width"></output></div></div>
+</div><p>两条线上的非零点只要数值相同，就代表同一个点。橙色标记给出了一个同时落入两个邻域的点。无论把 ε 和 δ 取得多小，交集里总有这样的非零点，两个原点无法用不相交的开邻域分开。</p><div class="ref">
+<a href="3zh.html#line=447">回到推导 · 3.7.4 →</a>
+</div></section>
+<section id="stereo">
+<div class="eyebrow">3.11.4　球极投影</div>
+<h2>平面上的点向远处移动时，球面上的点去哪里？</h2>
+<div class="grid"><div class="figure"><svg viewBox="0 0 560 340" role="img" aria-label="单位球面的子午截面。北极 N、球面点 P 和平面上的 Q 共线。"><g id="stereoPlot"></g></svg>
+<div class="rule">P = (2r, 0, r² − 1) / (1 + r²)</div></div><div>
+<div class="slider"><div class="control"><label for="radius">平面坐标半径 r</label><output id="radiusOut" for="radius">1.0</output></div>
+<input type="range" id="radius" min="0" max="6" step="0.1" value="1.0">
+<div class="ticks"><span>0</span><span>6</span></div></div>
+<div class="buttons">
+<button id="south">南极</button>
+<button id="equator">赤道</button>
+<button id="north">靠近北极</button>
+<button id="stereoReset">还原示例</button>
+</div></div></div><div class="out" aria-live="polite">
+<div><small>球面点 P</small><div class="math"><output id="point"></output></div></div>
+<div><small>到北极的弦长 ‖P − N‖</small><div class="math"><output id="gap"></output></div></div>
+</div><p>取 (u, v) = (r, 0)，Q 是直线 NP 与平面 z = 0 的交点。当 r = 0 时，P 在南极。当 r = 1 时，P 与 Q 在赤道上重合。让 r 趋于无穷大，P 就趋近于北极。任何有限的 r 都到不了北极。横轴的刻度标出平面坐标半径 r。</p><div class="ref">
+<a href="3zh.html#line=775">回到推导 · 3.11.4 →</a>
+</div></section>
+<section id="inverse">
+<div class="eyebrow">3.11.6　圆反演</div>
+<h2>两张坐标卡怎样描述同一个球面点？</h2>
+<div class="grid"><div class="figure"><svg viewBox="0 0 560 340" role="img" aria-label="同一条射线上有互为反演的两个点，虚线表示单位圆。"><g id="inversePlot"></g></svg>
+<div class="rule">T(u, v) = (u, v) / (u² + v²)</div></div><div>
+<div class="slider"><div class="control"><label for="r">北极投影半径 r</label><output id="rOut" for="r">2</output></div>
+<input type="range" id="r" min="0.25" max="4" step="0.05" value="2">
+<div class="ticks"><span>0.25</span><span>4</span></div></div>
+<div class="slider"><div class="control"><label for="phi">方位角 φ</label><output id="phiOut" for="phi">32°</output></div>
+<input type="range" id="phi" min="0" max="360" step="1" value="32">
+<div class="ticks"><span>0°</span><span>360°</span></div></div>
+<div class="buttons">
+<button id="fixed">移到单位圆</button>
+<button id="swap">交换半径 2 与 ½</button>
+<button id="inverseReset">还原示例</button>
+</div></div></div><div class="out" aria-live="polite">
+<div><small>北极投影 (u, v)</small><div class="math"><output id="uv"></output></div></div>
+<div><small>南极投影 (a, b)</small><div class="math"><output id="ab"></output></div></div>
+<div><small>高度 f<sub>N</sub></small><div class="math"><output id="heightN"></output></div></div>
+<div><small>高度 f<sub>S</sub></small><div class="math"><output id="heightS"></output></div></div>
+</div><p>绿色点和橙色点沿同一方向，半径分别是 r 和 1/r。在单位圆上它们重合。再做一次反演就回到出发点。第 3.16.3 节中，同一高度分别写成 (r² − 1)/(r² + 1) 和 (1 − s²)/(1 + s²)，其中 s = 1/r。两张图的重叠区不含两极，所以 r &gt; 0。</p><div class="ref">
+<a href="3zh.html#line=814">回到推导 · 3.11.6 →</a>
+<a href="3zh.html#line=1235">回到推导 · 3.16.3 →</a>
+</div></section>
+<section id="cubic">
+<div class="eyebrow">3.12.1　坐标与可微性</div>
+<h2>同一个函数，换坐标后还能求导吗？</h2>
+<div class="grid"><div class="figure"><svg viewBox="0 0 560 340" role="img" aria-label="左图为恒等函数，右图为立方根，橙线表示经过原点的割线。"><g id="cubicPlot"></g></svg>
+<div class="rule">h = 10<sup>−k</sup>　　∛h / h = |h|<sup>−2/3</sup></div></div><div>
+<div class="slider"><div class="control"><label for="power">步长指数 k</label><output id="powerOut" for="power">1</output></div>
+<input type="range" id="power" min="0" max="6" step="1" value="1">
+<div class="ticks"><span>0</span><span>6</span></div></div>
+<div class="buttons">
+<button id="closer">再缩小十倍</button>
+<button id="cubicReset">还原示例</button>
+</div></div></div><div class="out" aria-live="polite">
+<div><small>步长 h</small><div class="math"><output id="step"></output></div></div>
+<div><small>左图差商</small><div class="math"><output id="linear"></output></div></div>
+<div><small>右图差商</small><div class="math"><output id="slope"></output></div></div>
+</div><p>同一个函数 f(p) = p，在 x = p 这组坐标中写成 f(x) = x，在 y = p³ 这组坐标中写成 f(y) = ∛y。让 h 从右侧趋于零，第二个差商无限增大，原点处不存在有限导数。过渡映射 x ↦ x³ 光滑，它的逆映射在原点不可微。</p><div class="ref">
+<a href="3zh.html#line=874">回到推导 · 3.12.1 →</a>
+</div></section>
+<section id="scale">
+<div class="eyebrow">3.18.4　共形缩放</div>
+<h2>长度和面积都变了，为什么夹角不变？</h2>
+<div class="grid"><div class="figure"><svg viewBox="0 0 560 224" role="img" aria-label="共形缩放因子随半径的变化"><g id="lambdaPlot"></g></svg><svg viewBox="0 0 560 340" role="img" aria-label="两组切向量使用同一把比例尺，右图的两条边都按 λ 缩放。"><g id="scalePlot"></g></svg>
+<div class="rule">λ(r) = 2 / (1 + r²)　　g = λ²(du² + dv²)</div></div><div>
+<div class="slider"><div class="control"><label for="rho">球极投影的径向坐标 r</label><output id="rhoOut" for="rho">0.0</output></div>
+<input type="range" id="rho" min="0" max="4" step="0.1" value="0.0">
+<div class="ticks"><span>0</span><span>4</span></div></div>
+<div class="slider"><div class="control"><label for="angle">两向量夹角 θ</label><output id="angleOut" for="angle">60°</output></div>
+<input type="range" id="angle" min="25" max="150" step="1" value="60">
+<div class="ticks"><span>25°</span><span>150°</span></div></div>
+<div class="buttons">
+<button id="unit">令 λ = 1</button>
+<button id="right">改为直角</button>
+<button id="scaleReset">还原示例</button>
+</div></div></div><div class="out" aria-live="polite">
+<div><small>长度缩放因子 λ</small><div class="math"><output id="length"></output></div></div>
+<div><small>面积缩放因子 λ²</small><div class="math"><output id="area"></output></div></div>
+<div><small>缩放后的夹角</small><div class="math"><output id="theta"></output></div></div>
+</div><p>图中橙点沿 λ(r) 曲线移动。下方左图按平面度规测量单位向量，右图显示同一对向量在球面度规下的长度。两组向量的夹角相同。面积缩放因子是长度缩放因子的平方。这里比较的是一点处的切向量，计算整块区域的面积还要对 λ² 积分。</p><div class="ref">
+<a href="3zh.html#line=1387">回到推导 · 3.18.4 →</a>
+</div></section>
+<footer><a href="#balls">↑ 回到第一项</a><a href="3zh.html">返回第三讲 →</a></footer></main>
+<script>
+'use strict';
+const en=false, groups={"balls": ["eps"], "intervals": ["count"], "origins": ["a", "b"], "stereo": ["radius"], "inverse": ["r", "phi"], "cubic": ["power"], "scale": ["rho", "angle"]}, tr=(zh,eng)=>en?eng:zh;
+const $=k=>document.getElementById(k), val=k=>Number($(k).value), set=(k,v)=>{$(k).textContent=String(v)};
+const {cos,sin,PI,sqrt,abs,min,max,cbrt}=Math, rad=x=>x*PI/180;
+const teal='#00746b',ink='#102f48',rust='#b64824',mist='#f3f8f7',thin='#81a4ac';
+const fixed=(n,d=2)=>(Math.abs(n)<.5*10**-d?0:n).toFixed(d);
+const point=(x,y)=>fixed(x)+','+fixed(y);
+const dot=(x,y,r,c,fill=c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="2.4" fill="'+fill+'"/>';
+const path=(xy,c=ink,w=2,extra='')=>'<path d="M'+xy.map(p=>point(...p)).join('L')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round" '+extra+'/>';
+const line=(x,y,x2,y2,c,w,extra)=>path([[x,y],[x2,y2]],c,w,extra);
+const dash='stroke-dasharray="6 6"';
+const text=(x,y,t,cl='',color=ink)=>'<text x="'+x+'" y="'+y+'" class="'+cl+'" style="fill:'+color+'">'+t+'</text>';
+const plot=(k,s)=>{$(k+'Plot').innerHTML=s};
+const pair=(a,b)=>'('+fixed(a,3)+', '+fixed(b,3)+')';
+function balls(){
+ const e=val('eps');
+ let svg='';
+ for(const closed of [false,true]){
+  const left=closed?307:25, x=left+(closed?176:132), y=158;
+  const c=closed||e>.5?rust:teal;
+  svg+='<rect x="'+left+'" y="70" width="176" height="176" fill="#dcedea" stroke="'+ink+'" stroke-width="2.5" '+(closed?'':dash)+'/>';
+  svg+='<circle cx="'+x+'" cy="'+y+'" r="'+(88*e)+'" stroke="'+c+'" stroke-dasharray="4 4" stroke-width="3" fill="'+c+'" fill-opacity=".12"/>';
+  svg+=dot(x,y,4,c)+text(x-16,y-12,'p');
+  if(closed)svg+=line(x,y,x+88*e,y,rust,2)+dot(x+44*e,y,3,rust);
+  else svg+=line(x,y,x+44,y,ink,1.5)+text(x+22,y+25,'0.5','small');
+  svg+=text(left+88,292,closed?tr('闭矩形','Closed rectangle'):tr('开矩形','Open rectangle'),'sub');
+ }
+ set('inside',e<=.5?tr('完全包含','Contained'):tr('超出边界','Extends outside'));
+ set('outside',tr('超出边界','Extends outside'));plot('balls',svg);
+}
+function intervals(){
+ const n=val('count'), X=x=>285+215*x;
+ const frac=n===1?'1':'1/'+n;
+ let svg=line(285,15,285,292,thin,1.5,dash);
+ function interval(i,y,c,w,label){
+  const a=X(-1/i),b=X(1/i);
+  return line(a,y,b,y,c,w)+dot(a,y,4.5,c,mist)+dot(b,y,4.5,c,mist)+text(33,y+6,label,'small',c);
+ }
+ for(let i=1;i<=n;i++)svg+=interval(i,27+(i-1)*29,teal,3,'U'+'₀₁₂₃₄₅₆₇₈'[i]);
+ svg+=interval(n,271,rust,6,'∩')+text(X(-1),320,'−1','small')+text(285,320,'0','small')+text(X(1),320,'1','small');
+ plot('intervals',svg);set('finite','(−'+frac+', '+frac+')');set('inf','{0}');$('more').disabled=n===8;
+}
+function origins(){
+ const a=val('a'),b=val('b'),m=min(a,b),x=280+114*m;
+ let svg=line(x,85,x,242,rust,2,dash);
+ for(const [r,y,label] of [[a,85,'0_a'],[b,242,'0_b']]){
+  const d=r*228;
+  svg+=line(22,y,538,y,thin,2)+line(280-d,y,280+d,y,teal,6)+dot(280-d,y,5,teal,mist)+dot(280+d,y,5,teal,mist);
+  svg+=dot(280,y,4,ink)+dot(x,y,4,rust)+text(280,y-19,'0<tspan dy="4" font-size="11">'+label.slice(-1)+'</tspan>')+text(34,y-15,label==='0_a'?'a':'b');
+ }
+ svg+=text(x+18,169,'x','',rust)+text(280,304,tr('同一个非零点','One shared nonzero point'),'sub',rust);
+ plot('origins',svg);set('common',fixed(m/2,3));set('width',fixed(m));
+}
+function stereo(){
+ const r=val('radius'),d=1+r*r,x=2*r/d,z=(r*r-1)/d;
+ const o=104,h=152,R=70,X=o+R*x,Y=h-R*z,Q=o+R*r;
+ let svg=dot(o,h,R,teal,'#dcedea')+line(16,h,544,h,thin,2)+line(o,63,o,240,thin,1.4,dash);
+ for(let i=0;i<=6;i++){
+  const j=o+i*R;
+  svg+=line(j,h,j,h+7,thin,1.3)+text(j,h+29,i,'small');
+ }
+ svg+=text(326,290,tr('投影平面径向坐标 r','Radius r on the projection plane'),'sub');
+ svg+=text(485,106,'z = 0','small')+line(o,h-R,r>=1?Q:X,r>=1?h:Y,rust,3);
+ svg+=dot(o,h-R,5,ink)+text(o-23,h-R-7,'N')+dot(o,h+R,5,ink)+text(o-24,h+R+16,'S');
+ svg+=dot(Q,h,5,rust)+dot(X,Y,6,teal);
+ if(r===1)svg+=text(X+43,h-13,'P = Q','small');
+ else{
+  svg+=text(X+(r>1?-15:18),Y+(r>1?-16:44),'P','',teal);
+  svg+=text(Q+(r<1?-14:13),h-15,'Q','',rust);
+ }
+ plot('stereo',svg);
+ set('point','('+fixed(x,3)+', 0, '+fixed(z,3)+')');set('gap',fixed(2/sqrt(d),4));
+}
+function inverse(){
+ const r=val('r'),s=1/r,t=rad(val('phi')),u=r*cos(t),v=r*sin(t),a=s*cos(t),b=s*sin(t);
+ const R=137/max(r,s), X=x=>280+x*R,Y=y=>166-y*R;
+ let svg=line(45,166,515,166,thin,1.5)+line(280,12,280,320,thin,1.5);
+ svg+='<circle cx="280" cy="166" r="'+R+'" fill="none" stroke="'+thin+'" stroke-width="2" '+dash+'/>';
+ svg+=line(280,166,280+145*cos(t),166-145*sin(t),ink,2);
+ svg+=dot(280,166,3,ink)+text(258,191,'O','small');
+ svg+=dot(X(u),Y(v),r===1?10:6,teal,r===1?mist:teal)+dot(X(a),Y(b),5,rust);
+ svg+=text(83,43,'(u, v)','',teal)+text(475,43,'(a, b)','',rust)+text(81,310,'r = '+fixed(r),'small',teal)+text(467,310,'1/r = '+fixed(s),'small',rust);
+ plot('inverse',svg);
+ set('uv',pair(u,v));set('ab',pair(a,b));
+ set('heightN',fixed((u*u+v*v-1)/(1+u*u+v*v),4));set('heightS',fixed((1-a*a-b*b)/(1+a*a+b*b),4));
+}
+function cubic(){
+ const k=val('power'),h=10**-k;
+ let svg='';
+ for(const inv of [false,true]){
+  const o=inv?420:140,y=151,L=112,run=h;
+  const rise=inv?cbrt(h):h,m=rise/run;
+  const points=Array.from({length:121},(_,i)=>{const v=i/60-1;return [o+L*(inv?v**3:v),y-L*v]});
+  svg+=line(o-125,y,o+125,y,thin,1.5)+line(o,y-128,o,y+128,thin,1.5)+path(points,teal,5);
+  svg+=line(o-L/m,y+L,o+L/m,y-L,rust,2.5,dash)+dot(o+L*run,y-L*rise,4,rust)+dot(o,y,2.5,ink);
+  svg+=text(o,317,inv?'f(y) = ∛y':'f(x) = x');
+ }
+ plot('cubic',svg);set('step',fixed(h,k));set('linear','1');set('slope',fixed(cbrt(h)/h,3));$('closer').disabled=k===6;
+}
+function scale(){
+ const r=val('rho'),deg=val('angle'),t=rad(deg),lambda=2/(1+r*r);
+ let svg='';
+ for(const [o,c,f,word] of [[140,ink,1,tr('平面','Plane')],[420,teal,lambda,tr('球面','Sphere')]]){
+  const L=61*f, y=224, A=o+L*cos(t),B=y-L*sin(t);
+  svg+=line(o-126,y,o+126,y,thin,1.4,dash);
+  const arc=min(L*.44,32);
+  svg+=path(Array.from({length:37},(_,i)=>[o+arc*cos(t*i/36),y-arc*sin(t*i/36)]),rust,2);
+  svg+=line(o,y,o+L,y,c,3.3)+line(o,y,A,B,c,3.3)+dot(o,y,2.4,c)+dot(o+L,y,2.4,c)+dot(A,B,2.4,c);
+  svg+=text(o,61,word,'sub',c)+text(o,282,deg+'°','',rust);
+ }
+ const X=x=>51+x*112,Y=y=>185-72*y;
+ let graph=line(51,27,51,185,ink,1.8)+line(51,185,522,185,ink,1.8);
+ for(let i=0;i<=4;i++)graph+=line(X(i),185,X(i),191,ink,1.8)+text(X(i),212,i,'small');
+ for(let y of [1,2])graph+=line(51,Y(y),499,Y(y),thin,1,dash)+text(30,Y(y)+6,y,'small');
+ graph+=text(89,27,'λ(r)','',teal)+text(532,206,'r');
+ graph+=path(Array.from({length:121},(_,i)=>[X(i/30),Y(2/(1+(i/30)**2))]),teal,4);
+ graph+=line(X(r),185,X(r),Y(lambda),rust,2,dash)+dot(X(r),Y(lambda),5,rust);
+ plot('lambda',graph);
+ plot('scale',svg);set('length',fixed(lambda,4));set('area',fixed(lambda*lambda,4));set('theta',deg+'°');
+}
+const painters={balls,intervals,origins,stereo,inverse,cubic,scale};
+const other=$('language').getAttribute('href'), args=new URLSearchParams(location.search);
+let section=location.hash.slice(1);
+function link(){
+ const p=new URLSearchParams();
+ for(const k of Object.values(groups).flat())p.set(k,$(k).value);
+ $('language').href=other+'?'+p.toString()+(Object.hasOwn(groups,section)?'#'+section:'');
+}
+function render(name){
+ for(const k of groups[name]){
+  const value=val(k),digits=k==='radius'||k==='rho'?1:+($(k).step<1)*2;
+  const unit=k==='angle'||k==='phi'?'°':'';
+  set(k+'Out',fixed(value,digits)+unit);
+ }
+ painters[name]();
+}
+function change(name,values={}){
+ for(const [k,v] of Object.entries(values))$(k).value=String(v);
+ section=name;render(name);link();
+}
+for(const [name,keys] of Object.entries(groups)){
+ for(const k of keys){
+  const e=$(k),raw=args.get(k),v=Number(raw),unit=(v-Number(e.min))/Number(e.step);
+  if(raw!==null&&/^(?:\d+|\d*\.\d+)$/.test(raw)&&Number.isFinite(v)&&v>=Number(e.min)&&v<=Number(e.max)&&abs(unit-Math.round(unit))<1e-7)e.value=String(v);
+  e.addEventListener('input',()=>change(name));
+ }
+ $(name+'Reset').onclick=()=>{for(const k of keys)$(k).value=$(k).defaultValue;change(name)};
+ render(name);
+}
+$('edge').onclick=()=>change('balls',{eps:.5});
+$('tiny').onclick=()=>change('balls',{eps:.02});
+$('more').onclick=()=>change('intervals',{count:min(8,val('count')+1)});
+$('tight').onclick=()=>change('origins',{a:.05,b:.05});
+$('south').onclick=()=>change('stereo',{radius:0});
+$('equator').onclick=()=>change('stereo',{radius:1});
+$('north').onclick=()=>change('stereo',{radius:6});
+$('fixed').onclick=()=>change('inverse',{r:1});
+$('swap').onclick=()=>change('inverse',{r:val('r')===.5?2:.5});
+$('closer').onclick=()=>change('cubic',{power:min(6,val('power')+1)});
+$('unit').onclick=()=>change('scale',{rho:1});
+$('right').onclick=()=>change('scale',{angle:90});
+window.addEventListener('hashchange',()=>{section=location.hash.slice(1);link()});link();
+</script></body></html>
