@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第三讲 · 浓度梯度、扩散与电化学势</title>
+<style>
+:root{--navy:#102f48;--teal:#007972;--mint:#8fe9d8;--mist:#eff8f6;--rule:#cbdedc;--orange:#b85317;--blue:#276da6;--grey:#496578;--violet:#75519c;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:#f6f9f8;color:var(--navy);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(26px,3.3vw,43px);letter-spacing:-.02em}
+h2{font-size:clamp(21px,2.3vw,29px);margin:6px 0 9px}
+h1:lang(en),h2:lang(en){font-family:var(--serif)}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+button,input,summary{cursor:pointer;font:inherit}
+:focus-visible{outline:3px solid #de7921;outline-offset:4px}
+button{font-size:14px;line-height:1.3;padding:8px 11px;background:white;border:1px solid var(--rule);border-radius:6px;color:var(--navy);font-weight:600}
+button:hover{border-color:var(--teal);background:var(--mist)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.wrap{width:min(1110px,93%);margin:auto}
+header{background:var(--navy);color:white}
+.row,nav,.buttons,.ticks,footer,.lead,.headlinks,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lead{padding:17px 0 25px;flex-wrap:nowrap;gap:20px}
+.lead svg{width:136px;flex-shrink:0}
+header .row{padding:18px 0 0;line-height:1.4}
+header a{color:var(--mint);font-size:14px}
+.headlinks{gap:18px}
+.eyebrow,.num{font-size:13px;color:var(--mint);font-weight:750;letter-spacing:.095em}
+.num{color:var(--teal);letter-spacing:.04em}
+nav{justify-content:flex-start;gap:8px 26px;padding:18px 0 0;font-size:15px}
+nav a{padding:3px 0;text-decoration:none;border-bottom:1px solid var(--teal)}
+section{margin:25px 0 34px;background:white;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.intro{padding:22px 27px 19px;border-bottom:1px solid var(--rule)}
+.intro p{color:var(--grey);max-width:none}
+.intro .row a{font-size:14px}
+.grid{display:grid;grid-template-columns:1.04fr 1fr}
+.grid>*{min-width:0;padding:23px 27px}
+.grid>:first-child{border-right:1px solid var(--rule);background:linear-gradient(165deg,#eff9f6,#fbfdfd)}
+figure,.panel{display:flex;flex-direction:column;justify-content:center;gap:14px}
+figure{align-items:stretch}
+svg{display:block;width:100%;height:auto;overflow:visible;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--navy)}
+figure svg{max-width:490px;margin:0 auto}
+.ticks,figcaption,.sml,footer{font-size:14px;line-height:1.5;color:var(--grey)}
+.ticks{font-size:13px;margin-top:1px}
+.control .row{gap:4px 8px}
+label{font-size:15px;font-weight:650}
+output,b{font-weight:650}
+output{color:var(--teal);font:650 17px ui-monospace,monospace;white-space:nowrap}
+input[type=range]{height:25px;width:100%;accent-color:var(--teal);display:block;margin:4px 0 0}
+.buttons{justify-content:flex-start;gap:7px}
+.legend{justify-content:center;gap:9px 20px;font:17px Georgia,serif}
+.legend span{white-space:nowrap}
+.legend span:before{display:inline-block;content:"";vertical-align:middle;width:23px;border-top:3px solid currentColor;margin-right:6px}
+.orange{color:var(--orange)}.blue{color:var(--blue)}.teal{color:var(--teal)}.violet{color:var(--violet)}
+.math,.eq{font:18px/1.4 Georgia,"Times New Roman","Songti SC",serif;overflow-wrap:anywhere}
+.eq{font-size:19px}
+sub,sup{line-height:0;font-size:.72em}
+.key{padding:11px 13px;border-left:3px solid var(--teal);background:var(--mist);font-size:15px}
+.box{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
+.box div{border:1px solid var(--rule);border-radius:6px;display:grid;min-width:0;padding:5px 0}
+.box b{font-size:18px}
+.box span{font:italic 18px/1.3 Georgia,serif}
+.readouts>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;padding:6px 0;border-top:1px solid var(--rule);flex-wrap:wrap}
+.readouts>div:first-child{padding-top:0;border:0}
+.readouts b{font-size:18px}
+.readouts .math{white-space:nowrap}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:16px}
+th,td{padding:5px 3px}
+th{font-size:14px;font-weight:620;line-height:1.28}
+tr+tr,tbody tr:first-child{border-top:1px solid var(--rule)}
+tbody th,thead th:first-child{text-align:left}
+table button{padding:4px 8px;min-width:56px}
+tr.active{background:var(--mist)}
+.selected{border:1px solid var(--rule);background:white;padding:11px 13px;border-radius:7px}
+.selected .row{gap:5px}
+.selected .row+.row{margin-top:4px}
+.selected b{font-size:17px}
+details{border-top:1px solid var(--rule);padding:14px 27px;font-size:15px}
+summary{color:var(--teal);font-weight:650}
+details p{margin:8px 0;max-width:none}
+details .eq{margin:7px 0}
+footer{padding:0 0 34px}
+@media(max-width:970px){.intro,.grid>*,details{padding-inline:18px}.grid{grid-template-columns:1fr 1fr}.box b{font-size:16px}}
+@media(max-width:800px){.lead svg{width:90px}.grid{grid-template-columns:1fr}.grid>:first-child{border-right:none;border-bottom:1px solid var(--rule)}.grid>*{padding-block:18px}.wrap{width:min(635px,94%)}.lead{padding:16px 0 22px}nav{gap:9px 18px}section{margin:20px 0}.intro{padding-top:17px;padding-bottom:14px}.grid .panel{order:-1;border-bottom:1px solid var(--rule)}.grid>figure{border-bottom:0}.box b{font-size:18px}section>.grid>figure{order:-2;border-bottom:1px solid var(--rule)}section>.grid>.panel{border-bottom:none}}
+@media(max-width:535px){.lead svg{display:none}.eyebrow{font-size:11px;letter-spacing:.04em}.headlinks{gap:11px}header a,nav,.intro .row a,.num{font-size:13px}nav{gap:7px 15px}.legend{font-size:15px;gap:7px 12px}.grid>*,.intro,details{padding-inline:13px}button{font-size:13px;padding-inline:9px}body{font-size:15px}.grid>figure{padding-inline:11px}output{font-size:15px}.legend span:before{width:17px}.eq,.math,.selected b{font-size:17px}.ticks,.sml,figcaption{font-size:13px}.box b{font-size:15px}th{font-size:13px}table{font-size:14px}.box{gap:3px}.control .row label{font-size:14px}}
+@media(max-width:355px){.intro .row{gap:4px}.intro .row a,.headlinks a,.num{font-size:12px}.box b{font-size:14px}table button{min-width:44px;padding-inline:5px}.selected{padding:9px}}
+@media print{body{background:white}.wrap{width:100%}button:not(table button),input,nav,header a,footer,.ticks{display:none}section{break-inside:avoid}.grid{grid-template-columns:1fr 1fr}*{print-color-adjust:exact}header{padding:0 16px}}
+:root{--blue:#22669b;--orange:#ad4d12;--violet:#78569f}
+body{overflow-wrap:anywhere}
+.lead h1{max-width:850px}
+.lead svg{width:116px}
+nav{column-gap:19px}
+[hidden]{display:none!important}
+button:disabled{opacity:.42;cursor:default}
+figure svg text{font-size:12px}
+.readouts b, .compact td {font:600 15px ui-monospace,monospace}
+.readouts b{font-size:16px}
+figure .buttons{justify-content:center}
+h3{font-size:16px}
+.panel{gap:19px}
+@media(max-width:535px){table button{min-width:42px}input[type=range]{height:32px}}
+.legend{font:15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;gap:7px 14px}
+.box b{font:600 16px ui-monospace,monospace}
+.key{line-height:1.6}
+table button{min-height:35px}
+figcaption{line-height:1.6}
+@media(max-width:440px){.panel{gap:14px}.readouts b{font-size:14px}.eq{font-size:16px}}
+figure svg text{font-size:14px}
+.readouts .math{white-space:normal}
+h1,h2,h3,th{overflow-wrap:normal}
+.math{overflow-wrap:anywhere}
+.source{font-size:14px;line-height:1.55;padding-top:17px;color:var(--grey)}
+.dash::before{border-top-style:dashed!important}
+.selected .eq{margin-top:5px;color:var(--teal)}
+figure .legend{font-size:17px}
+input[type=number]{font:600 16px ui-monospace,monospace;display:block;color:var(--teal);padding:6px 8px;border:1px solid #81aaa7;background:white;border-radius:5px;width:100%;margin-top:6px;cursor:text}
+.concs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.concs label{min-width:0;overflow-wrap:normal}
+legend{font-size:15px;font-weight:650;margin-bottom:6px}
+fieldset{padding:0;border:0;margin:0}
+.buttons button{min-height:36px}
+#species{display:grid;grid-template-columns:repeat(4,1fr);min-width:0}
+#species button{font-size:18px;white-space:nowrap;padding-inline:0}
+#species small{display:block;font-size:13px;font-weight:500}
+#result{color:var(--teal);font-size:21px}
+#valence{display:grid;grid-template-columns:repeat(3,1fr)}
+figcaption{padding:0 2px}
+.grid .panel{justify-content:center}
+input:invalid{border-color:var(--orange)}
+figure svg{overflow:visible}
+[aria-pressed=true]:focus-visible{outline-offset:3px}
+@media(max-width:535px){#species button{font-size:16px}#species small{font-size:12px}.concs{gap:10px}.concs label{font-size:14px}}
+</style></head>
+<body id="top">
+<header><div class="wrap"><div class="row"><span class="eyebrow">数学神经科学 &nbsp; / &nbsp; 03 &nbsp; · &nbsp; 互动实验</span>
+<div class="headlinks"><a href="3zh.html">← 学习页</a><a id="lang" hreflang="en" href="3en-lab.html">English</a></div></div>
+<div class="lead"><h1>浓度梯度、扩散与电化学势</h1>
+<svg viewBox="0 0 136 108" aria-hidden="true" id="mark"></svg></div></div></header>
+<main class="wrap">
+<nav aria-label="跳到实验">
+<a href="#diffusion">3.5　扩散</a>
+<a href="#debye">3.16　德拜屏蔽</a>
+<a href="#nernst">3.17　平衡电位</a></nav>
+<div class="source">两项原文实验按公式和初值重建。第 3.16 节为补充实验。参数范围、步长和绘图区间由离线版设置。</div>
+
+<section id="diffusion">
+<div class="intro"><div class="row"><span class="num">§ 3.5 &nbsp;/&nbsp; 实验重建</span><a href="3zh.html#step=r0443">回看推导 ↗</a></div>
+<h2>扩散方程的基本解</h2>
+<p>一开始把全部物质放在原点。时间变成原来的四倍，曲线的高度和宽度各会怎样变化？</p>
+</div>
+<div class="grid"><figure>
+<div class="legend"><span class="teal">c(t, x)</span><span class="orange dash">D = t = 1</span></div>
+<svg id="gauss" viewBox="0 0 360 225" role="img" aria-label="浓度随位置变化的高斯曲线"></svg>
+<figcaption>取无量纲总质量 M₀ = 1。虚线为 D = t = 1 时的参考曲线。两点分别位于原点左右一个均方根距离处。纵轴随峰值调整。图只显示有限区间，整条曲线下的面积始终为 1。</figcaption>
+</figure><div class="panel">
+<div class="control"><div class="row"><label for="time">扩散时间 t</label><output for="time" id="timev"></output></div><input type="range" min="0.25" max="4" step="0.05" value="1" id="time" data-precision="2"><div class="ticks"><span>0.25</span><span>4</span></div></div>
+<div class="control"><div class="row"><label for="diff">扩散系数 D</label><output for="diff" id="diffv"></output></div><input type="range" min="0.25" max="3" step="0.05" value="1" id="diff" data-precision="2"><div class="ticks"><span>0.25</span><span>3</span></div></div>
+<div class="readouts" aria-live="polite">
+<div><span>中心浓度　<i>c</i>(<i>t</i>, 0)</span><b id="peak"></b></div>
+<div><span>均方根扩散距离</span><b id="rms"></b></div>
+</div>
+<div class="buttons"><button data-reset>恢复原例</button><button data-setting="4,1">t = 4, D = 1</button><button data-setting="2,2">t = 2, D = 2</button></div>
+</div></div>
+<details><summary>补充计算 · 为什么两种设置给出同一条曲线？</summary>
+<p>在式 (3.9) 中，D 和 t 只以乘积 Dt 出现。t = 4、D = 1 和 t = 2、D = 2 都给出 Dt = 4。</p>
+<div class="eq">c(t, 0) = 1/√(4πDt),　L<sub>rms</sub> = √(2Dt).</div>
+<p>相对原例，中心浓度减半，均方根距离加倍。这个距离衡量扩散的尺度，单个粒子的位移仍是随机的。</p>
+</details></section>
+
+<section id="debye">
+<div class="intro"><div class="row"><span class="num">§ 3.16 &nbsp;/&nbsp; 补充实验</span><a href="3zh.html#step=r1659">回看推导 ↗</a></div>
+<h2>德拜长度与电势屏蔽</h2>
+<p>在边界施加一个很小的电势扰动。电解质浓度越高，扰动能传得更远，还是衰减得更快？</p>
+</div>
+<div class="grid"><figure>
+<div class="legend"><span class="blue">Φ(x) / Φ₀</span><span class="orange dash">1/e</span></div>
+<svg id="field" viewBox="0 0 360 225" role="img" aria-label="边界附近电势扰动的指数衰减"></svg>
+<figcaption>阴影宽度是一个德拜长度。蓝线与虚线交点处的电势约为边界值的 36.8%。这里假设单价对称电解质、均匀介电常数 ε = 80ε₀，且 ∣FΦ/(RT)∣ 远小于 1。</figcaption>
+</figure><div class="panel">
+<div class="control"><div class="row"><label for="bulk">电解质浓度 c₀ (mol/m³)</label><output for="bulk" id="bulkv"></output></div><input type="range" min="25" max="600" step="2.5" value="150" id="bulk" data-precision="1"><div class="ticks"><span>25</span><span>600</span></div></div>
+<div class="control"><div class="row"><label for="tempD">绝对温度 T (K)</label><output for="tempD" id="tempDv"></output></div><input type="range" min="285" max="330" step="1" value="310" id="tempD" data-precision="0"><div class="ticks"><span>285</span><span>330</span></div></div>
+<div class="readouts" aria-live="polite">
+<div><span>德拜长度　λ<sub>D</sub></span><b id="len"></b></div>
+<div><span>与细胞尺度之比　λ<sub>D</sub> / (10 μm)</span><b id="relative"></b></div>
+<div><span>Φ(1 nm) / Φ₀</span><b id="screen"></b></div></div>
+<div class="buttons"><button data-reset>恢复原例</button><button data-setting="600,310">c₀ = 600, T = 310</button><button data-setting="37.5,310">c₀ = 37.5, T = 310</button></div>
+</div></div>
+<details><summary>补充计算 · 一纳米有多远？</summary>
+<p>按式 (3.38) 和 (3.39)，温度与介电常数固定时，浓度升至四倍，德拜长度减半。</p>
+<div class="eq">λ<sub>D</sub> = √[εRT / (2F²c₀)],　Φ(x) / Φ₀ = exp(−x / λ<sub>D</sub>).</div>
+<p>这里沿用原文近似值 ε₀ = 8.854 × 10⁻¹² F/m，R = 8.314 J/(mol K)，F = 96485 C/mol。原例中 λ<sub>D</sub> 约为 0.81 nm，所以离边界 1 nm 已超过一个德拜长度。</p></details>
+</section>
+
+<section id="nernst">
+<div class="intro"><div class="row"><span class="num">§ 3.17 &nbsp;/&nbsp; 实验重建</span><a href="3zh.html#step=r1851">回看推导 ↗</a></div>
+<h2>Nernst 平衡电位计算实验</h2>
+<p>选一种离子，先从浓度比和价数判断电位的正负，再交换内外浓度检验你的判断。</p>
+</div>
+<div class="grid"><figure>
+<div class="legend"><span class="teal">Eᵢ (mV)</span><span class="orange">当前取值</span></div>
+<svg id="potential" viewBox="0 0 360 225" role="img" aria-label="平衡电位与外内浓度比的自然对数的关系"></svg>
+<figcaption>横轴是外部浓度除以内部浓度之后的自然对数。横坐标为零表示内外浓度相同。纵轴是细胞内相对外部的平衡电位。两轴的刻度随参数调整。</figcaption>
+<div class="key" aria-live="polite"><div class="row"><b>Nernst 平衡电位</b><b id="result"></b></div>
+<div class="eq" id="substitution"></div><span id="direction"></span></div>
+</figure><div class="panel">
+<div class="buttons" id="species">
+<button data-setting="140,5,1,310">K⁺<small>钾离子</small></button>
+<button data-setting="15,145,1,310">Na⁺<small>钠离子</small></button>
+<button data-setting="10,110,-1,310">Cl⁻<small>氯离子</small></button>
+<button data-setting="0.0001,1.5,2,310">Ca²⁺<small>钙离子</small></button>
+</div>
+<div>
+<div class="concs">
+<label for="cin">细胞内浓度 (mM)<input id="cin" type="number" min="0.0001" max="200" step="any" required value="140"></label>
+<label for="cout">细胞外浓度 (mM)<input id="cout" type="number" min="0.0001" max="200" step="any" required value="5"></label>
+</div>
+<div class="ticks"><span>0.0001 – 200 mM</span><button id="swap">交换浓度 ⇄</button></div>
+</div>
+<fieldset><legend>离子价数 zᵢ</legend>
+<input type="hidden" id="charge" value="1">
+<div class="buttons" id="valence"><button data-z="-1">−1</button><button data-z="1">+1</button><button data-z="2">+2</button></div>
+</fieldset>
+<div class="control"><div class="row"><label for="tempN">绝对温度 T (K)</label><output for="tempN" id="tempNv"></output></div><input type="range" min="285" max="330" step="1" value="310" id="tempN" data-precision="0"><div class="ticks"><span>285</span><span>330</span></div></div>
+<div class="buttons"><button data-reset>恢复原例</button><button id="equal">令内外浓度相同</button></div>
+</div></div>
+<details><summary>补充计算 · 末位数字为什么会稍有出入？</summary>
+<div class="eq">Eᵢ = [RT / (zᵢF)] ln(cᵢ<sup>out</sup> / cᵢ<sup>in</sup>).</div>
+<p>式 (3.41) 中内外浓度须用相同单位。为了复现原文实验的 −89.02 mV，本页采用 R ≈ 8.314462618 J/(mol K)，F ≈ 96485.33212 C/mol，先计算再取两位小数。</p>
+<p>原文表格在 310 K 时先取 RT/F ≈ 26.71 mV。氯离子的示例用该近似值可得 −64.0 mV。保留更多有效数字再计算得 −64.06 mV。</p>
+</details></section>
+
+<footer><a href="3zh.html">← 返回第三讲</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+const put=(n,v)=>{$(n).textContent=String(v)};
+const fmt=(v,k=6)=>(Math.abs(v)<.5*10**(-k)?0:v).toFixed(k).replace('-','−');
+const incoming=new URLSearchParams(location.search),langPath=$('lang').getAttribute('href');
+const sliders=all('input[type="range"]');
+const ink='#102f48',grey='#547585',rule='#cbdddc',orange='#b65418',blue='#2269a4',teal='#007972',purple='#75519c';
+function setAttrs(n,values){for(const [k,v] of Object.entries(values))n.setAttribute(k,v);return n}
+function append(parent,tag,txt,attrs={}){
+ const el=document.createElementNS(parent.namespaceURI,tag);setAttrs(el,attrs);
+ if(txt!==null)el.textContent=txt;parent.append(el);return el;
+}
+function label(parent,x,y,s,anchor='middle',c=ink){return append(parent,'text',s,{x,y,'text-anchor':anchor,fill:c})}
+function path(parent,d,color=rule,width=1,attrs={}){return append(parent,'path',null,{d,stroke:color,'stroke-width':width,fill:'none',...attrs})}
+function line(parent,x,y,X,Y,color=rule,width=1,dash=false){return path(parent,'M'+x+' '+y+' L'+X+' '+Y,color,width,dash?{'stroke-dasharray':'4 4'}:{})}
+function circle(parent,cx,cy,r,fill,stroke='none',width=1){return append(parent,'circle',null,{cx,cy,r,fill,stroke,'stroke-width':width})}
+function trace(parent,n,point,c,w){return path(parent,Array.from({length:n+1},(_,i)=>(i?'L':'M')+point(i/n).join(' ')).join(' '),c,w)}
+function pressed(el,v){el.setAttribute('aria-pressed',String(v))}
+function bind(el,cb){el.onclick=()=>{cb();switchLink()}}
+function val(id){return Number($(id).value)}
+function showValue(id,name,text){put(name,text);$(id).setAttribute('aria-valuetext',text)}
+function clear(id){const el=$(id);el.replaceChildren();return el}
+function diffusion(t,d){
+ const peak=1/Math.sqrt(4*Math.PI*d*t),rms=Math.sqrt(2*d*t);
+ return {peak,rms,at:x=>peak*Math.exp(-x*x/(4*d*t))}
+}
+function debye(c,t){
+ const length=1e9*Math.sqrt(80*8.854e-12*8.314*t/(2*96485**2*c));
+ return {length,at:x=>Math.exp(-x/length)}
+}
+function nernst(a,b,z,t){
+ const ratio=Math.log(b/a),slope=1000*8.314462618*t/(96485.33212*z);
+ return {ratio,slope,e:slope*ratio,at:x=>slope*x}
+}
+function mark(){
+ const g=clear('mark');
+ for(const [j,c] of ['#8decd7','#ffcb7e','#84c4f7'].entries()){
+  const a=diffusion(2**j,1);
+  trace(g,140,u=>[6+124*u,93-266*a.at(14*u-7)],c,2.4);
+ }
+}
+function axes(g,xs,ys,xUnit,yUnit,prec=2){
+ const x=v=>56+282*(v-xs[0])/(xs.at(-1)-xs[0]),y=v=>179-148*(v-ys[0])/(ys.at(-1)-ys[0]);
+ for(const v of ys){
+  line(g,56,y(v),338,y(v),v===0?grey:rule);label(g,48,y(v)+4,fmt(v,prec),'end')
+ }
+ for(const v of xs){
+  line(g,x(v),31,x(v),179,v===0?grey:rule);
+  label(g,x(v),199,fmt(v,0))
+ }
+ line(g,56,31,56,179,grey);line(g,56,179,338,179,grey);
+ label(g,56,18,yUnit,'start');label(g,197,220,xUnit);
+ return [x,y]
+}
+function showDiff(t,d){
+ const g=clear('gauss'),m=diffusion(t,d),r=diffusion(1,1);
+ const h=Math.ceil(5*Math.max(m.peak,r.peak))*.05;
+ const [x,y]=axes(g,[-8,-4,0,4,8],[0,h,2*h,3*h,4*h],'x','c(t, x)');
+ trace(g,480,u=>[x(16*u-8),y(m.at(16*u-8))],teal,3.2);
+ trace(g,480,u=>[x(16*u-8),y(r.at(16*u-8))],orange,2).setAttribute('stroke-dasharray','5 5');
+ for(const x0 of [-m.rms,m.rms]){
+  line(g,x(x0),y(0),x(x0),y(m.at(x0)),grey,1,true);
+  circle(g,x(x0),y(m.at(x0)),3.6,teal,'white',1)
+ }
+ put('peak',fmt(m.peak,4));put('rms',fmt(m.rms,3))
+}
+function showDebye(c,t){
+ const g=clear('field'),m=debye(c,t);
+ append(g,'rect',null,{x:56,y:31,width:282*m.length/6,height:148,fill:'#ddecf5'});
+ const [x,y]=axes(g,[0,1,2,3,4,5,6],[0,.25,.5,.75,1],'x (nm)','Φ(x) / Φ₀');
+ trace(g,360,u=>[x(6*u),y(m.at(6*u))],blue,3);
+ line(g,x(0),y(1/Math.E),x(6),y(1/Math.E),orange,1.7,true);
+ line(g,x(m.length),y(0),x(m.length),y(1/Math.E),blue,1.2,true);
+ circle(g,x(m.length),y(1/Math.E),4.4,orange,'white',1.2);
+ put('len',fmt(m.length,2)+' nm');put('relative',fmt(m.length/1e4,7));put('screen',fmt(m.at(1),4))
+}
+function showNernst(a,b,z,t){
+ const g=clear('potential');
+ const valid=$('cin').validity.valid&&$('cout').validity.valid;
+ $('swap').disabled=!valid;$('equal').disabled=!$('cin').validity.valid;
+ if(!valid){
+  put('result','—');put('substitution','');put('direction','请输入两个 0.0001 到 200 之间的浓度。');
+  return
+ }
+ const m=nernst(a,b,z,t);
+ const h=Math.max(2,Math.ceil(Math.abs(m.ratio)*.6)),v=Math.ceil(h*Math.abs(m.slope)/10)*10;
+ const [x,y]=axes(g,[-2*h,-h,0,h,2*h],[-2*v,-v,0,v,2*v],'ln(cᵢᵒᵘᵗ / cᵢⁱⁿ)','Eᵢ (mV)',0);
+ line(g,x(-2*h),y(m.at(-2*h)),x(2*h),y(m.at(2*h)),teal,3);
+ line(g,x(m.ratio),y(m.e),x(m.ratio),y(0),orange,1.6,true);
+ line(g,x(m.ratio),y(m.e),x(0),y(m.e),orange,1.6,true);
+ circle(g,x(m.ratio),y(m.e),4.8,orange,'white',1.5);
+ const mv=Math.abs(m.e)>0&&Math.abs(m.e)<.005?m.e.toExponential(2).replaceAll('-','−'):fmt(m.e,2);
+ put('result',(m.e>0?'+':'')+mv+' mV');
+ put('substitution','Eᵢ = ('+fmt(8.314462618*t*1000/96485.33212,4)+' mV / '+fmt(z,0)+') ln('+b+' / '+a+')');
+ put('direction',m.e<0?'平衡时，细胞内部电势低于外部。':m.e>0?'平衡时，细胞内部电势高于外部。':'平衡时，细胞内外电势相等。')
+}
+const renderers={diffusion:showDiff,debye:showDebye,nernst:showNernst};
+function switchLink(){
+ const q=new URLSearchParams();for(const s of all('section input'))if(s.validity.valid)q.set(s.id,s.value);
+ q.set('details',all('details[open]').map(t=>t.closest('section').id).join(','));
+ $('lang').href=langPath+'?'+q.toString()+location.hash
+}
+for(const section of all('section')){
+ const render=renderers[section.id],controls=Array.from(section.querySelectorAll('input')),defaults=controls.map(s=>s.value);
+ function refresh(){
+  for(const s of controls)if(s.type==='range')showValue(s.id,s.id+'v',fmt(+s.value,Number(s.dataset.precision||2)));
+  for(const b of section.querySelectorAll('[data-setting]'))pressed(b,b.dataset.setting.split(',').every((a,j)=>+a===+controls[j].value));
+  for(const b of section.querySelectorAll('[data-z]'))pressed(b,b.dataset.z===$('charge').value);
+  render(...controls.map(s=>+s.value));switchLink()
+ }
+ for(const b of section.querySelectorAll('[data-setting]'))bind(b,()=>{b.dataset.setting.split(',').forEach((a,j)=>controls[j].value=a);refresh()});
+ for(const b of section.querySelectorAll('[data-reset]'))bind(b,()=>{controls.forEach((s,j)=>s.value=defaults[j]);refresh()});
+ for(const b of section.querySelectorAll('[data-z]'))bind(b,()=>{$('charge').value=b.dataset.z;refresh()});
+ if(section.id==='nernst'){
+  bind($('swap'),()=>{const a=$('cin').value;$('cin').value=$('cout').value;$('cout').value=a;refresh()});
+  bind($('equal'),()=>{$('cout').value=$('cin').value;refresh()})
+ }
+ for(const s of controls){
+  const v=incoming.get(s.id);
+  if(v!==null&&Number.isFinite(+v)){
+   if(s.type==='hidden'){if(['-1','1','2'].includes(v))s.value=v}
+   else if(+v>=+s.min&&+v<=+s.max)s.value=+v
+  }
+  s.oninput=refresh;
+ }
+ refresh()
+}
+for(const d of all('details')){
+ d.open=(incoming.get('details')||'').split(',').includes(d.closest('section').id);
+ d.addEventListener('toggle',switchLink)
+}
+mark();switchLink();window.addEventListener('hashchange',switchLink)
+</script></body></html>

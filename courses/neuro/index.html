@@ -36,7 +36,7 @@
         </nav>
       </div>
       <h1 data-en="Mathematical Neuroscience from Scratch">从零开始的数学神经科学</h1>
-      <p data-en="How does a signal cross the gap between two neurons? Follow the red dot through a synapse, then model how membrane voltage returns to rest.">神经元之间隔着一道缝，信号怎样传过去？跟着红点看一次突触传递，再用微分方程算出膜电位怎样回到静息值。</p>
+      <p data-en="How does a neuron send a signal? Follow the red dot across a synapse, watch ion channels open, then derive the equilibrium voltage from diffusion and electric forces.">神经元怎样传递信号？跟着红点看信号穿过突触、离子通道打开，再从扩散和电场力出发，推导离子的平衡电位。</p>
     </div>
   </header>
     <nav class="series-switch" aria-label="课程系列">
@@ -77,9 +77,69 @@
         </div>
       </div>
     </article>
+    <article id="lecture-2">
+      <div class="num">02</div>
+      <div>
+        <h2>细胞膜、离子、蛋白质与离子通道</h2>
+        <p lang="en">Cell Membranes, Ions, Proteins and Ion Channels</p>
+        <div class="meta"><span data-en="21 sections">21 节</span><span data-en="52 pages of notes">52 页讲义</span><span data-en="274 formulas">274 条公式</span><span data-en="12 diagrams">12 幅图解</span><span data-en="40 steps">40 步指读</span></div>
+        <div class="row" data-id="2zh">
+          <a class="go" href="2zh.html"><b data-en="Chinese">中文学习页</b><span>1:28:00</span></a>
+          <div class="actions">
+            <a class="video" href="2zh.html#captions" data-en="Transcript">章节与字幕</a>
+            <a href="2zh.pdf" data-en="PDF notes">中文讲义</a>
+            <a href="2zh-guide.pdf" data-en="Guidebook">图解手册</a>
+            <a href="2zh.html#formulas" data-en="Formulas">公式索引</a>
+            <a href="2zh.html#motion" data-en="Diagrams">动画索引</a>
+            <a href="2zh-lab.html" data-en="Lab">交互实验</a>
+          </div>
+        </div>
+        <div class="row" data-id="2en" lang="en">
+          <a class="go" href="2en.html"><b>English</b><span>1:29:33</span></a>
+          <div class="actions">
+            <a class="video" href="2en.html#captions">Transcript</a>
+            <a href="2en.pdf">PDF notes</a>
+            <a href="2en-guide.pdf">Guidebook</a>
+            <a href="2en.html#formulas">Formulas</a>
+            <a href="2en.html#motion">Diagrams</a>
+            <a href="2en-lab.html">Lab</a>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article id="lecture-3">
+      <div class="num">03</div>
+      <div>
+        <h2>浓度梯度、扩散与电化学势</h2>
+        <p lang="en">Concentration Gradients, Diffusion and Electrochemical Potentials</p>
+        <div class="meta"><span data-en="27 sections">27 节</span><span data-en="71 pages of notes">71 页讲义</span><span data-en="427 formulas">427 条公式</span><span data-en="12 diagrams">12 幅图解</span><span data-en="43 steps">43 步指读</span></div>
+        <div class="row" data-id="3zh">
+          <a class="go" href="3zh.html"><b data-en="Chinese">中文学习页</b><span>2:22:43</span></a>
+          <div class="actions">
+            <a class="video" href="3zh.html#captions" data-en="Transcript">章节与字幕</a>
+            <a href="3zh.pdf" data-en="PDF notes">中文讲义</a>
+            <a href="3zh-guide.pdf" data-en="Guidebook">图解手册</a>
+            <a href="3zh.html#formulas" data-en="Formulas">公式索引</a>
+            <a href="3zh.html#motion" data-en="Diagrams">动画索引</a>
+            <a href="3zh-lab.html" data-en="Lab">交互实验</a>
+          </div>
+        </div>
+        <div class="row" data-id="3en" lang="en">
+          <a class="go" href="3en.html"><b>English</b><span>2:29:24</span></a>
+          <div class="actions">
+            <a class="video" href="3en.html#captions">Transcript</a>
+            <a href="3en.pdf">PDF notes</a>
+            <a href="3en-guide.pdf">Guidebook</a>
+            <a href="3en.html#formulas">Formulas</a>
+            <a href="3en.html#motion">Diagrams</a>
+            <a href="3en-lab.html">Lab</a>
+          </div>
+        </div>
+      </div>
+    </article>
   </main>
   <footer data-en="Select a step, then switch languages to revisit it in the other video.">在学习页点选一步，再切换语言，可以回到另一版的同一处。</footer>
-  <script src="sources.js"></script>
+  <script src="sources.js?v=03"></script>
   <script>
 (() => {
   const en = new URLSearchParams(location.search).get('lang') === 'en';

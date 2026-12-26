@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二讲 · 细胞膜、离子、蛋白质与离子通道</title>
+<style>
+:root{--navy:#102f48;--teal:#007972;--mint:#8fe9d8;--mist:#eff8f6;--rule:#cbdedc;--orange:#b85317;--blue:#276da6;--grey:#496578;--violet:#75519c;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:#f6f9f8;color:var(--navy);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(26px,3.3vw,43px);letter-spacing:-.02em}
+h2{font-size:clamp(21px,2.3vw,29px);margin:6px 0 9px}
+h1:lang(en),h2:lang(en){font-family:var(--serif)}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+button,input,summary{cursor:pointer;font:inherit}
+:focus-visible{outline:3px solid #de7921;outline-offset:4px}
+button{font-size:14px;line-height:1.3;padding:8px 11px;background:white;border:1px solid var(--rule);border-radius:6px;color:var(--navy);font-weight:600}
+button:hover{border-color:var(--teal);background:var(--mist)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.wrap{width:min(1110px,93%);margin:auto}
+header{background:var(--navy);color:white}
+.row,nav,.buttons,.ticks,footer,.lead,.headlinks,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lead{padding:17px 0 25px;flex-wrap:nowrap;gap:20px}
+.lead svg{width:136px;flex-shrink:0}
+header .row{padding:18px 0 0;line-height:1.4}
+header a{color:var(--mint);font-size:14px}
+.headlinks{gap:18px}
+.eyebrow,.num{font-size:13px;color:var(--mint);font-weight:750;letter-spacing:.095em}
+.num{color:var(--teal);letter-spacing:.04em}
+nav{justify-content:flex-start;gap:8px 26px;padding:18px 0 0;font-size:15px}
+nav a{padding:3px 0;text-decoration:none;border-bottom:1px solid var(--teal)}
+section{margin:25px 0 34px;background:white;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.intro{padding:22px 27px 19px;border-bottom:1px solid var(--rule)}
+.intro p{color:var(--grey);max-width:none}
+.intro .row a{font-size:14px}
+.grid{display:grid;grid-template-columns:1.04fr 1fr}
+.grid>*{min-width:0;padding:23px 27px}
+.grid>:first-child{border-right:1px solid var(--rule);background:linear-gradient(165deg,#eff9f6,#fbfdfd)}
+figure,.panel{display:flex;flex-direction:column;justify-content:center;gap:14px}
+figure{align-items:stretch}
+svg{display:block;width:100%;height:auto;overflow:visible;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--navy)}
+figure svg{max-width:490px;margin:0 auto}
+.ticks,figcaption,.sml,footer{font-size:14px;line-height:1.5;color:var(--grey)}
+.ticks{font-size:13px;margin-top:1px}
+.control .row{gap:4px 8px}
+label{font-size:15px;font-weight:650}
+output,b{font-weight:650}
+output{color:var(--teal);font:650 17px ui-monospace,monospace;white-space:nowrap}
+input[type=range]{height:25px;width:100%;accent-color:var(--teal);display:block;margin:4px 0 0}
+.buttons{justify-content:flex-start;gap:7px}
+.legend{justify-content:center;gap:9px 20px;font:17px Georgia,serif}
+.legend span{white-space:nowrap}
+.legend span:before{display:inline-block;content:"";vertical-align:middle;width:23px;border-top:3px solid currentColor;margin-right:6px}
+.orange{color:var(--orange)}.blue{color:var(--blue)}.teal{color:var(--teal)}.violet{color:var(--violet)}
+.math,.eq{font:18px/1.4 Georgia,"Times New Roman","Songti SC",serif;overflow-wrap:anywhere}
+.eq{font-size:19px}
+sub,sup{line-height:0;font-size:.72em}
+.key{padding:11px 13px;border-left:3px solid var(--teal);background:var(--mist);font-size:15px}
+.box{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
+.box div{border:1px solid var(--rule);border-radius:6px;display:grid;min-width:0;padding:5px 0}
+.box b{font-size:18px}
+.box span{font:italic 18px/1.3 Georgia,serif}
+.readouts>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;padding:6px 0;border-top:1px solid var(--rule);flex-wrap:wrap}
+.readouts>div:first-child{padding-top:0;border:0}
+.readouts b{font-size:18px}
+.readouts .math{white-space:nowrap}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:16px}
+th,td{padding:5px 3px}
+th{font-size:14px;font-weight:620;line-height:1.28}
+tr+tr,tbody tr:first-child{border-top:1px solid var(--rule)}
+tbody th,thead th:first-child{text-align:left}
+table button{padding:4px 8px;min-width:56px}
+tr.active{background:var(--mist)}
+.selected{border:1px solid var(--rule);background:white;padding:11px 13px;border-radius:7px}
+.selected .row{gap:5px}
+.selected .row+.row{margin-top:4px}
+.selected b{font-size:17px}
+details{border-top:1px solid var(--rule);padding:14px 27px;font-size:15px}
+summary{color:var(--teal);font-weight:650}
+details p{margin:8px 0;max-width:none}
+details .eq{margin:7px 0}
+footer{padding:0 0 34px}
+@media(max-width:970px){.intro,.grid>*,details{padding-inline:18px}.grid{grid-template-columns:1fr 1fr}.box b{font-size:16px}}
+@media(max-width:800px){.lead svg{width:90px}.grid{grid-template-columns:1fr}.grid>:first-child{border-right:none;border-bottom:1px solid var(--rule)}.grid>*{padding-block:18px}.wrap{width:min(635px,94%)}.lead{padding:16px 0 22px}nav{gap:9px 18px}section{margin:20px 0}.intro{padding-top:17px;padding-bottom:14px}.grid .panel{order:-1;border-bottom:1px solid var(--rule)}.grid>figure{border-bottom:0}.box b{font-size:18px}section>.grid>figure{order:-2;border-bottom:1px solid var(--rule)}section>.grid>.panel{border-bottom:none}}
+@media(max-width:535px){.lead svg{display:none}.eyebrow{font-size:11px;letter-spacing:.04em}.headlinks{gap:11px}header a,nav,.intro .row a,.num{font-size:13px}nav{gap:7px 15px}.legend{font-size:15px;gap:7px 12px}.grid>*,.intro,details{padding-inline:13px}button{font-size:13px;padding-inline:9px}body{font-size:15px}.grid>figure{padding-inline:11px}output{font-size:15px}.legend span:before{width:17px}.eq,.math,.selected b{font-size:17px}.ticks,.sml,figcaption{font-size:13px}.box b{font-size:15px}th{font-size:13px}table{font-size:14px}.box{gap:3px}.control .row label{font-size:14px}}
+@media(max-width:355px){.intro .row{gap:4px}.intro .row a,.headlinks a,.num{font-size:12px}.box b{font-size:14px}table button{min-width:44px;padding-inline:5px}.selected{padding:9px}}
+@media print{body{background:white}.wrap{width:100%}button:not(table button),input,nav,header a,footer,.ticks{display:none}section{break-inside:avoid}.grid{grid-template-columns:1fr 1fr}*{print-color-adjust:exact}header{padding:0 16px}}
+:root{--blue:#22669b;--orange:#ad4d12;--violet:#78569f}
+body{overflow-wrap:anywhere}
+.lead h1{max-width:850px}
+.lead svg{width:116px}
+nav{column-gap:19px}
+[hidden]{display:none!important}
+button:disabled{opacity:.42;cursor:default}
+figure svg text{font-size:12px}
+.readouts b, .compact td {font:600 15px ui-monospace,monospace}
+.readouts b{font-size:16px}
+figure .buttons{justify-content:center}
+h3{font-size:16px}
+.panel{gap:19px}
+@media(max-width:535px){table button{min-width:42px}input[type=range]{height:32px}}
+.legend{font:15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;gap:7px 14px}
+.box b{font:600 16px ui-monospace,monospace}
+.key{line-height:1.6}
+table button{min-height:35px}
+figcaption{line-height:1.6}
+@media(max-width:440px){.panel{gap:14px}.readouts b{font-size:14px}.eq{font-size:16px}}
+figure svg text{font-size:14px}
+.readouts .math{white-space:normal}
+h1,h2,h3,th{overflow-wrap:normal}
+.math{overflow-wrap:anywhere}
+.source{font-size:14px;line-height:1.55;padding-top:17px;color:var(--grey)}
+.dash::before{border-top-style:dashed!important}
+.selected .eq{margin-top:5px;color:var(--teal)}
+figure .legend{font-size:17px}
+#amounts{font-variant-numeric:tabular-nums}
+#amounts tbody th{padding-left:6px}
+#amounts td,#amounts thead th{padding-inline:6px}
+@media(max-width:440px){#amounts button{min-width:51px}}
+</style></head>
+<body id="top">
+<header><div class="wrap"><div class="row"><span class="eyebrow">数学神经科学 &nbsp; / &nbsp; 02 &nbsp; · &nbsp; 互动实验</span>
+<div class="headlinks"><a href="2zh.html">← 学习页</a><a id="lang" hreflang="en" href="2en-lab.html">English</a></div></div>
+<div class="lead"><h1>细胞膜、离子、蛋白质与离子通道</h1>
+<svg viewBox="0 0 136 108" aria-hidden="true" id="mark"></svg></div></div></header>
+<main class="wrap">
+<nav aria-label="跳到实验"><a href="#ions">2.4　离子浓度</a><a href="#gating">2.8　通道门控</a><a href="#passive">2.13　被动膜</a></nav>
+<div class="source">图表按原文和公式重绘。两个实验保留文中初值，滑块范围和曲线时段由离线版设置。</div>
+<section id="ions">
+<div class="intro"><div class="row"><span class="num">§ 2.4 &nbsp;/&nbsp; 数据比较</span><a href="2zh.html#step=r0283">回看推导 ↗</a></div>
+<h2>神经元内外离子浓度比较</h2>
+<p>选一种离子，先猜哪一侧的浓度更高，再核算两侧的倍数。</p></div>
+<div class="grid"><figure>
+<div class="legend"><span class="teal">细胞内部</span><span class="orange">细胞外部</span></div>
+<svg id="bars" viewBox="0 0 360 207" role="img" aria-label="钠、钾和氯离子的细胞内外浓度"></svg>
+<figcaption>横轴单位为 mM。细胞内游离钙离子仅为 0.0001 mM，在这张图上几乎看不见，请在表中选 Ca²⁺ 查看比值。</figcaption>
+</figure><div class="panel">
+<table id="amounts"><thead><tr><th scope="col">离子</th><th scope="col">内部 (mM)</th><th scope="col">外部 (mM)</th></tr></thead><tbody></tbody></table>
+<div class="selected" aria-live="polite"><div class="row"><b id="selectedIon"></b><span id="direction"></span></div>
+<div id="ratio" class="eq"></div></div>
+<p class="sml">原文中的教学示例。实际浓度随神经元类型、脑区和生理状态而变。</p>
+</div></div>
+<details><summary>补充说明 · 计算倍数时，哪一侧的浓度作分子？</summary>
+<p>想回答“哪一侧是另一侧的多少倍”，就把高浓度除以低浓度。钾离子用内部除以外部，钠和游离钙离子用外部除以内部。比值没有单位。</p></details>
+</section>
+<section id="gating"><div class="intro"><div class="row"><span class="num">§ 2.8 &nbsp;/&nbsp; 实验重建</span><a href="2zh.html#step=r0535">回看推导 ↗</a></div>
+<h2>离子通道开放概率</h2>
+<p>固定电压，把开放和关闭速率同时加倍。稳态开放概率会改变吗？</p></div>
+<div class="grid"><figure>
+<div class="legend"><span class="teal">p(t)</span><span id="limitLabel" class="orange dash">p<sub>∞</sub></span></div>
+<svg id="probability" viewBox="0 0 360 229" role="img" aria-label="离子通道开放概率随时间的变化"></svg>
+<figcaption>圆点标出 2.5 毫秒时的开放概率。原例中，此时仅有约 47.4% 的通道开放，长时间后这一比例趋近 75%。</figcaption>
+</figure><div class="panel">
+<div class="control"><div class="row"><label for="alpha">开放速率 α (ms⁻¹)</label><output for="alpha" id="alphav"></output></div><input type="range" min="0" max="1" step="0.01" value="0.3" id="alpha" data-precision="2"><div class="ticks"><span>0</span><span>1</span></div></div>
+<div class="control"><div class="row"><label for="beta">关闭速率 β (ms⁻¹)</label><output for="beta" id="betav"></output></div><input type="range" min="0" max="1" step="0.01" value="0.1" id="beta" data-precision="2"><div class="ticks"><span>0</span><span>1</span></div></div>
+<div class="control"><div class="row"><label for="p0">初始开放概率 p₀</label><output for="p0" id="p0v"></output></div><input type="range" min="0" max="1" step="0.01" value="0" id="p0" data-precision="2"><div class="ticks"><span>0</span><span>1</span></div></div>
+<div class="readouts" aria-live="polite">
+<div><span>稳态开放概率　<i>p</i><sub>∞</sub></span><b id="pInf"></b></div>
+<div><span>时间常数　τ<sub>p</sub></span><b id="tauP"></b></div>
+<div><span>p(2.5 ms)</span><b id="p25"></b></div></div>
+<div class="buttons"><button data-reset>恢复原例</button><button data-setting="0.6,0.2,0">两速率加倍</button><button data-setting="0.4,0.6,1">练习 3</button></div>
+</div></div>
+<details><summary>补充计算 · 由式 (2.2) 至 (2.5) 复算</summary>
+<p>令 s = α + β。当 s &gt; 0 时，把稳态条件代入方程，得到 p<sub>∞</sub> = α/s。再从 p 中减去稳态值，差值的导数等于差值的 −s 倍。因此</p>
+<div class="eq">p(t) = p<sub>∞</sub> + (p<sub>0</sub> − p<sub>∞</sub>) e<sup>−st</sup>,　τ<sub>p</sub> = 1/s.</div>
+<p>在原例中，同时加倍两速率，α/s 仍为 0.75，τ<sub>p</sub> 则从 2.50 ms 减为 1.25 ms。若两速率同时为 0，方程化为 p′ = 0。此时 p(t) 恒等于 p<sub>0</sub>，没有唯一的稳态，也没有有限的弛豫时间。</p></details>
+</section>
+<section id="passive"><div class="intro"><div class="row"><span class="num">§ 2.13 &nbsp;/&nbsp; 实验重建</span><a href="2zh.html#step=r1327">回看推导 ↗</a></div>
+<h2>细胞膜电容、电导与电压响应</h2>
+<p>从 −70 mV 出发，分别把电容和漏电导加倍。哪一种改变也会移动虚线？</p></div>
+<div class="grid"><figure>
+<div class="legend"><span class="blue">V(t)</span><span class="orange dash">V<sub>∞</sub></span></div>
+<svg id="voltage" viewBox="0 0 360 229" role="img" aria-label="恒定输入电流下的膜电位曲线"></svg>
+<figcaption>蓝线为膜电位，圆点标出 20 ms 时的值。虚线为恒定输入下的平衡电位。纵轴随参数调整。本模型只描述线性被动响应。</figcaption>
+</figure><div class="panel">
+<div class="control"><div class="row"><label for="cap">膜电容 C (pF)</label><output for="cap" id="capv"></output></div><input type="range" min="5" max="60" step="1" value="20" id="cap" data-precision="0"><div class="ticks"><span>5</span><span>60</span></div></div>
+<div class="control"><div class="row"><label for="leak">漏电导 G (nS)</label><output for="leak" id="leakv"></output></div><input type="range" min="0.5" max="3" step="0.1" value="1" id="leak" data-precision="1"><div class="ticks"><span>0.5</span><span>3</span></div></div>
+<div class="control"><div class="row"><label for="current">外部输入电流 I (pA)</label><output for="current" id="currentv"></output></div><input type="range" min="-15" max="25" step="1" value="10" id="current" data-precision="0"><div class="ticks"><span>−15</span><span>25</span></div></div>
+<div class="readouts" aria-live="polite">
+<div><span>膜时间常数　τ<sub>m</sub></span><b id="tauM"></b></div>
+<div><span>长期膜电位　V<sub>∞</sub></span><b id="vInf"></b></div>
+<div><span>V(20 ms)</span><b id="v20"></b></div></div>
+<div class="buttons"><button data-reset>恢复原例</button><button data-setting="40,1,10">C × 2</button><button data-setting="20,2,10">G × 2</button><button data-setting="20,1,20">I × 2</button></div>
+</div></div>
+<details><summary>补充计算 · 时间和电压的单位怎样约去？</summary>
+<p>设 E<sub>L</sub> = V(0) = −70 mV。对恒定的外加电流 I，写 u = V − E<sub>L</sub>，式 (2.11) 成为 τ<sub>m</sub>u′ = −u + I/G。解为</p>
+<div class="eq">V(t) = E<sub>L</sub> + (I/G)(1 − e<sup>−t/τₘ</sup>),　τ<sub>m</sub> = C/G.</div>
+<p>1 pF / 1 nS = 10<sup>−3</sup> s = 1 ms.　1 pA / 1 nS = 10<sup>−3</sup> V = 1 mV.</p>
+<p>在原例中，C 加倍只改变时间常数。G 加倍则使时间常数和最终电压增量同时减半。</p></details>
+</section>
+
+<footer><a href="2zh.html">← 返回第二讲</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+const put=(n,v)=>{$(n).textContent=String(v)};
+const fmt=(v,k=6)=>(Math.abs(v)<.5*10**(-k)?0:v).toFixed(k).replace('-','−');
+const incoming=new URLSearchParams(location.search),langPath=$('lang').getAttribute('href');
+const sliders=all('input[type="range"]');
+const ink='#102f48',grey='#547585',rule='#cbdddc',orange='#b65418',blue='#2269a4',teal='#007972',purple='#75519c';
+function setAttrs(n,values){for(const [k,v] of Object.entries(values))n.setAttribute(k,v);return n}
+function append(parent,tag,txt,attrs={}){
+ const el=document.createElementNS(parent.namespaceURI,tag);setAttrs(el,attrs);
+ if(txt!==null)el.textContent=txt;parent.append(el);return el;
+}
+function label(parent,x,y,s,anchor='middle',c=ink){return append(parent,'text',s,{x,y,'text-anchor':anchor,fill:c})}
+function path(parent,d,color=rule,width=1,attrs={}){return append(parent,'path',null,{d,stroke:color,'stroke-width':width,fill:'none',...attrs})}
+function line(parent,x,y,X,Y,color=rule,width=1,dash=false){return path(parent,'M'+x+' '+y+' L'+X+' '+Y,color,width,dash?{'stroke-dasharray':'4 4'}:{})}
+function circle(parent,cx,cy,r,fill,stroke='none',width=1){return append(parent,'circle',null,{cx,cy,r,fill,stroke,'stroke-width':width})}
+function trace(parent,n,point,c,w){return path(parent,Array.from({length:n+1},(_,i)=>(i?'L':'M')+point(i/n).join(' ')).join(' '),c,w)}
+function pressed(el,v){el.setAttribute('aria-pressed',String(v))}
+function bind(el,cb){el.onclick=()=>{cb();switchLink()}}
+function val(id){return Number($(id).value)}
+function showValue(id,name,text){put(name,text);$(id).setAttribute('aria-valuetext',text)}
+function clear(id){const el=$(id);el.replaceChildren();return el}
+const ions=[
+ ['Na⁺',15,145],['K⁺',140,5],['Cl⁻',10,110],['Ca²⁺',0.0001,1.5]
+];
+function ratio(i){
+ const [,a,b]=ions[i],inside=a>b;
+ return {inside,n:inside?a:b,d:inside?b:a,times:inside?a/b:b/a}
+}
+function gating(a,b,p){
+ const s=a+b;
+ if(!s)return {inf:null,tau:null,at:t=>p};
+ const inf=a/s;
+ return {inf,tau:1/s,at:t=>p-(inf-p)*Math.expm1(-s*t)}
+}
+function passive(c,g,i){
+ const tau=c/g;
+ return {inf:-70+i/g,tau,at:t=>-70-(i/g)*Math.expm1(-t/tau)}
+}
+function mark(){
+ const g=clear('mark'),m=gating(.3,.1,0);
+ line(g,8,19,128,19,'#ffcb7e',1,true);
+ trace(g,80,u=>[8+120*u,93-74*m.at(15*u)/m.inf],'#8decd7',2.4);
+ circle(g,28,19+74/Math.E,4,'#ffcb7e')
+}
+let ion=Number(incoming.get('ion'));
+if(!incoming.has('ion')||!Number.isInteger(ion)||ion<0||ion>3)ion=3;
+function showIons(){
+ const g=clear('bars');
+ for(let i=0;i<=5;i++){
+  const x=47+48*i;
+  line(g,x,10,x,177);label(g,x,198,30*i)
+ }
+ label(g,345,198,'mM','end');
+ const tbody=$('amounts').tBodies[0];tbody.replaceChildren();
+ for(const [j,[sym,a,b]] of ions.entries()){
+  const tr=tbody.insertRow();
+  if(ion===j)tr.classList.add('active');
+  const th=document.createElement('th');th.scope='row';tr.append(th);
+  const btn=document.createElement('button');btn.textContent=sym;
+  pressed(btn,ion===j);th.append(btn);
+  bind(btn,()=>{ion=j;showIons();$('amounts').querySelectorAll('button')[j].focus({preventScroll:true})});
+  for(const x of [a,b])tr.insertCell().textContent=x;
+  if(j===3)continue;
+  const y=j*56+37;
+  label(g,37,y+5,sym,'end',j===ion?teal:ink).setAttribute('font-weight',j===ion?'700':'500');
+  for(const [k,n] of [a,b].entries()){
+   const yy=y-17+k*20;
+   append(g,'rect',null,{x:47,y:yy,width:n*1.6,height:13,rx:2,fill:k?orange:teal,opacity:ion===3||ion===j?1:.52});
+   label(g,53+n*1.6,yy+12,n,'start')
+  }
+ }
+ const {inside,n,d,times}=ratio(ion);
+ put('selectedIon',ion===3?'游离 Ca²⁺':ions[ion][0]);
+ put('direction',inside?'细胞内部 / 细胞外部':'细胞外部 / 细胞内部');
+ put('ratio',n+' / '+d+(Number.isInteger(times)?' = '+times.toLocaleString('en-US'):' ≈ '+fmt(times,2)))
+}
+function graph(name,vmin,vmax,unit,ticks,scale,model,stroke){
+ const g=clear(name);
+ const x=t=>54+286*t/scale,y=v=>182-147*(v-vmin)/(vmax-vmin);
+ for(const v of ticks){
+  line(g,54,y(v),340,y(v));label(g,45,y(v)+4,unit==='p(t)'?fmt(v,2):fmt(v,0),'end')
+ }
+ line(g,54,34,54,182,grey);line(g,54,182,340,182,grey);
+ for(let j=0;j<=6;j++)label(g,x(j*scale/6),201,j*scale/6);
+ label(g,54,19,unit,'start');label(g,197,224,'时间 (ms)');
+ trace(g,360,u=>[x(u*scale),y(model.at(u*scale))],stroke,3);
+ if(model.inf!==null)line(g,54,y(model.inf),340,y(model.inf),orange,1.8,true);
+ line(g,x(scale/6),y(model.at(scale/6)),x(scale/6),182,grey,1,true);
+ circle(g,x(scale/6),y(model.at(scale/6)),4.8,stroke,'#fff',1.5)
+}
+function showGate(a,b,p){
+ const m=gating(a,b,p);
+ $('limitLabel').hidden=m.inf===null;
+ put('pInf',m.inf===null?'不唯一':fmt(100*m.inf,1)+'%');
+ put('tauP',m.tau===null?'无有限值':fmt(m.tau,2)+' ms');
+ put('p25',fmt(m.at(2.5),4));
+ graph('probability',0,1,'p(t)',[0,.25,.5,.75,1],15,m,teal)
+}
+function showVoltage(c,g,i){
+ const m=passive(c,g,i);
+ put('tauM',fmt(m.tau,2)+' ms');
+ put('vInf',fmt(m.inf,2)+' mV');
+ put('v20',fmt(m.at(20),2)+' mV');
+ const low=5*Math.floor((Math.min(m.inf,-70)-3)/5),high=5*Math.ceil((Math.max(m.inf,-70)+3)/5);
+ const step=5*Math.ceil((high-low)/25);
+ const ticks=[];
+ for(let y=-70;y>=low;y-=step)ticks.unshift(y);
+ for(let y=-70+step;y<=high;y+=step)ticks.push(y);
+ graph('voltage',low,high,'V (mV)',ticks,120,m,blue)
+}
+const renderers={ions:showIons,gating:showGate,passive:showVoltage};
+
+function switchLink(){
+ const q=new URLSearchParams();q.set('ion',ion);for(const s of sliders)q.set(s.id,s.value);
+ q.set('details',all('details[open]').map(t=>t.closest('section').id).join(','));
+ $('lang').href=langPath+'?'+q.toString()+location.hash
+}
+for(const section of all('section')){
+ const render=renderers[section.id],controls=Array.from(section.querySelectorAll('input[type=range]'));
+ function refresh(){
+  for(const s of controls)showValue(s.id,s.id+'v',fmt(+s.value,Number(s.dataset.precision||2)));
+  for(const b of section.querySelectorAll('[data-setting]'))pressed(b,b.dataset.setting.split(',').every((a,j)=>+a===+controls[j].value));
+  render(...controls.map(s=>+s.value));switchLink()
+ }
+ for(const b of section.querySelectorAll('[data-setting]'))bind(b,()=>{b.dataset.setting.split(',').forEach((a,j)=>controls[j].value=a);refresh()});
+ for(const b of section.querySelectorAll('[data-reset]'))bind(b,()=>{for(const s of controls)s.value=s.defaultValue;refresh()});
+ for(const s of controls){
+  const v=incoming.get(s.id);if(v!==null&&Number.isFinite(+v)&&+v>=+s.min&&+v<=+s.max)s.value=v;
+  s.oninput=refresh;
+ }
+ refresh()
+}
+for(const d of all('details')){
+ d.open=(incoming.get('details')||'').split(',').includes(d.closest('section').id);
+ d.addEventListener('toggle',switchLink)
+}
+mark();switchLink();window.addEventListener('hashchange',switchLink)
+</script></body></html>
