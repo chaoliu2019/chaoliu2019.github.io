@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f48">
+<title>广义相对论第三讲 · 交互演示</title>
+<style>
+:root{--ink:#102f48;--muted:#476274;--teal:#006c61;--line:#cbdddc;--soft:#e8f5f1;--blue:#548cc8;--orange:#d48b44;--paper:#f5f8f7;--serif:"Iowan Old Style",Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);font-weight:620;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,a{cursor:pointer;touch-action:manipulation}button,input{font:inherit}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #c55d28;outline-offset:4px}
+header{position:sticky;z-index:10;top:0;background:var(--ink)}main,nav{width:min(92%,1096px);margin:auto}
+nav,footer,.row,.actions,.navlinks,.titlebar,.ticks,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{min-height:58px}nav a{color:#b2f0df;font-size:15px}#language{border:1px solid #7797aa;color:white;border-radius:24px;padding:3px 16px;white-space:nowrap}
+h1,h2,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.24;text-wrap:balance}h1{font-size:clamp(28px,3.2vw,42px);margin:26px 0 13px}h2{font-size:clamp(22px,2.35vw,30px)}
+.navlinks{justify-content:flex-start;gap:8px 28px;flex-wrap:wrap;margin-bottom:24px}.navlinks span{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);padding-right:6px}
+section{scroll-margin-top:73px;background:white;border-radius:13px;border:1px solid var(--line);margin-bottom:22px;padding:21px 26px}
+.titlebar{font-weight:640;color:var(--muted);font-size:14px;margin-bottom:6px}.titlebar a{white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;margin:19px 0 17px;align-items:center}
+figure,.pairfig{border-radius:10px;overflow:hidden;background:#f4f8fb;border:1px solid #dbe6ec}
+svg{display:block;width:100%;max-height:355px;margin:auto;color:#163650;padding:8px}svg text{font-family:inherit}.halo{paint-order:stroke;stroke:#f4f8fb;stroke-width:2.5px;stroke-linejoin:round}
+figcaption,.formula{padding:12px 8px;background:var(--soft);display:flex;align-items:center;justify-content:space-evenly;gap:2px 13px;flex-wrap:wrap;font:20px/1.45 Georgia,"Times New Roman",serif;text-align:center}
+.formula{border-radius:8px;margin-top:13px}figcaption span,.formula span{white-space:nowrap}sup{line-height:0;font-size:.75em}
+label{font-weight:630}.slider+.slider{margin-top:12px}.ticks{font-size:13px;color:var(--muted)}.ticks span:last-child{text-align:right}.ticks .edge{max-width:46%}
+output{white-space:nowrap;font-weight:650;color:#a5421f;letter-spacing:.01em}input{margin:0;display:block;accent-color:var(--teal);height:34px;width:100%}
+.readings{margin:13px 0 15px}.reading{border-top:1px solid var(--line);padding:9px 0}.reading output{font-size:20px}
+.actions{justify-content:flex-start;gap:7px;flex-wrap:wrap}button{background:white;color:var(--teal);border:1px solid #80a9a3;border-radius:7px;padding:8px 12px;min-height:39px;font-size:14px;font-weight:620;line-height:1.35}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.reset{border-color:var(--line);color:var(--muted)}
+
+.legend{justify-content:center;font-size:14px;gap:24px;padding-top:8px}.swatch{display:inline-block;vertical-align:middle;width:21px;margin-right:6px;border-top:3px solid var(--blue)}.alt .swatch{border-color:var(--orange)}.dash .swatch{border-top:2px dashed #667986}
+p{line-height:1.76}.fine{font-size:14px;color:var(--muted);margin-top:7px}.caption{font-size:14px;line-height:1.6;color:var(--muted)}
+
+:root{--blue:#216496;--orange:#b74d1d}
+figure{align-self:center}
+svg{color:var(--ink);padding:0 5px}
+svg text{fill:currentColor;font-size:15px;font-variant-numeric:tabular-nums}
+svg .orange{fill:var(--orange)}svg .blue{fill:var(--blue)}svg .green{fill:var(--teal)}
+figcaption{font-size:18px;padding:11px 7px}
+figcaption sub{line-height:0;font-size:.75em}
+.axis{stroke:#869fac;stroke-width:1.2;fill:none}.gridline{stroke:#d4e1e8;stroke-width:1;fill:none}
+.line{stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.legend{gap:8px 21px;flex-wrap:wrap;padding:10px 8px 0}.legend .dash .swatch{border-color:#667986}
+.actions+.actions{margin-top:9px}.actions+.slider,.actions+input+.slider{margin-top:16px}.slider+.actions{margin-top:10px}
+.play{color:white;background:var(--teal)}.play:hover{background:var(--ink)}
+.status{font-size:15px;padding:9px 12px;background:var(--soft);border-left:3px solid var(--teal);margin-bottom:12px}
+.status[data-match=false]{background:#fff1e7;border-color:var(--orange)}
+footer{font-size:15px;padding:0 0 35px}
+@media(max-width:890px){.grid{gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}section{padding:17px}.titlebar{font-size:13px}.navlinks{gap:8px 18px}body{font-size:15px}button{padding:8px 10px}figcaption,.reading output{font-size:18px}}
+@media(max-width:720px){main,nav{width:94%}.grid{grid-template-columns:minmax(0,1fr);gap:16px;margin:15px 0}.titlebar{margin-bottom:8px}.navlinks{gap:5px 17px;margin-bottom:16px}.navlinks a{font-size:14px}figure{width:min(100%,530px);margin:auto}section{padding:14px}svg{max-height:290px}button{min-height:42px}.actions{gap:6px}.readings{margin:11px 0}.ticks{font-size:12px}#language{padding:3px 10px}nav a{font-size:14px}.titlebar,footer{font-size:13px}h1{margin-top:20px}.reading{padding:6px 0}}
+@media(max-width:450px){.navlinks span{font-size:12px}.navlinks{gap:6px 13px}.titlebar,footer{font-size:12px}.row label{font-size:14px}.reading output{font-size:17px}figcaption{font-size:16px}section{padding:12px}.slider+.slider{margin-top:6px}.legend{font-size:13px;gap:5px 12px}.status{font-size:14px}}
+@media(max-width:370px){body{font-size:14px}.navlinks a,nav a{font-size:13px}.navlinks span{padding-right:3px}section{padding:10px}.reading output{font-size:16px}.actions button{padding:7px 8px}.navlinks{display:grid;justify-items:start}.titlebar{font-size:11px}.legend{font-size:12px}}
+.intro{color:var(--muted);margin-bottom:14px;max-width:85ch}
+.titlebar a:first-child{color:var(--muted)}.mathlinks{display:flex;align-items:center;gap:8px 19px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:14px}
+.reading small{display:block;font-size:13px;color:var(--muted)}.reading output{text-align:right}
+.legend{line-height:1.45}.swatch.green{border-color:var(--teal)}.alt .swatch.dotted{border-top-style:dashed}
+svg{padding:0;max-height:365px}svg text{font-size:17px}.axis{stroke:#6e8899}.halo{stroke-width:4px}
+svg .wall{stroke:#236796;stroke-width:2}.plane{fill:#d7eceb}
+svg .mark{stroke:#fff;stroke-width:2.5;fill:var(--orange)}svg .dark{fill:var(--ink)}
+svg.picker{cursor:crosshair;touch-action:pan-y}
+.status:last-child{margin-bottom:0}.reading.row{flex-wrap:wrap;gap:3px 12px}.reading output{margin-left:auto}
+.pair{white-space:nowrap}.pair output{font-size:18px}.pair small{text-align:right}
+@media(max-width:720px){svg{max-height:320px}.mathlinks{font-size:13px}.intro{font-size:14px}}
+@media(max-width:430px){.reading .pair output{font-size:16px}.actions button{font-size:13px}nav a{font-size:13px}h1{font-size:25px}.mathlinks{gap:7px 13px}.row label{max-width:79%}svg text{font-size:19px}}
+</style>
+</head>
+<body>
+<header><nav><a id="back" href="3zh.html#line=75">← 广义相对论 · 第三讲</a><a id="language" href="3en-lab.html" lang="en">English</a></nav></header>
+<main>
+<h1>Minkowski 时空、光锥与因果结构</h1>
+<p class="intro">横轴是空间坐标 x，纵轴是 ct。时间以秒计，距离以光秒计，光速 c 的数值为 1。</p>
+<div class="navlinks"><a href="#cone"><span>3.2.1</span>光锥与因果类型</a>
+<a href="#boost"><span>3.5.4</span>改变观察者速度</a>
+<a href="#slice"><span>3.11.3</span>超曲面的斜率</a>
+<a href="#diamond"><span>3.13.2</span>有限区间的决定域</a>
+<a href="#energy"><span>3.15.3</span>收缩球的能量</a>
+<a href="#null"><span>3.16.3</span>双零坐标</a></div>
+<section id="cone">
+<div class="titlebar"><a href="3zh.html#line=63">演示 01　·　§ 3.2.1</a><a href="3zh.html#line=75">回到本段课程 →</a></div>
+<h2>事件 Q 在光锥的哪一侧？</h2>
+<div class="grid">
+<figure>
+<svg id="conePlot" class="picker" viewBox="0 0 420 316" role="img" aria-label="以 P 为顶点的双光锥和可移动的事件 Q。">
+<g id="coneAxes"></g>
+<path id="conePath" class="line" stroke="#bd4e18"/>
+<text id="coneOrigin" class="halo">P</text>
+<circle id="coneP" cx="210" cy="158" r="5" class="dark"/>
+<circle id="coneQ" r="7" class="mark"/>
+<text class="halo" id="coneLabel"></text>
+</svg>
+<figcaption><span>s² = (Δx)² − c²(Δt)²</span></figcaption>
+</figure>
+<div><div class="slider"><div class="row"><label for="ct">时间差 Δt（秒）</label><output id="ctOut" for="ct"></output></div><input id="ct" type="range" min="-3" max="3" step="0.1" value="2"><div class="ticks" aria-hidden="true"><span>-3</span><span>0</span><span>3</span></div></div><div class="slider"><div class="row"><label for="cx">空间差 Δx（光秒）</label><output id="cxOut" for="cx"></output></div><input id="cx" type="range" min="-3" max="3" step="0.1" value="1"><div class="ticks" aria-hidden="true"><span>-3</span><span>0</span><span>3</span></div></div>
+<div class="readings"><div class="reading row"><span>时空间隔 s²（光秒²）</span><output id="coneS" for="ct cx"></output></div></div>
+<p id="coneType" class="status" aria-live="polite"></p>
+<div class="actions"><button data-set="ct=2&amp;cx=1">类时</button><button data-set="ct=2&amp;cx=2">类光</button><button data-set="ct=1&amp;cx=2">类空</button><button data-set="ct=0&amp;cx=0">重合</button></div>
+</div></div>
+<p>点击图中任意位置或拖动滑块，把 Q 从蓝线的一侧移到另一侧。P 固定在原点。让 Q 与 P 重合，看看为什么定义类光向量时要排除零向量。</p>
+<div class="mathlinks"><span>课程公式</span><a href="3zh.html#line=200">3.1 ↗</a></div>
+</section>
+<section id="boost">
+<div class="titlebar"><a href="3zh.html#line=343">演示 02　·　§ 3.5.4</a><a href="3zh.html#line=343">回到本段课程 →</a></div>
+<h2>换一个观察者，谁先发生？</h2>
+<div class="grid">
+<figure>
+<div class="legend"><span class="alt"><i class="swatch"></i>x′, ct′</span><span class="alt"><i class="swatch dotted"></i>经过 Q 的同时线</span></div>
+<svg viewBox="0 0 420 316" role="img" aria-label="通过 P 的两条橙色坐标轴和通过 Q 的橙色虚线。虚线与新参考系空间轴平行。">
+<g id="boostAxes"></g>
+<g fill="none" stroke="#b74d1d" stroke-width="2.5"><path id="xb"/><path id="tb"/><path id="sim" stroke-dasharray="7 6"/></g>
+<g class="halo" text-anchor="middle"><text id="xbText" class="orange">x′</text><text id="tbText" class="orange">ct′</text></g>
+<circle cx="210" cy="158" r="5" class="dark"/><text x="193" y="179" class="halo">P</text>
+<circle id="boostQ" r="7" class="mark"/><text id="boostLabel" class="halo">Q</text>
+</svg>
+<figcaption><span>Δt′ = γ(Δt − vΔx/c²)</span><span>γ = 1/√(1 − v²/c²)</span></figcaption>
+</figure>
+<div>
+<div class="actions" role="group" aria-label="选择事件分离类型">
+<button data-set="mode=1">类时分离</button><button data-set="mode=2">类光分离</button><button data-set="mode=3">类空分离</button></div>
+<input type="hidden" id="mode" value="3">
+<div class="slider"><div class="row"><label for="beta">新参考系速度 v/c</label><output id="betaOut" for="beta"></output></div><input id="beta" type="range" min="-0.9" max="0.9" step="0.01" value="0.8"><div class="ticks" aria-hidden="true"><span>-0.9</span><span>0</span><span>0.9</span></div></div>
+<div class="readings">
+<div class="reading row"><span>原参考系时间差<small>空间差 Δx</small></span><span class="pair"><output id="bt"></output><small id="bx"></small></span></div>
+<div class="reading row"><span>新参考系时间差<small>空间差 Δx′</small></span><span class="pair"><output id="btp"></output><small id="bxp"></small></span></div>
+<div class="reading row"><span>不变时空间隔 s²（光秒²）</span><output id="bs"></output></div>
+</div>
+<p class="status" id="order" aria-live="polite"></p>
+<div class="actions"><button data-set="beta=0">v = 0</button><button data-set="beta=0.5">v = 0.5c</button><button data-set="beta=0.8">v = 0.8c</button><button class="reset" data-set="beta=0.8&amp;mode=3">还原</button></div>
+</div></div>
+<p>选类空分离，把 v 从 0.5c 调到 0.8c。橙色虚线先穿过 P，再移到 P 下方。改选类时或类光分离，观察时间差能否变号。</p>
+<div class="mathlinks"><span>课程公式</span><a href="3zh.html#line=309">Δt′ ↗</a><a href="3zh.html#line=335">Δt′ &lt; 0 ↗</a></div>
+</section>
+<section id="slice">
+<div class="titlebar"><a href="3zh.html#line=750">演示 03　·　§ 3.11.3</a><a href="3zh.html#line=775">回到本段课程 →</a></div>
+<h2>切片倾斜到什么程度会成为零超曲面？</h2>
+<div class="grid">
+<figure>
+<div class="legend"><span><i class="swatch"></i>光线</span><span class="alt"><i class="swatch"></i>超曲面截线 Σ</span></div>
+<svg viewBox="0 0 420 316" role="img" aria-label="直线 ct 等于 a 乘以 x，相对于两条光线的倾斜角随斜率改变。">
+<g id="sliceAxes"></g>
+<path id="triangle" fill="none" stroke="#006c61" stroke-width="2" stroke-dasharray="5 4"/>
+<path id="cut" class="line" stroke="#b74d1d"/>
+<circle id="cutDot" class="mark" r="6.5"/>
+<text id="cutLabel" class="green halo"></text>
+</svg>
+<figcaption><span>ct = ax</span><span>h = diag(1 − a², 1, 1)</span></figcaption>
+</figure>
+<div><div class="slider"><div class="row"><label for="slope">斜率 a</label><output id="slopeOut" for="slope"></output></div><input id="slope" type="range" min="-2" max="2" step="0.05" value="0.6"><div class="ticks" aria-hidden="true"><span>-2</span><span>0</span><span>2</span></div></div>
+<div class="readings">
+<div class="reading row"><span>法向量的范数平方</span><output id="normN"></output></div>
+<div class="reading row"><span>诱导度规的三个特征值</span><output id="eigs"></output></div>
+</div>
+<p class="status" id="cutType" aria-live="polite"></p>
+<div class="actions"><button data-set="slope=-1">a = −1</button><button data-set="slope=0">a = 0</button><button data-set="slope=1">a = 1</button><button data-set="slope=1.5">a = 1.5</button><button class="reset" data-set="slope=0.6">还原</button></div>
+</div></div>
+<p>把斜率从 0 调到 1，再调到 1.5。橙线与光线重合时，哪个特征值变为零？试试 a = −1。图中省略了两个空间方向，它们对应的特征值始终是 1。</p>
+<div class="mathlinks"><span>课程公式</span><a href="3zh.html#line=763">3.12 ↗</a><a href="3zh.html#line=771">3.13 ↗</a></div>
+</section>
+<section id="diamond">
+<div class="titlebar"><a href="3zh.html#line=879">演示 04　·　§ 3.13.2</a><a href="3zh.html#line=905">回到本段课程 →</a></div>
+<h2>知道一段初始数据，能确定多远？</h2>
+<div class="grid">
+<figure>
+<div class="legend"><span><i class="swatch green"></i>初始区间 S</span><span><i class="swatch"></i>D(S)</span><span class="alt"><i class="swatch"></i>当前区间</span></div>
+<svg viewBox="0 0 420 316" role="img" aria-label="已知初始数据区域为绿色线段，蓝色菱形为决定域，橙色截线为当前可确定的区域。">
+<g id="diamondAxes"></g>
+<path id="domain" fill="#a7d3e9" fill-opacity=".5" class="wall"/>
+<path id="base" stroke="#006c61" stroke-width="9" stroke-linecap="round"/>
+<path id="now" stroke="#b74d1d" stroke-dasharray="5 5" stroke-width="1.5"/>
+<path id="reach" stroke="#b74d1d" stroke-width="6" stroke-linecap="round"/>
+<circle id="apex" class="mark" r="6.5"/>
+<text id="timeLabel" text-anchor="end" class="orange halo"></text>
+<text id="minusL" class="green halo" text-anchor="end">−L</text><text id="plusL" class="green halo">L</text>
+</svg>
+<figcaption><span>S = [−L, L]</span><span>|x| + c|t| ≤ L</span></figcaption>
+</figure>
+<div><div class="slider"><div class="row"><label for="length">初始区间半长度 L（光秒）</label><output id="lengthOut" for="length"></output></div><input id="length" type="range" min="1" max="6" step="0.1" value="4"><div class="ticks" aria-hidden="true"><span>1</span><span>6</span></div></div><div class="slider"><div class="row"><label for="time">演化时间 t（秒）</label><output id="timeOut" for="time"></output></div><input id="time" type="range" min="0" max="6" step="0.1" value="2"><div class="ticks" aria-hidden="true"><span>0</span><span>6</span></div></div>
+<div class="readings">
+<div class="reading row"><span>当前可确定的空间区间（光秒）</span><output id="interval"></output></div>
+<div class="reading row"><span>区间总长度（光秒）</span><output id="span"></output></div>
+</div>
+<p class="status" id="inside" aria-live="polite"></p>
+<div class="actions"><button id="evolve" class="play">播放演化</button><button data-set="time=4">t = 4</button><button data-set="time=5">t = 5</button><button class="reset" data-set="length=4&amp;time=2">还原</button></div>
+</div></div>
+<p>让 L 保持 4 光秒。第 2 秒能确定从 −2 到 2 光秒的区间。到第 4 秒，区间只剩 x = 0 这一个点。再往后，来自未知区域的影响也能传到 x = 0。</p>
+<div class="mathlinks"><span>课程公式</span><a href="3zh.html#line=901">3.14 ↗</a><a href="3zh.html#line=905">D(S) ↗</a></div>
+</section>
+<section id="energy">
+<div class="titlebar"><a href="3zh.html#line=1057">演示 05　·　§ 3.15.3</a><a href="3zh.html#line=1059">回到本段课程 →</a></div>
+<h2>过去光锥里的球怎样收缩？</h2>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 420 282" role="img" aria-label="左图在过去光锥中取截面，右图显示对应空间球的正中截面。">
+<text x="104" y="27" class="blue" text-anchor="middle">过去光锥</text>
+<text x="314" y="27" class="green" text-anchor="middle">空间球截面</text>
+<path class="axis" d="M104 48V227 M9 191H198"/>
+<path d="M104 105L18 191H190Z" fill="#dcecf6" stroke="#216496" stroke-width="2"/>
+<path d="M104 105V191" class="axis" stroke-dasharray="4 4"/>
+<path class="gridline" d="M210 48V242"/>
+<text x="113" y="63">ct</text><text x="114" y="95">p</text>
+<text x="104" y="255" text-anchor="middle">T = 4 s</text><text x="193" y="211">x</text>
+<circle cx="314" cy="148" r="86" stroke="#6e8899" stroke-width="1.5" stroke-dasharray="5 5" fill="none"/>
+<circle cx="314" cy="148" id="ball" fill="#b2e2d6" stroke="#006c61" stroke-width="2"/>
+<path id="diameter" stroke="#b74d1d" stroke-width="5" stroke-linecap="round"/>
+<path id="radius" stroke="#b74d1d" stroke-width="3"/>
+<circle cx="314" cy="148" r="3.3" class="dark"/><circle cx="104" cy="105" r="4.5" class="dark"/>
+<text x="314" y="262" text-anchor="middle" class="orange" id="radiusLabel"></text>
+</svg>
+<figcaption><span>R(t) = c(T − t)</span><span>E(t) = ∫<sub>B(t)</sub> e d³x</span></figcaption>
+</figure>
+<div><div class="slider"><div class="row"><label for="tau">时间 t（秒）</label><output id="tauOut" for="tau"></output></div><input id="tau" type="range" min="0" max="4" step="0.05" value="2"><div class="ticks" aria-hidden="true"><span>0</span><span>4</span></div></div>
+<div class="readings">
+<div class="reading row"><span>半径 R（光秒）</span><output id="er"></output></div>
+<div class="reading row"><span>球内能量占初始值的比例 E(t)/E(0)</span><output id="energyRatio"></output></div>
+<div class="reading row"><span>变化率 E′(t)/E(0)</span><output id="energyRate"></output></div>
+</div>
+<div class="actions"><button class="play" id="shrink">播放收缩</button><button data-set="tau=0">t = 0</button><button data-set="tau=4">t = 4</button><button class="reset" data-set="tau=2">还原</button></div>
+</div></div>
+<p>左图的橙线是球的直径。右图虚线圈出初始大小。取波动方程的一个解 u(t, x) = t，能量密度恒为 1/2。球的半径减半时，球内能量还剩多少？</p>
+<p class="fine">本例中 E(t)/E(0) = (1 − t/T)³。一般解还要计入穿过边界的能量通量。式 (3.22) 说明，只要球以波速收缩，球内能量就不会增加。</p>
+<div class="mathlinks"><span>课程公式</span><a href="3zh.html#line=1065">3.20 ↗</a><a href="3zh.html#line=1097">3.22 ↗</a></div>
+</section>
+<section id="null">
+<div class="titlebar"><a href="3zh.html#line=1204">演示 06　·　§ 3.16.3</a><a href="3zh.html#line=1207">回到本段课程 →</a></div>
+<h2>沿着一条光线走，哪个坐标不变？</h2>
+<div class="grid">
+<figure>
+<div class="legend"><span><i class="swatch"></i>向右，u 不变</span><span class="alt"><i class="swatch"></i>向左，v 不变</span></div>
+<svg viewBox="0 0 420 316" role="img" aria-label="两族倾斜的类光坐标线相交于当前事件。">
+<g id="nullAxes"></g>
+<path id="uLine" stroke="#216496" class="line"/>
+<path id="vLine" stroke="#b74d1d" class="line"/>
+<path id="drop" stroke="#006c61" stroke-width="1.7" stroke-dasharray="4 4" fill="none"/>
+<circle id="eventUV" r="7" class="mark" style="fill:#006c61"/>
+</svg>
+<figcaption><span>u = ct − x</span><span>v = ct + x</span><span>ds² = −du dv</span></figcaption>
+</figure>
+<div><div class="slider"><div class="row"><label for="u">推迟零坐标 u</label><output id="uOut" for="u"></output></div><input id="u" type="range" min="-3" max="3" step="0.1" value="1"><div class="ticks" aria-hidden="true"><span>-3</span><span>0</span><span>3</span></div></div><div class="slider"><div class="row"><label for="v">超前零坐标 v</label><output id="vOut" for="v"></output></div><input id="v" type="range" min="-3" max="3" step="0.1" value="2"><div class="ticks" aria-hidden="true"><span>-3</span><span>0</span><span>3</span></div></div>
+<div class="readings">
+<div class="reading row"><span>ct = (u + v)/2</span><output id="nct"></output></div>
+<div class="reading row"><span>x = (v − u)/2</span><output id="nx"></output></div>
+<div class="reading row"><span>相对原点的间隔 s² = −uv</span><output id="ns"></output></div>
+</div>
+<div class="actions"><button class="play" id="right">固定 u 播放</button><button class="play" id="left">固定 v 播放</button><button class="reset" data-set="u=1&amp;v=2">还原</button></div>
+</div></div>
+<p>固定 u，逐渐增大 v，交点沿蓝线往右上方移动。再固定 v，增大 u，交点会往左上方移动。两种情况下，相邻两点之间的间隔都是零。</p>
+<div class="mathlinks"><span>课程公式</span><a href="3zh.html#line=1177">3.24 ↗</a><a href="3zh.html#line=1192">3.25 ↗</a></div>
+</section>
+<footer><a href="#cone">↑ 回到第一个演示</a><a href="3zh.html#line=1222">继续听课 →</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), val=id=>Number($(id).value);
+const put=(id,v)=>{$(id).textContent=v}, attr=(id,k,v)=>$(id).setAttribute(k,String(v));
+const path=(id,d)=>attr(id,'d',d);
+const sections={"cone": 75, "boost": 343, "slice": 775, "diamond": 905, "energy": 1059, "null": 1207};
+const controls={"ct": "cone", "cx": "cone", "beta": "boost", "slope": "slice", "length": "diamond", "time": "diamond", "tau": "energy", "u": "null", "v": "null", "mode": "boost"};
+const fixed=(n,k=2)=>(Math.abs(n)<1e-9?0:n).toFixed(k);
+const fmt={ct:1,cx:1,beta:2,slope:2,time:1,length:1,tau:2,u:1,v:1};
+const target=$('language').getAttribute('href'), back=$('back').getAttribute('href').split('#')[0];
+const anchor=()=>Object.prototype.hasOwnProperty.call(sections,location.hash.slice(1))?location.hash.slice(1):'cone';
+let current=anchor();
+const params=new URLSearchParams(location.search);
+for(const id of Object.keys(controls)){
+  const el=$(id), v=Number(params.get(id));
+  const [lo,hi,step]=id==='mode'?[1,3,1]:[+el.min,+el.max,+el.step];
+  const n=(v-lo)/step;
+  if(params.get(id)?.trim()&&v>=lo&&v<=hi&&Math.abs(Math.round(n)-n)<1e-7)el.value=String(Number((lo+Math.round(n)*step).toFixed(3)));
+}
+function sync(){
+  const p=new URLSearchParams();
+  for(const k of Object.keys(controls))p.set(k,$(k).value);
+  attr('language','href',target+'?'+p+'#'+current);
+  attr('back','href',back+'#line='+sections[current]);
+}
+window.addEventListener('hashchange',()=>{current=anchor();sync()});
+window.addEventListener('scroll',()=>{
+  let next='cone';
+  for(const k of Object.keys(sections)){
+    if($(k).getBoundingClientRect().top<=Math.min(window.innerHeight*.4,245))next=k;
+  }
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)next='null';
+  if(next!==current){current=next;sync()}
+},{passive:true});
+// All spacetime views use the same scale horizontally and vertically.
+const X=210,Y=158,H=126,W=178,S=37,D=20;
+const point=(id,x,y)=>{attr(id,'cx',x);attr(id,'cy',y)};
+const textAt=(id,x,y)=>{attr(id,'x',x);attr(id,'y',y)};
+const line=(x,y,r,t)=>'M'+(X+x)+' '+(Y-y)+'L'+(X+r)+' '+(Y-t);
+function clipped(slope,offset){
+  const x1=slope?(-H-offset)/slope:-W, x2=slope?(H-offset)/slope:W;
+  const a=Math.max(-W,Math.min(x1,x2)), b=Math.min(W,Math.max(x1,x2));
+  return a>b?'':line(a,slope*a+offset,b,slope*b+offset);
+}
+function axes(section){
+  const unit=section==='diamond'?D:S, uv=section==='null';
+  let grid='',body='';
+  if(section==='cone'||section==='boost')body='<path class="plane" d="M84 32H336L84 284H336Z"/>';
+  if(uv){
+    for(let i=-8;i<=8;i++)grid+=clipped(1,i*S)+clipped(-1,i*S);
+  }else{
+    for(let i=unit;i<W;i+=unit)grid+=line(i,H,i,-H)+line(-i,H,-i,-H);
+    for(let i=unit;i<H;i+=unit)grid+=line(-W,i,W,i)+line(-W,-i,W,-i);
+  }
+  body+='<path class="gridline" d="'+grid+'"/>';
+  if(!uv&&section!=='diamond')body+='<path class="wall" fill="none" d="'+clipped(1,0)+clipped(-1,0)+'"/>';
+  body+='<path class="axis" d="M25 158H393l-6 -4m6 4l-6 4M210 294V25l-4 6m4 -6l4 6"/>';
+  body+='<g class="halo" text-anchor="middle"><text x="404" y="165">x</text><text x="210" y="19">ct</text></g>';
+  $(section+'Axes').innerHTML=body;
+}
+for(const section of ['cone','boost','slice','diamond','null'])axes(section);
+function cone(){
+  const t=val('ct'),x=val('cx'),s=x*x-t*t,same=x===0&&t===0;
+  const a=X+S*x,b=Y-S*t;
+  path('conePath',line(0,0,S*x,S*t));point('coneQ',a,b);
+  put('coneS',fixed(s));attr('coneType','data-match',s<=0);
+  textAt('coneLabel',a+(x<0?-25:11),b+(t<0?20:-9));
+  put('coneLabel',same?'P = Q':'Q');
+  textAt('coneOrigin',X+(x<0?12:-21),Y+(t<0?-10:22));put('coneOrigin',same?'':'P');
+  let msg;
+  if(same)msg='两事件重合，位移是零向量。';
+  else if(s>0)msg='类空分离，Q 在光锥外。';
+  else if(s<0)msg=t>0?'类时分离，Q 在未来光锥内部。':'类时分离，Q 在过去光锥内部。';
+  else msg=t>0?'类光分离，Q 在未来光锥上。':'类光分离，Q 在过去光锥上。';
+  put('coneType',msg);
+}
+$('conePlot').addEventListener('click',ev=>{
+  const el=$('conePlot'),p=el.createSVGPoint();
+  p.x=ev.clientX;p.y=ev.clientY;
+  const pos=p.matrixTransform(el.getScreenCTM().inverse());
+  const snap=a=>String(Math.max(-3,Math.min(3,Math.round(10*a/S)/10)));
+  $('cx').value=snap(pos.x-X);$('ct').value=snap(Y-pos.y);update('cone');
+});
+function boost(){
+  const b=val('beta'),mode=val('mode'),g=1/Math.sqrt(1-b*b);
+  const t=1,x=[0,.5,1,2][mode],tp=g*(t-b*x),xp=g*(x-b*t);
+  const distance=v=>fixed(v)+(fixed(Math.abs(v))==='1.00'?' 光秒':' 光秒');
+  put('bt',fixed(t)+' s');put('bx',distance(x));
+  put('btp',fixed(tp)+' s');put('bxp',distance(xp));
+  put('bs',fixed(xp*xp-tp*tp));
+  put('order',tp>0?'P 发生在 Q 之前':tp<0?'Q 发生在 P 之前':'P 与 Q 同时发生');
+  attr('order','data-match',tp>=0);
+  path('xb',clipped(b,0));path('tb',line(-b*H,-H,b*H,H));
+  // t' = constant means ct = β x + (ct_Q − β x_Q).
+  path('sim',clipped(b,S*(t-b*x)));
+  attr('sim','stroke-width',Math.abs(tp)<.001?5:2.5);
+  textAt('xbText',X+Math.min(161,114/Math.max(.01,Math.abs(b))),Y-Math.min(161,114/Math.max(.01,Math.abs(b)))*b+(b>=0?-8:16));
+  textAt('tbText',X-110*b+(b>=0?26:-26),Y+119);
+  point('boostQ',X+S*x,Y-S*t);textAt('boostLabel',X+S*x+9,Y-S*t-11);
+}
+function slice(){
+  const a=val('slope'),n=a*a-1;
+  path('triangle',line(0,0,S,0)+'V'+(Y-S*a));path('cut',clipped(a,0));
+  point('cutDot',X+S,Y-S*a);textAt('cutLabel',X+S+10,Y-a*S+(a<0?-9:18));
+  put('cutLabel','(1, '+fixed(a)+')');put('normN',fixed(n,4));put('eigs','('+fixed(-n,4)+', 1, 1)');
+  put('cutType',n<0?'类空超曲面，诱导度规正定。':n>0?'类时超曲面，诱导度规有一个负特征值。':'零超曲面，诱导度规退化。');
+  attr('cutType','data-match',n<0);
+}
+function diamond(){
+  const l=val('length'),t=val('time'),w=(Math.round(l*10)-Math.round(t*10))/10,L=l*D,T=t*D;
+  path('domain',line(-L,0,0,L)+line(L,0,0,-L).replace('M','L')+'Z');
+  path('base',line(-L,0,L,0));path('now',line(-W,T,W,T));
+  path('reach',w>0?line(-D*w,T,D*w,T):'');
+  point('apex',X,Y-T);attr('apex','visibility',w===0?'visible':'hidden');
+  textAt('minusL',X-L-6,Y+21);textAt('plusL',X+L+6,Y+21);
+  textAt('timeLabel',X+W,Y-T-9);put('timeLabel','t = '+fixed(t,1));
+  put('interval',w<0?'∅':'['+fixed(-w,1)+', '+fixed(w,1)+']');
+  put('span',fixed(2*Math.max(0,w),1));
+  put('inside',w>0?'两端各向内移动了 '+fixed(t,1)+(t===1?' 光秒。':' 光秒。'):w===0?'只剩 x = 0 这一个点。':'截线已越过顶点，可确定的区间为空。');
+  attr('inside','data-match',w>=0);
+}
+function energy(){
+  // Exact spatially homogeneous solution U(t,x)=t of the free wave equation.
+  const r=4-val('tau'),rho=r/4,px=r*21.5;
+  path('diameter','M'+(104-px)+' '+(105+px)+'H'+(104+px));
+  attr('ball','r',px);path('radius','M314 148H'+(314+px));
+  put('radiusLabel','R = '+fixed(r));put('er',fixed(r));
+  put('energyRatio',Number((rho**3*100).toPrecision(4))+'%');
+  put('energyRate',fixed(-.75*rho**2,5)+' s⁻¹');
+}
+function nullGrid(){
+  const u=val('u'),v=val('v'),ct=(u+v)/2,x=(v-u)/2;
+  path('uLine',clipped(1,u*S));path('vLine',clipped(-1,v*S));
+  point('eventUV',X+S*x,Y-S*ct);path('drop',line(S*x,0,S*x,S*ct)+'H'+X);
+  put('nct',fixed(ct));put('nx',fixed(x));put('ns',fixed(-u*v));
+}
+const render={cone,boost,slice,diamond,energy,null:nullGrid};
+const presets=Array.from(document.querySelectorAll('[data-set]')).map(b=>[b,new URLSearchParams(b.dataset.set)]);
+function show(key){
+  for(const [id,s] of Object.entries(controls))if(s===key&&fmt[id]){
+    const v=fixed(val(id),fmt[id]);put(id+'Out',v);attr(id,'aria-valuetext',v);
+  }
+  render[key]();
+  for(const [b,p] of presets){
+    if(!b.classList.contains('reset')&&controls[p.keys().next().value]===key)
+      b.setAttribute('aria-pressed',String(Array.from(p).every(([id,v])=>val(id)===Number(v))));
+  }
+}
+let active=null, frame=null, pausedAt=null;
+const players={
+  evolve:['time',6000,u=>Math.round(60*u)/10],
+  shrink:['tau',5000,u=>Math.round(80*u)/20],
+  right:['v',5000,u=>Math.round(60*u-30)/10],
+  left:['u',5000,u=>Math.round(60*u-30)/10]
+};
+const titles=Object.fromEntries(Object.keys(players).map(k=>[k,$(k).textContent]));
+function stop(pause=false){
+  if(frame!==null)cancelAnimationFrame(frame);
+  if(pausedAt){put(pausedAt.button,titles[pausedAt.button]);pausedAt=null}
+  if(active)put(active,pause?'继续播放':titles[active]);
+  frame=active=null;
+}
+function update(key){
+  stop();current=key;show(key);sync();
+}
+for(const [button,[id,duration,fn]] of Object.entries(players)){
+  let progress=0;
+  $(button).onclick=()=>{
+    if(active===button){stop(true);pausedAt={button,progress};return}
+    progress=pausedAt?.button===button?pausedAt.progress:0;
+    stop();
+    active=button;current=controls[id];put(button,'暂停');
+    const now=performance.now(),start=now-progress*duration;
+    function tick(now){
+      const u=Math.max(0,Math.min(1,(now-start)/duration)),v=fn(u);
+      progress=u;
+      if(v!==val(id)||!u){$(id).value=String(v);show(controls[id]);sync()}
+      if(u<1)frame=requestAnimationFrame(tick);else stop();
+    }
+    tick(now);
+  };
+}
+for(const [id,s] of Object.entries(controls))$(id).addEventListener('input',()=>update(s));
+for(const [b,p] of presets)b.onclick=()=>{
+  for(const [k,v] of p)$(k).value=v;
+  update(controls[p.keys().next().value]);
+};
+for(const k of Object.keys(sections))show(k);
+sync();
+</script>
+</body></html>
