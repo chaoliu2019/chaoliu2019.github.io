@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f48">
+<title>Quantum Mechanics, Lecture 4 · Interactive labs</title>
+<style>
+:root{--ink:#102f48;--muted:#476274;--teal:#006c61;--line:#cbdddc;--soft:#e8f5f1;--blue:#548cc8;--orange:#d48b44;--paper:#f5f8f7;--serif:"Iowan Old Style",Georgia,"Songti SC",serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);font-weight:620;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}button,input,a{cursor:pointer;touch-action:manipulation}button,input{font:inherit}a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #c55d28;outline-offset:4px}
+header{position:sticky;z-index:10;top:0;background:var(--ink)}main,nav{width:min(92%,1096px);margin:auto}
+nav,footer,.row,.actions,.navlinks,.titlebar,.ticks,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav{min-height:58px}nav a{color:#b2f0df;font-size:15px}#language{border:1px solid #7797aa;color:white;border-radius:24px;padding:3px 16px;white-space:nowrap}
+h1,h2,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.24;text-wrap:balance}h1{font-size:clamp(28px,3.2vw,42px);margin:26px 0 13px}h2{font-size:clamp(22px,2.35vw,30px)}
+.navlinks{justify-content:flex-start;gap:8px 28px;flex-wrap:wrap;margin-bottom:24px}.navlinks span{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);padding-right:6px}
+section{scroll-margin-top:73px;background:white;border-radius:13px;border:1px solid var(--line);margin-bottom:22px;padding:21px 26px}
+.titlebar{font-weight:640;color:var(--muted);font-size:14px;margin-bottom:6px}.titlebar a{white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px;margin:19px 0 17px;align-items:center}
+figure,.pairfig{border-radius:10px;overflow:hidden;background:#f4f8fb;border:1px solid #dbe6ec}
+svg{display:block;width:100%;max-height:355px;margin:auto;color:#163650;padding:8px}svg text{font-family:inherit}.halo{paint-order:stroke;stroke:#f4f8fb;stroke-width:2.5px;stroke-linejoin:round}
+figcaption,.formula{padding:12px 8px;background:var(--soft);display:flex;align-items:center;justify-content:space-evenly;gap:2px 13px;flex-wrap:wrap;font:20px/1.45 Georgia,"Times New Roman",serif;text-align:center}
+.formula{border-radius:8px;margin-top:13px}figcaption span,.formula span{white-space:nowrap}sup{line-height:0;font-size:.75em}
+label{font-weight:630}.slider+.slider{margin-top:12px}.ticks{font-size:13px;color:var(--muted)}.ticks span:last-child{text-align:right}.ticks .edge{max-width:46%}
+output{white-space:nowrap;font-weight:650;color:#a5421f;letter-spacing:.01em}input{margin:0;display:block;accent-color:var(--teal);height:34px;width:100%}
+.readings{margin:13px 0 15px}.reading{border-top:1px solid var(--line);padding:9px 0}.reading output{font-size:20px}
+.actions{justify-content:flex-start;gap:7px;flex-wrap:wrap}button{background:white;color:var(--teal);border:1px solid #80a9a3;border-radius:7px;padding:8px 12px;min-height:39px;font-size:14px;font-weight:620;line-height:1.35}
+button:hover,button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.reset{border-color:var(--line);color:var(--muted)}
+
+.legend{justify-content:center;font-size:14px;gap:24px;padding-top:8px}.swatch{display:inline-block;vertical-align:middle;width:21px;margin-right:6px;border-top:3px solid var(--blue)}.alt .swatch{border-color:var(--orange)}.dash .swatch{border-top:2px dashed #667986}
+p{line-height:1.76}.fine{font-size:14px;color:var(--muted);margin-top:7px}.caption{font-size:14px;line-height:1.6;color:var(--muted)}
+
+:root{--blue:#216496;--orange:#b74d1d}
+figure{align-self:center}
+svg{color:var(--ink);padding:0 5px}
+svg text{fill:currentColor;font-size:15px;font-variant-numeric:tabular-nums}
+svg .orange{fill:var(--orange)}svg .blue{fill:var(--blue)}svg .green{fill:var(--teal)}
+figcaption{font-size:18px;padding:11px 7px}
+figcaption sub{line-height:0;font-size:.75em}
+.axis{stroke:#869fac;stroke-width:1.2;fill:none}.gridline{stroke:#d4e1e8;stroke-width:1;fill:none}
+.line{stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.legend{gap:8px 21px;flex-wrap:wrap;padding:10px 8px 0}.legend .dash .swatch{border-color:#667986}
+.actions+.actions{margin-top:9px}.actions+.slider,.actions+input+.slider{margin-top:16px}.slider+.actions{margin-top:10px}
+.play{color:white;background:var(--teal)}.play:hover{background:var(--ink)}
+.status{font-size:15px;padding:9px 12px;background:var(--soft);border-left:3px solid var(--teal);margin-bottom:12px}
+.status[data-match=false]{background:#fff1e7;border-color:var(--orange)}
+footer{font-size:15px;padding:0 0 35px}
+@media(max-width:890px){.grid{gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}section{padding:17px}.titlebar{font-size:13px}.navlinks{gap:8px 18px}body{font-size:15px}button{padding:8px 10px}figcaption,.reading output{font-size:18px}}
+@media(max-width:720px){main,nav{width:94%}.grid{grid-template-columns:minmax(0,1fr);gap:16px;margin:15px 0}.titlebar{margin-bottom:8px}.navlinks{gap:5px 17px;margin-bottom:16px}.navlinks a{font-size:14px}figure{width:min(100%,530px);margin:auto}section{padding:14px}svg{max-height:290px}button{min-height:42px}.actions{gap:6px}.readings{margin:11px 0}.ticks{font-size:12px}#language{padding:3px 10px}nav a{font-size:14px}.titlebar,footer{font-size:13px}h1{margin-top:20px}.reading{padding:6px 0}}
+@media(max-width:450px){.navlinks span{font-size:12px}.navlinks{gap:6px 13px}.titlebar,footer{font-size:12px}.row label{font-size:14px}.reading output{font-size:17px}figcaption{font-size:16px}section{padding:12px}.slider+.slider{margin-top:6px}.legend{font-size:13px;gap:5px 12px}.status{font-size:14px}}
+@media(max-width:370px){body{font-size:14px}.navlinks a,nav a{font-size:13px}.navlinks span{padding-right:3px}section{padding:10px}.reading output{font-size:16px}.actions button{padding:7px 8px}.navlinks{display:grid;justify-items:start}.titlebar{font-size:11px}.legend{font-size:12px}}
+.intro{color:var(--muted);margin-bottom:14px;max-width:85ch}
+.titlebar a:first-child{color:var(--muted)}.mathlinks{display:flex;align-items:center;gap:8px 19px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:14px}
+.reading small{display:block;font-size:13px;color:var(--muted)}.reading output{text-align:right}
+.legend{line-height:1.45}.swatch.green{border-color:var(--teal)}.alt .swatch.dotted{border-top-style:dashed}
+svg{padding:0;max-height:365px}svg text{font-size:17px}.axis{stroke:#6e8899}.halo{stroke-width:4px}
+svg .wall{stroke:#236796;stroke-width:2}.plane{fill:#d7eceb}
+svg .mark{stroke:#fff;stroke-width:2.5;fill:var(--orange)}svg .dark{fill:var(--ink)}
+svg.picker{cursor:crosshair;touch-action:pan-y}
+.status:last-child{margin-bottom:0}.reading.row{flex-wrap:wrap;gap:3px 12px}.reading output{margin-left:auto}
+.pair{white-space:nowrap}.pair output{font-size:18px}.pair small{text-align:right}
+@media(max-width:720px){svg{max-height:320px}.mathlinks{font-size:13px}.intro{font-size:14px}}
+@media(max-width:430px){.reading .pair output{font-size:16px}.actions button{font-size:13px}nav a{font-size:13px}h1{font-size:25px}.mathlinks{gap:7px 13px}.row label{max-width:79%}svg text{font-size:19px}}
+
+svg .tick{font-size:15px;fill:var(--muted)}svg .value{font-size:18px;font-weight:650}
+svg .trace{stroke:var(--teal);fill:none;stroke-width:3;stroke-linecap:round}
+figcaption{font-size:18px}.swap{font-size:16px;padding:9px 0 0;color:var(--muted)}
+.note{font-size:14px;color:var(--muted);padding:7px 0 0}
+.reading .blue{color:var(--blue)}.reading .orange{color:var(--orange)}.readings strong{font-family:var(--serif)}
+@media(max-width:380px){.reading .row{align-items:baseline}.row label{max-width:77%}figcaption{font-size:16px}}
+</style>
+</head>
+<body>
+<header><nav><a id="back" href="4en.html#line=108">← Quantum Mechanics · Lecture 4</a><a id="language" href="4zh-lab.html" lang="zh-Hans">中文版</a></nav></header>
+<main>
+<h1>From Classical Particle Trajectories to the Wave Function</h1>
+<p class="intro">Start with two wave packets of equal initial density. Before moving a slider, predict how the plot will change. The formula links below each experiment lead back to the derivation.</p>
+<div class="navlinks"><a href="#packets"><span>4.2.3</span>Wave packets</a>
+<a href="#winding"><span>4.5.3</span>Phase winding</a>
+<a href="#basis"><span>4.6.5</span>Basis change</a>
+<a href="#area"><span>4.7.2</span>Interval probability</a>
+<a href="#state"><span>4.12.5</span>State tomography</a>
+<a href="#flow"><span>4.16</span>Probability current</a></div>
+<section id="packets">
+<div class="titlebar"><a href="4en.html#line=99">Lab 01　·　§ 4.2.3</a><a href="4en.html#line=108">Open in lecture →</a></div>
+<h2>Same position probabilities, different futures</h2>
+<div class="grid">
+<figure>
+<div class="legend"><span><i class="swatch"></i>⟨p⟩ = +1</span><span class="alt"><i class="swatch"></i>⟨p⟩ = −1</span><span class="dash"><i class="swatch"></i>t = 0</span></div>
+<svg viewBox="0 0 444 280" role="img" aria-label="Two initially identical Gaussian densities spread and move apart">
+<path class="gridline" d="M48 241V30M84.8 241V30M121.6 241V30M158.4 241V30M195.2 241V30M232 241V30M268.8 241V30M305.6 241V30M342.4 241V30M379.2 241V30M416 241V30M48 192H416M48 148H416M48 104H416M48 60H416"/><path class="axis" d="M48 236H416 M232 30V236"/><text x="48" y="260" class="tick" text-anchor="middle">-10</text><text x="84.8" y="260" class="tick" text-anchor="middle">-8</text><text x="121.6" y="260" class="tick" text-anchor="middle">-6</text><text x="158.4" y="260" class="tick" text-anchor="middle">-4</text><text x="195.2" y="260" class="tick" text-anchor="middle">-2</text><text x="232" y="260" class="tick" text-anchor="middle">0</text><text x="268.8" y="260" class="tick" text-anchor="middle">2</text><text x="305.6" y="260" class="tick" text-anchor="middle">4</text><text x="342.4" y="260" class="tick" text-anchor="middle">6</text><text x="379.2" y="260" class="tick" text-anchor="middle">8</text><text x="416" y="260" class="tick" text-anchor="middle">10</text><text x="40" y="197" class="tick" text-anchor="end">0.1</text><text x="40" y="153" class="tick" text-anchor="end">0.2</text><text x="40" y="109" class="tick" text-anchor="end">0.3</text><text x="40" y="65" class="tick" text-anchor="end">0.4</text><text x="433" y="241" class="tick" text-anchor="middle">x</text><text x="48" y="21" class="tick" text-anchor="start">ρ(x)</text>
+<path id="plusPacket" class="line" stroke="var(--blue)"/>
+<path id="minusPacket" class="line" stroke="var(--orange)"/>
+<path class="line" stroke-dasharray="5 6" stroke="#677984" d="M48 236L48.767 236L49.533 236L50.3 236L51.067 236L51.833 236L52.6 236L53.367 236L54.133 236L54.9 236L55.667 236L56.433 236L57.2 236L57.967 236L58.733 236L59.5 236L60.267 236L61.033 236L61.8 236L62.567 236L63.333 236L64.1 236L64.867 236L65.633 236L66.4 236L67.167 236L67.933 236L68.7 236L69.467 236L70.233 236L71 236L71.767 236L72.533 236L73.3 236L74.067 236L74.833 236L75.6 236L76.367 236L77.133 236L77.9 236L78.667 236L79.433 236L80.2 236L80.967 236L81.733 236L82.5 236L83.267 236L84.033 236L84.8 236L85.567 236L86.333 236L87.1 236L87.867 236L88.633 236L89.4 236L90.167 236L90.933 236L91.7 236L92.467 236L93.233 236L94 236L94.767 236L95.533 236L96.3 236L97.067 236L97.833 236L98.6 236L99.367 236L100.133 236L100.9 236L101.667 236L102.433 236L103.2 236L103.967 236L104.733 236L105.5 236L106.267 236L107.033 236L107.8 236L108.567 236L109.333 236L110.1 236L110.867 236L111.633 236L112.4 236L113.167 236L113.933 236L114.7 236L115.467 236L116.233 236L117 236L117.767 236L118.533 236L119.3 236L120.067 236L120.833 236L121.6 236L122.367 236L123.133 236L123.9 236L124.667 236L125.433 236L126.2 236L126.967 236L127.733 236L128.5 236L129.267 236L130.033 236L130.8 236L131.567 236L132.333 236L133.1 236L133.867 236L134.633 236L135.4 236L136.167 236L136.933 236L137.7 236L138.467 236L139.233 235.999L140 235.999L140.767 235.999L141.533 235.999L142.3 235.999L143.067 235.999L143.833 235.998L144.6 235.998L145.367 235.997L146.133 235.997L146.9 235.996L147.667 235.995L148.433 235.994L149.2 235.993L149.967 235.992L150.733 235.99L151.5 235.988L152.267 235.985L153.033 235.982L153.8 235.979L154.567 235.975L155.333 235.97L156.1 235.965L156.867 235.958L157.633 235.95L158.4 235.941L159.167 235.93L159.933 235.918L160.7 235.904L161.467 235.887L162.233 235.867L163 235.845L163.767 235.819L164.533 235.789L165.3 235.754L166.067 235.714L166.833 235.668L167.6 235.616L168.367 235.556L169.133 235.488L169.9 235.41L170.667 235.321L171.433 235.221L172.2 235.107L172.967 234.979L173.733 234.834L174.5 234.67L175.267 234.487L176.033 234.281L176.8 234.05L177.567 233.792L178.333 233.505L179.1 233.185L179.867 232.829L180.633 232.435L181.4 231.999L182.167 231.517L182.933 230.986L183.7 230.401L184.467 229.76L185.233 229.057L186 228.288L186.767 227.448L187.533 226.534L188.3 225.54L189.067 224.462L189.833 223.295L190.6 222.035L191.367 220.675L192.133 219.213L192.9 217.643L193.667 215.961L194.433 214.162L195.2 212.244L195.967 210.202L196.733 208.033L197.5 205.734L198.267 203.303L199.033 200.738L199.8 198.038L200.567 195.202L201.333 192.23L202.1 189.123L202.867 185.883L203.633 182.511L204.4 179.012L205.167 175.39L205.933 171.648L206.7 167.795L207.467 163.836L208.233 159.779L209 155.634L209.767 151.411L210.533 147.121L211.3 142.774L212.067 138.385L212.833 133.966L213.6 129.533L214.367 125.099L215.133 120.682L215.9 116.296L216.667 111.959L217.433 107.688L218.2 103.5L218.967 99.412L219.733 95.443L220.5 91.609L221.267 87.928L222.033 84.417L222.8 81.091L223.567 77.967L224.333 75.06L225.1 72.384L225.867 69.951L226.633 67.775L227.4 65.866L228.167 64.234L228.933 62.887L229.7 61.831L230.467 61.074L231.233 60.618L232 60.465L232.767 60.618L233.533 61.074L234.3 61.831L235.067 62.887L235.833 64.234L236.6 65.866L237.367 67.775L238.133 69.951L238.9 72.384L239.667 75.06L240.433 77.967L241.2 81.091L241.967 84.417L242.733 87.928L243.5 91.609L244.267 95.443L245.033 99.412L245.8 103.5L246.567 107.688L247.333 111.959L248.1 116.296L248.867 120.682L249.633 125.099L250.4 129.533L251.167 133.966L251.933 138.385L252.7 142.774L253.467 147.121L254.233 151.411L255 155.634L255.767 159.779L256.533 163.836L257.3 167.795L258.067 171.648L258.833 175.39L259.6 179.012L260.367 182.511L261.133 185.883L261.9 189.123L262.667 192.23L263.433 195.202L264.2 198.038L264.967 200.738L265.733 203.303L266.5 205.734L267.267 208.033L268.033 210.202L268.8 212.244L269.567 214.162L270.333 215.961L271.1 217.643L271.867 219.213L272.633 220.675L273.4 222.035L274.167 223.295L274.933 224.462L275.7 225.54L276.467 226.534L277.233 227.448L278 228.288L278.767 229.057L279.533 229.76L280.3 230.401L281.067 230.986L281.833 231.517L282.6 231.999L283.367 232.435L284.133 232.829L284.9 233.185L285.667 233.505L286.433 233.792L287.2 234.05L287.967 234.281L288.733 234.487L289.5 234.67L290.267 234.834L291.033 234.979L291.8 235.107L292.567 235.221L293.333 235.321L294.1 235.41L294.867 235.488L295.633 235.556L296.4 235.616L297.167 235.668L297.933 235.714L298.7 235.754L299.467 235.789L300.233 235.819L301 235.845L301.767 235.867L302.533 235.887L303.3 235.904L304.067 235.918L304.833 235.93L305.6 235.941L306.367 235.95L307.133 235.958L307.9 235.965L308.667 235.97L309.433 235.975L310.2 235.979L310.967 235.982L311.733 235.985L312.5 235.988L313.267 235.99L314.033 235.992L314.8 235.993L315.567 235.994L316.333 235.995L317.1 235.996L317.867 235.997L318.633 235.997L319.4 235.998L320.167 235.998L320.933 235.999L321.7 235.999L322.467 235.999L323.233 235.999L324 235.999L324.767 235.999L325.533 236L326.3 236L327.067 236L327.833 236L328.6 236L329.367 236L330.133 236L330.9 236L331.667 236L332.433 236L333.2 236L333.967 236L334.733 236L335.5 236L336.267 236L337.033 236L337.8 236L338.567 236L339.333 236L340.1 236L340.867 236L341.633 236L342.4 236L343.167 236L343.933 236L344.7 236L345.467 236L346.233 236L347 236L347.767 236L348.533 236L349.3 236L350.067 236L350.833 236L351.6 236L352.367 236L353.133 236L353.9 236L354.667 236L355.433 236L356.2 236L356.967 236L357.733 236L358.5 236L359.267 236L360.033 236L360.8 236L361.567 236L362.333 236L363.1 236L363.867 236L364.633 236L365.4 236L366.167 236L366.933 236L367.7 236L368.467 236L369.233 236L370 236L370.767 236L371.533 236L372.3 236L373.067 236L373.833 236L374.6 236L375.367 236L376.133 236L376.9 236L377.667 236L378.433 236L379.2 236L379.967 236L380.733 236L381.5 236L382.267 236L383.033 236L383.8 236L384.567 236L385.333 236L386.1 236L386.867 236L387.633 236L388.4 236L389.167 236L389.933 236L390.7 236L391.467 236L392.233 236L393 236L393.767 236L394.533 236L395.3 236L396.067 236L396.833 236L397.6 236L398.367 236L399.133 236L399.9 236L400.667 236L401.433 236L402.2 236L402.967 236L403.733 236L404.5 236L405.267 236L406.033 236L406.8 236L407.567 236L408.333 236L409.1 236L409.867 236L410.633 236L411.4 236L412.167 236L412.933 236L413.7 236L414.467 236L415.233 236L416 236" style="stroke-width:1.6"/>
+<circle id="bluePeak" r="5" fill="var(--blue)"/>
+<circle id="orangePeak" r="5" fill="var(--orange)"/>
+</svg>
+<figcaption><span>σ<sub>t</sub> = √(1 + t²/4)</span><span>⟨x⟩<sub>±</sub> = ±t</span></figcaption>
+</figure>
+<div>
+<div class="slider"><div class="row"><label for="time">Elapsed time t</label><output id="timeOut" for="time"></output></div><input id="time" type="range" min="0" max="4" step="0.1" value="2"><div class="ticks" aria-hidden="true"><span>0</span><span>4</span></div></div>
+<div class="actions"><button class="play" id="evolve">Play evolution</button><button data-set="time=0">t = 0</button><button data-set="time=2" class="reset">Reset</button></div>
+<div class="readings">
+<div class="reading row"><span class="blue">Center of the blue wave packet</span><output id="blueX" for="time"></output></div>
+<div class="reading row"><span class="orange">Center of the orange wave packet</span><output id="orangeX" for="time"></output></div>
+<div class="reading row"><span>Common standard deviation σ<sub>t</sub></span><output id="sigma" for="time"></output></div>
+</div>
+<p>In dimensionless units with ℏ = m = σ = 1, the mean velocities are +1 and −1. Set the time to zero. The two densities coincide exactly. Vary the time and the packets move in opposite directions. The dashed curve marks their common initial density.</p>
+</div></div>
+<div class="mathlinks"><span>Lecture formulas</span><a href="4en.html#line=103">σₜ ↗</a><a href="4en.html#line=105">ρ₊ ↗</a><a href="4en.html#line=106">ρ₋ ↗</a></div>
+</section>
+<section id="winding">
+<div class="titlebar"><a href="4en.html#line=302">Lab 02　·　§ 4.5.3</a><a href="4en.html#line=315">Open in lecture →</a></div>
+<h2>How many turns of phase in one circuit?</h2>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 444 280" role="img" aria-label="A circular path around the origin and the corresponding unit phasor in the complex plane">
+<text x="115" y="24" text-anchor="middle">Spatial path</text>
+<text x="329" y="24" text-anchor="middle">Complex phase</text>
+<path d="M20 132H210 M115 38V226 M237 132H421 M329 40V224" class="axis"/>
+<g stroke-width="15" fill="none"><path id="arc0" d="M193 132A78 78 0 0 0 192.94 128.951"/><path id="arc1" d="M192.952 129.278A78 78 0 0 0 192.787 126.233"/><path id="arc2" d="M192.81 126.559A78 78 0 0 0 192.538 123.522"/><path id="arc3" d="M192.573 123.847A78 78 0 0 0 192.195 120.821"/><path id="arc4" d="M192.241 121.144A78 78 0 0 0 191.758 118.134"/><path id="arc5" d="M191.815 118.455A78 78 0 0 0 191.227 115.463"/><path id="arc6" d="M191.296 115.783A78 78 0 0 0 190.603 112.813"/><path id="arc7" d="M190.683 113.13A78 78 0 0 0 189.888 110.186"/><path id="arc8" d="M189.978 110.5A78 78 0 0 0 189.081 107.586"/><path id="arc9" d="M189.182 107.897A78 78 0 0 0 188.184 105.016"/><path id="arc10" d="M188.296 105.322A78 78 0 0 0 187.197 102.478"/><path id="arc11" d="M187.32 102.781A78 78 0 0 0 186.123 99.976"/><path id="arc12" d="M186.257 100.275A78 78 0 0 0 184.962 97.514"/><path id="arc13" d="M185.106 97.807A78 78 0 0 0 183.716 95.093"/><path id="arc14" d="M183.87 95.381A78 78 0 0 0 182.386 92.717"/><path id="arc15" d="M182.55 93A78 78 0 0 0 180.974 90.39"/><path id="arc16" d="M181.148 90.666A78 78 0 0 0 179.482 88.112"/><path id="arc17" d="M179.665 88.383A78 78 0 0 0 177.911 85.889"/><path id="arc18" d="M178.103 86.153A78 78 0 0 0 176.263 83.721"/><path id="arc19" d="M176.465 83.978A78 78 0 0 0 174.541 81.613"/><path id="arc20" d="M174.751 81.863A78 78 0 0 0 172.746 79.565"/><path id="arc21" d="M172.965 79.808A78 78 0 0 0 170.881 77.582"/><path id="arc22" d="M171.109 77.817A78 78 0 0 0 168.948 75.665"/><path id="arc23" d="M169.183 75.891A78 78 0 0 0 166.949 73.817"/><path id="arc24" d="M167.192 74.035A78 78 0 0 0 164.887 72.039"/><path id="arc25" d="M165.137 72.249A78 78 0 0 0 162.764 70.335"/><path id="arc26" d="M163.022 70.535A78 78 0 0 0 160.583 68.705"/><path id="arc27" d="M160.847 68.897A78 78 0 0 0 158.346 67.153"/><path id="arc28" d="M158.617 67.335A78 78 0 0 0 156.056 65.68"/><path id="arc29" d="M156.334 65.852A78 78 0 0 0 153.717 64.287"/><path id="arc30" d="M154 64.45A78 78 0 0 0 151.33 62.977"/><path id="arc31" d="M151.619 63.13A78 78 0 0 0 148.899 61.751"/><path id="arc32" d="M149.193 61.894A78 78 0 0 0 146.427 60.611"/><path id="arc33" d="M146.725 60.743A78 78 0 0 0 143.916 59.558"/><path id="arc34" d="M144.219 59.68A78 78 0 0 0 141.37 58.593"/><path id="arc35" d="M141.678 58.704A78 78 0 0 0 138.792 57.717"/><path id="arc36" d="M139.103 57.818A78 78 0 0 0 136.185 56.932"/><path id="arc37" d="M136.5 57.022A78 78 0 0 0 133.553 56.239"/><path id="arc38" d="M133.87 56.317A78 78 0 0 0 130.897 55.637"/><path id="arc39" d="M131.217 55.704A78 78 0 0 0 128.223 55.129"/><path id="arc40" d="M128.545 55.185A78 78 0 0 0 125.532 54.714"/><path id="arc41" d="M125.856 54.759A78 78 0 0 0 122.828 54.394"/><path id="arc42" d="M123.153 54.427A78 78 0 0 0 120.115 54.168"/><path id="arc43" d="M120.441 54.19A78 78 0 0 0 117.396 54.037"/><path id="arc44" d="M117.722 54.048A78 78 0 0 0 114.673 54.001"/><path id="arc45" d="M115 54A78 78 0 0 0 111.951 54.06"/><path id="arc46" d="M112.278 54.048A78 78 0 0 0 109.233 54.213"/><path id="arc47" d="M109.559 54.19A78 78 0 0 0 106.522 54.462"/><path id="arc48" d="M106.847 54.427A78 78 0 0 0 103.821 54.805"/><path id="arc49" d="M104.144 54.759A78 78 0 0 0 101.134 55.242"/><path id="arc50" d="M101.455 55.185A78 78 0 0 0 98.463 55.773"/><path id="arc51" d="M98.783 55.704A78 78 0 0 0 95.813 56.397"/><path id="arc52" d="M96.13 56.317A78 78 0 0 0 93.186 57.112"/><path id="arc53" d="M93.5 57.022A78 78 0 0 0 90.586 57.919"/><path id="arc54" d="M90.897 57.818A78 78 0 0 0 88.016 58.816"/><path id="arc55" d="M88.322 58.704A78 78 0 0 0 85.478 59.803"/><path id="arc56" d="M85.781 59.68A78 78 0 0 0 82.976 60.877"/><path id="arc57" d="M83.275 60.743A78 78 0 0 0 80.514 62.038"/><path id="arc58" d="M80.807 61.894A78 78 0 0 0 78.093 63.284"/><path id="arc59" d="M78.381 63.13A78 78 0 0 0 75.717 64.614"/><path id="arc60" d="M76 64.45A78 78 0 0 0 73.39 66.026"/><path id="arc61" d="M73.666 65.852A78 78 0 0 0 71.112 67.518"/><path id="arc62" d="M71.383 67.335A78 78 0 0 0 68.889 69.089"/><path id="arc63" d="M69.153 68.897A78 78 0 0 0 66.721 70.737"/><path id="arc64" d="M66.978 70.535A78 78 0 0 0 64.613 72.459"/><path id="arc65" d="M64.863 72.249A78 78 0 0 0 62.565 74.254"/><path id="arc66" d="M62.808 74.035A78 78 0 0 0 60.582 76.119"/><path id="arc67" d="M60.817 75.891A78 78 0 0 0 58.665 78.052"/><path id="arc68" d="M58.891 77.817A78 78 0 0 0 56.817 80.051"/><path id="arc69" d="M57.035 79.808A78 78 0 0 0 55.039 82.113"/><path id="arc70" d="M55.249 81.863A78 78 0 0 0 53.335 84.236"/><path id="arc71" d="M53.535 83.978A78 78 0 0 0 51.705 86.417"/><path id="arc72" d="M51.897 86.153A78 78 0 0 0 50.153 88.654"/><path id="arc73" d="M50.335 88.383A78 78 0 0 0 48.68 90.944"/><path id="arc74" d="M48.852 90.666A78 78 0 0 0 47.287 93.283"/><path id="arc75" d="M47.45 93A78 78 0 0 0 45.977 95.67"/><path id="arc76" d="M46.13 95.381A78 78 0 0 0 44.751 98.101"/><path id="arc77" d="M44.894 97.807A78 78 0 0 0 43.611 100.573"/><path id="arc78" d="M43.743 100.275A78 78 0 0 0 42.558 103.084"/><path id="arc79" d="M42.68 102.781A78 78 0 0 0 41.593 105.63"/><path id="arc80" d="M41.704 105.322A78 78 0 0 0 40.717 108.208"/><path id="arc81" d="M40.818 107.897A78 78 0 0 0 39.932 110.815"/><path id="arc82" d="M40.022 110.5A78 78 0 0 0 39.239 113.447"/><path id="arc83" d="M39.317 113.13A78 78 0 0 0 38.637 116.103"/><path id="arc84" d="M38.704 115.783A78 78 0 0 0 38.129 118.777"/><path id="arc85" d="M38.185 118.455A78 78 0 0 0 37.714 121.468"/><path id="arc86" d="M37.759 121.144A78 78 0 0 0 37.394 124.172"/><path id="arc87" d="M37.427 123.847A78 78 0 0 0 37.168 126.885"/><path id="arc88" d="M37.19 126.559A78 78 0 0 0 37.037 129.604"/><path id="arc89" d="M37.048 129.278A78 78 0 0 0 37.001 132.327"/><path id="arc90" d="M37 132A78 78 0 0 0 37.06 135.049"/><path id="arc91" d="M37.048 134.722A78 78 0 0 0 37.213 137.767"/><path id="arc92" d="M37.19 137.441A78 78 0 0 0 37.462 140.478"/><path id="arc93" d="M37.427 140.153A78 78 0 0 0 37.805 143.179"/><path id="arc94" d="M37.759 142.856A78 78 0 0 0 38.242 145.866"/><path id="arc95" d="M38.185 145.545A78 78 0 0 0 38.773 148.537"/><path id="arc96" d="M38.704 148.217A78 78 0 0 0 39.397 151.187"/><path id="arc97" d="M39.317 150.87A78 78 0 0 0 40.112 153.814"/><path id="arc98" d="M40.022 153.5A78 78 0 0 0 40.919 156.414"/><path id="arc99" d="M40.818 156.103A78 78 0 0 0 41.816 158.984"/><path id="arc100" d="M41.704 158.678A78 78 0 0 0 42.803 161.522"/><path id="arc101" d="M42.68 161.219A78 78 0 0 0 43.877 164.024"/><path id="arc102" d="M43.743 163.725A78 78 0 0 0 45.038 166.486"/><path id="arc103" d="M44.894 166.193A78 78 0 0 0 46.284 168.907"/><path id="arc104" d="M46.13 168.619A78 78 0 0 0 47.614 171.283"/><path id="arc105" d="M47.45 171A78 78 0 0 0 49.026 173.61"/><path id="arc106" d="M48.852 173.334A78 78 0 0 0 50.518 175.888"/><path id="arc107" d="M50.335 175.617A78 78 0 0 0 52.089 178.111"/><path id="arc108" d="M51.897 177.847A78 78 0 0 0 53.737 180.279"/><path id="arc109" d="M53.535 180.022A78 78 0 0 0 55.459 182.387"/><path id="arc110" d="M55.249 182.137A78 78 0 0 0 57.254 184.435"/><path id="arc111" d="M57.035 184.192A78 78 0 0 0 59.119 186.418"/><path id="arc112" d="M58.891 186.183A78 78 0 0 0 61.052 188.335"/><path id="arc113" d="M60.817 188.109A78 78 0 0 0 63.051 190.183"/><path id="arc114" d="M62.808 189.965A78 78 0 0 0 65.113 191.961"/><path id="arc115" d="M64.863 191.751A78 78 0 0 0 67.236 193.665"/><path id="arc116" d="M66.978 193.465A78 78 0 0 0 69.417 195.295"/><path id="arc117" d="M69.153 195.103A78 78 0 0 0 71.654 196.847"/><path id="arc118" d="M71.383 196.665A78 78 0 0 0 73.944 198.32"/><path id="arc119" d="M73.666 198.148A78 78 0 0 0 76.283 199.713"/><path id="arc120" d="M76 199.55A78 78 0 0 0 78.67 201.023"/><path id="arc121" d="M78.381 200.87A78 78 0 0 0 81.101 202.249"/><path id="arc122" d="M80.807 202.106A78 78 0 0 0 83.573 203.389"/><path id="arc123" d="M83.275 203.257A78 78 0 0 0 86.084 204.442"/><path id="arc124" d="M85.781 204.32A78 78 0 0 0 88.63 205.407"/><path id="arc125" d="M88.322 205.296A78 78 0 0 0 91.208 206.283"/><path id="arc126" d="M90.897 206.182A78 78 0 0 0 93.815 207.068"/><path id="arc127" d="M93.5 206.978A78 78 0 0 0 96.447 207.761"/><path id="arc128" d="M96.13 207.683A78 78 0 0 0 99.103 208.363"/><path id="arc129" d="M98.783 208.296A78 78 0 0 0 101.777 208.871"/><path id="arc130" d="M101.455 208.815A78 78 0 0 0 104.468 209.286"/><path id="arc131" d="M104.144 209.241A78 78 0 0 0 107.172 209.606"/><path id="arc132" d="M106.847 209.573A78 78 0 0 0 109.885 209.832"/><path id="arc133" d="M109.559 209.81A78 78 0 0 0 112.604 209.963"/><path id="arc134" d="M112.278 209.952A78 78 0 0 0 115.327 209.999"/><path id="arc135" d="M115 210A78 78 0 0 0 118.049 209.94"/><path id="arc136" d="M117.722 209.952A78 78 0 0 0 120.767 209.787"/><path id="arc137" d="M120.441 209.81A78 78 0 0 0 123.478 209.538"/><path id="arc138" d="M123.153 209.573A78 78 0 0 0 126.179 209.195"/><path id="arc139" d="M125.856 209.241A78 78 0 0 0 128.866 208.758"/><path id="arc140" d="M128.545 208.815A78 78 0 0 0 131.537 208.227"/><path id="arc141" d="M131.217 208.296A78 78 0 0 0 134.187 207.603"/><path id="arc142" d="M133.87 207.683A78 78 0 0 0 136.814 206.888"/><path id="arc143" d="M136.5 206.978A78 78 0 0 0 139.414 206.081"/><path id="arc144" d="M139.103 206.182A78 78 0 0 0 141.984 205.184"/><path id="arc145" d="M141.678 205.296A78 78 0 0 0 144.522 204.197"/><path id="arc146" d="M144.219 204.32A78 78 0 0 0 147.024 203.123"/><path id="arc147" d="M146.725 203.257A78 78 0 0 0 149.486 201.962"/><path id="arc148" d="M149.193 202.106A78 78 0 0 0 151.907 200.716"/><path id="arc149" d="M151.619 200.87A78 78 0 0 0 154.283 199.386"/><path id="arc150" d="M154 199.55A78 78 0 0 0 156.61 197.974"/><path id="arc151" d="M156.334 198.148A78 78 0 0 0 158.888 196.482"/><path id="arc152" d="M158.617 196.665A78 78 0 0 0 161.111 194.911"/><path id="arc153" d="M160.847 195.103A78 78 0 0 0 163.279 193.263"/><path id="arc154" d="M163.022 193.465A78 78 0 0 0 165.387 191.541"/><path id="arc155" d="M165.137 191.751A78 78 0 0 0 167.435 189.746"/><path id="arc156" d="M167.192 189.965A78 78 0 0 0 169.418 187.881"/><path id="arc157" d="M169.183 188.109A78 78 0 0 0 171.335 185.948"/><path id="arc158" d="M171.109 186.183A78 78 0 0 0 173.183 183.949"/><path id="arc159" d="M172.965 184.192A78 78 0 0 0 174.961 181.887"/><path id="arc160" d="M174.751 182.137A78 78 0 0 0 176.665 179.764"/><path id="arc161" d="M176.465 180.022A78 78 0 0 0 178.295 177.583"/><path id="arc162" d="M178.103 177.847A78 78 0 0 0 179.847 175.346"/><path id="arc163" d="M179.665 175.617A78 78 0 0 0 181.32 173.056"/><path id="arc164" d="M181.148 173.334A78 78 0 0 0 182.713 170.717"/><path id="arc165" d="M182.55 171A78 78 0 0 0 184.023 168.33"/><path id="arc166" d="M183.87 168.619A78 78 0 0 0 185.249 165.899"/><path id="arc167" d="M185.106 166.193A78 78 0 0 0 186.389 163.427"/><path id="arc168" d="M186.257 163.725A78 78 0 0 0 187.442 160.916"/><path id="arc169" d="M187.32 161.219A78 78 0 0 0 188.407 158.37"/><path id="arc170" d="M188.296 158.678A78 78 0 0 0 189.283 155.792"/><path id="arc171" d="M189.182 156.103A78 78 0 0 0 190.068 153.185"/><path id="arc172" d="M189.978 153.5A78 78 0 0 0 190.761 150.553"/><path id="arc173" d="M190.683 150.87A78 78 0 0 0 191.363 147.897"/><path id="arc174" d="M191.296 148.217A78 78 0 0 0 191.871 145.223"/><path id="arc175" d="M191.815 145.545A78 78 0 0 0 192.286 142.532"/><path id="arc176" d="M192.241 142.856A78 78 0 0 0 192.606 139.828"/><path id="arc177" d="M192.573 140.153A78 78 0 0 0 192.832 137.115"/><path id="arc178" d="M192.81 137.441A78 78 0 0 0 192.963 134.396"/><path id="arc179" d="M192.952 134.722A78 78 0 0 0 192.999 131.673"/></g>
+<path id="traced" class="trace"/>
+<path id="radius" class="line" stroke="var(--ink)"/>
+<circle cx="115" cy="132" stroke="var(--ink)" fill="#f4f8fb" r="4" stroke-width="2"/>
+<circle id="walker" r="7" stroke="#fff" stroke-width="2"/>
+<circle cx="329" cy="132" r="78" stroke="#99afbc" fill="none" stroke-width="1.5"/>
+<text x="422" y="123" class="tick" text-anchor="middle">1</text><text x="340" y="52" class="tick">i</text>
+<path id="phasor" class="line"/>
+<circle id="tip" r="6"/>
+<text id="thetaLabel" x="115" y="256" text-anchor="middle"></text>
+<text id="phaseLabel" x="329" y="256" text-anchor="middle"></text>
+</svg>
+<figcaption><span>ψ(r, θ) = f(r)e<sup>inθ</sup></span><span>∮ ∇S · dℓ = nh</span></figcaption>
+</figure>
+<div>
+<div class="slider"><div class="row"><label for="turns">Winding number n</label><output id="turnsOut" for="turns"></output></div><input id="turns" type="range" min="-4" max="4" step="1" value="2"><div class="ticks" aria-hidden="true"><span>-4</span><span>0</span><span>4</span></div></div>
+<div class="slider"><div class="row"><label for="angle">Angle θ along the path</label><output id="angleOut" for="angle"></output></div><input id="angle" type="range" min="0" max="360" step="1" value="270"><div class="ticks" aria-hidden="true"><span>0</span><span>360</span></div></div>
+<div class="actions"><button id="walk" class="play">Trace one loop</button><button data-set="turns=-2">n = −2</button><button class="reset" data-set="turns=2&amp;angle=270">Reset</button></div>
+<div class="readings">
+<div class="reading row"><span>Turns of phase so far</span><output id="cycles" for="turns angle"></output></div>
+<div class="reading row"><span>Full circulation / h</span><output id="circ" for="turns"></output></div>
+</div>
+<p>Color encodes phase. Move counterclockwise around the left circle and watch the pointer on the right. At n = 2 the pointer makes two turns. At −2 it makes two turns in reverse. An integer winding number brings the pointer back to its start, keeping the wave function single-valued.</p>
+</div></div>
+<div class="mathlinks"><span>Lecture formulas</span><a href="4en.html#line=304">ψ(r, θ) ↗</a><a href="4en.html#line=310">∇S ↗</a><a href="4en.html#line=314">∮ ∇S · dℓ ↗</a></div>
+</section>
+<section id="basis">
+<div class="titlebar"><a href="4en.html#line=453">Lab 03　·　§ 4.6.5</a><a href="4en.html#line=473">Open in lecture →</a></div>
+<h2>Does a basis change within the subspace change its probability?</h2>
+<div class="grid">
+<figure>
+<div class="legend"><span><i class="swatch"></i>Born rule</span><span class="alt"><i class="swatch"></i>Normalized fourth power</span></div>
+<svg viewBox="0 0 444 280" role="img" aria-label="Subspace probability under two rules as the basis changes">
+<path d="M58 46H406 M58 105H406 M58 164H406 M58 223H406 M232 28V223" class="gridline"/>
+<path d="M58 28V223H406" class="axis"/>
+<g text-anchor="end"><text x="48" y="52" class="tick">60%</text><text x="48" y="111" class="tick">50%</text><text x="48" y="170" class="tick">40%</text><text x="48" y="229" class="tick">30%</text></g>
+<text x="58" y="20" class="tick">P(𝒦)</text>
+<g text-anchor="middle"><text x="58" y="246" class="tick">0°</text><text x="145" y="246" class="tick">22.5°</text><text x="232" y="246" class="tick">45°</text><text x="319" y="246" class="tick">67.5°</text><text x="406" y="246" class="tick">90°</text><text x="232" y="269" class="tick">α</text></g>
+<path id="guide" class="axis" stroke-dasharray="4 5"/>
+<path class="line" d="M58 105H406" stroke="var(--blue)"/>
+<path class="line" id="quartic" stroke="var(--orange)"/>
+<circle id="bornHit" r="7" fill="var(--blue)"/><circle id="fourHit" r="4.7" fill="var(--orange)" stroke="#fff" stroke-width="1.2"/>
+</svg>
+<figcaption><span>|ψ⟩ = (∣1⟩ + ∣2⟩)/2 + |3⟩/√2</span></figcaption>
+</figure>
+<div>
+<div class="slider"><div class="row"><label for="rotation">Basis angle α</label><output id="rotationOut" for="rotation"></output></div><input id="rotation" type="range" min="0" max="90" step="1" value="45"><div class="ticks" aria-hidden="true"><span>0</span><span>90</span></div></div>
+<div class="actions"><button id="rotate" class="play">Sweep the basis</button><button data-set="rotation=0">Original basis</button><button data-set="rotation=45">Lecture basis</button></div>
+<div class="readings">
+<div class="reading row"><span>(c<sub>u</sub>, c<sub>v</sub>) <small>Two separate components</small></span><output id="components" for="rotation"></output></div>
+<div class="reading row"><span class="blue">Squared modulus<small>Original 50%</small></span><output id="bornP" for="rotation"></output></div>
+<div class="reading row"><span class="orange">Normalized fourth power<small>Original 1/3 ≈ 33.33%</small></span><output id="fourP" for="rotation"></output></div>
+</div>
+<p>Keep the subspace spanned by ∣1⟩ and ∣2⟩ fixed. Change only its orthonormal basis. The third component stays at 1/√2. Compare 0° with 45°. The fourth-power rule assigns different probabilities to the same event.</p>
+</div></div>
+<div class="formula"><span>c<sub>u</sub> = (cos α + sin α)/2</span><span>c<sub>v</sub> = (sin α − cos α)/2</span></div>
+<p class="note">At 0° the second basis vector differs from the original by a sign, which leaves its projector unchanged. At 45° the basis is precisely the lecture's u and v. The orange curve includes the third component's contribution of 1/4 in the denominator.</p>
+<div class="mathlinks"><span>Lecture formulas</span><a href="4en.html#line=456">|ψ⟩ ↗</a><a href="4en.html#line=463">1/3 ↗</a><a href="4en.html#line=470">1/2 ↗</a></div>
+</section>
+<section id="area">
+<div class="titlebar"><a href="4en.html#line=526">Lab 04　·　§ 4.7.2</a><a href="4en.html#line=538">Open in lecture →</a></div>
+<h2>Position probability is the area under the density</h2>
+<div class="grid">
+<figure>
+<svg viewBox="0 0 444 280" role="img" aria-label="Probability shaded under the standard normal density over a symmetric interval">
+<path class="gridline" d="M48 241V30M94 241V30M140 241V30M186 241V30M232 241V30M278 241V30M324 241V30M370 241V30M416 241V30M48 192H416M48 148H416M48 104H416M48 60H416"/><path class="axis" d="M48 236H416 M232 30V236"/><text x="48" y="260" class="tick" text-anchor="middle">-4</text><text x="94" y="260" class="tick" text-anchor="middle">-3</text><text x="140" y="260" class="tick" text-anchor="middle">-2</text><text x="186" y="260" class="tick" text-anchor="middle">-1</text><text x="232" y="260" class="tick" text-anchor="middle">0</text><text x="278" y="260" class="tick" text-anchor="middle">1</text><text x="324" y="260" class="tick" text-anchor="middle">2</text><text x="370" y="260" class="tick" text-anchor="middle">3</text><text x="416" y="260" class="tick" text-anchor="middle">4</text><text x="40" y="197" class="tick" text-anchor="end">0.1</text><text x="40" y="153" class="tick" text-anchor="end">0.2</text><text x="40" y="109" class="tick" text-anchor="end">0.3</text><text x="40" y="65" class="tick" text-anchor="end">0.4</text><text x="433" y="241" class="tick" text-anchor="middle">x</text><text x="48" y="21" class="tick" text-anchor="start">ρ(x)</text>
+<path id="fillArea" fill="#62c5ae" opacity=".58"/>
+<path class="line" d="M48 235.941L48.767 235.937L49.533 235.933L50.3 235.928L51.067 235.923L51.833 235.918L52.6 235.913L53.367 235.907L54.133 235.901L54.9 235.894L55.667 235.887L56.433 235.879L57.2 235.872L57.967 235.863L58.733 235.854L59.5 235.845L60.267 235.835L61.033 235.824L61.8 235.813L62.567 235.801L63.333 235.789L64.1 235.775L64.867 235.761L65.633 235.746L66.4 235.731L67.167 235.714L67.933 235.697L68.7 235.678L69.467 235.658L70.233 235.638L71 235.616L71.767 235.593L72.533 235.569L73.3 235.543L74.067 235.516L74.833 235.488L75.6 235.458L76.367 235.426L77.133 235.393L77.9 235.358L78.667 235.321L79.433 235.283L80.2 235.242L80.967 235.199L81.733 235.154L82.5 235.107L83.267 235.058L84.033 235.006L84.8 234.951L85.567 234.894L86.333 234.834L87.1 234.771L87.867 234.704L88.633 234.635L89.4 234.563L90.167 234.487L90.933 234.407L91.7 234.324L92.467 234.237L93.233 234.145L94 234.05L94.767 233.95L95.533 233.846L96.3 233.737L97.067 233.624L97.833 233.505L98.6 233.381L99.367 233.252L100.133 233.117L100.9 232.976L101.667 232.829L102.433 232.676L103.2 232.517L103.967 232.351L104.733 232.179L105.5 231.999L106.267 231.812L107.033 231.617L107.8 231.415L108.567 231.204L109.333 230.986L110.1 230.759L110.867 230.523L111.633 230.278L112.4 230.023L113.167 229.76L113.933 229.486L114.7 229.202L115.467 228.908L116.233 228.603L117 228.288L117.767 227.961L118.533 227.622L119.3 227.272L120.067 226.909L120.833 226.534L121.6 226.146L122.367 225.746L123.133 225.332L123.9 224.904L124.667 224.462L125.433 224.007L126.2 223.536L126.967 223.051L127.733 222.55L128.5 222.035L129.267 221.503L130.033 220.955L130.8 220.391L131.567 219.81L132.333 219.213L133.1 218.598L133.867 217.966L134.633 217.315L135.4 216.647L136.167 215.961L136.933 215.256L137.7 214.532L138.467 213.788L139.233 213.026L140 212.244L140.767 211.442L141.533 210.62L142.3 209.778L143.067 208.916L143.833 208.033L144.6 207.129L145.367 206.204L146.133 205.258L146.9 204.291L147.667 203.303L148.433 202.293L149.2 201.262L149.967 200.209L150.733 199.134L151.5 198.038L152.267 196.92L153.033 195.78L153.8 194.618L154.567 193.435L155.333 192.23L156.1 191.003L156.867 189.755L157.633 188.486L158.4 187.195L159.167 185.883L159.933 184.55L160.7 183.196L161.467 181.822L162.233 180.427L163 179.012L163.767 177.578L164.533 176.124L165.3 174.651L166.067 173.159L166.833 171.648L167.6 170.12L168.367 168.574L169.133 167.011L169.9 165.431L170.667 163.836L171.433 162.224L172.2 160.598L172.967 158.957L173.733 157.302L174.5 155.634L175.267 153.954L176.033 152.262L176.8 150.558L177.567 148.844L178.333 147.121L179.1 145.388L179.867 143.647L180.633 141.899L181.4 140.145L182.167 138.385L182.933 136.62L183.7 134.852L184.467 133.08L185.233 131.307L186 129.533L186.767 127.759L187.533 125.985L188.3 124.214L189.067 122.446L189.833 120.682L190.6 118.922L191.367 117.17L192.133 115.424L192.9 113.687L193.667 111.959L194.433 110.241L195.2 108.536L195.967 106.843L196.733 105.164L197.5 103.5L198.267 101.852L199.033 100.221L199.8 98.608L200.567 97.015L201.333 95.443L202.1 93.892L202.867 92.364L203.633 90.86L204.4 89.381L205.167 87.928L205.933 86.502L206.7 85.105L207.467 83.736L208.233 82.398L209 81.091L209.767 79.817L210.533 78.575L211.3 77.368L212.067 76.196L212.833 75.06L213.6 73.961L214.367 72.9L215.133 71.877L215.9 70.894L216.667 69.951L217.433 69.05L218.2 68.189L218.967 67.372L219.733 66.597L220.5 65.866L221.267 65.179L222.033 64.538L222.8 63.941L223.567 63.391L224.333 62.887L225.1 62.429L225.867 62.019L226.633 61.656L227.4 61.341L228.167 61.074L228.933 60.855L229.7 60.685L230.467 60.563L231.233 60.49L232 60.465L232.767 60.49L233.533 60.563L234.3 60.685L235.067 60.855L235.833 61.074L236.6 61.341L237.367 61.656L238.133 62.019L238.9 62.429L239.667 62.887L240.433 63.391L241.2 63.941L241.967 64.538L242.733 65.179L243.5 65.866L244.267 66.597L245.033 67.372L245.8 68.189L246.567 69.05L247.333 69.951L248.1 70.894L248.867 71.877L249.633 72.9L250.4 73.961L251.167 75.06L251.933 76.196L252.7 77.368L253.467 78.575L254.233 79.817L255 81.091L255.767 82.398L256.533 83.736L257.3 85.105L258.067 86.502L258.833 87.928L259.6 89.381L260.367 90.86L261.133 92.364L261.9 93.892L262.667 95.443L263.433 97.015L264.2 98.608L264.967 100.221L265.733 101.852L266.5 103.5L267.267 105.164L268.033 106.843L268.8 108.536L269.567 110.241L270.333 111.959L271.1 113.687L271.867 115.424L272.633 117.17L273.4 118.922L274.167 120.682L274.933 122.446L275.7 124.214L276.467 125.985L277.233 127.759L278 129.533L278.767 131.307L279.533 133.08L280.3 134.852L281.067 136.62L281.833 138.385L282.6 140.145L283.367 141.899L284.133 143.647L284.9 145.388L285.667 147.121L286.433 148.844L287.2 150.558L287.967 152.262L288.733 153.954L289.5 155.634L290.267 157.302L291.033 158.957L291.8 160.598L292.567 162.224L293.333 163.836L294.1 165.431L294.867 167.011L295.633 168.574L296.4 170.12L297.167 171.648L297.933 173.159L298.7 174.651L299.467 176.124L300.233 177.578L301 179.012L301.767 180.427L302.533 181.822L303.3 183.196L304.067 184.55L304.833 185.883L305.6 187.195L306.367 188.486L307.133 189.755L307.9 191.003L308.667 192.23L309.433 193.435L310.2 194.618L310.967 195.78L311.733 196.92L312.5 198.038L313.267 199.134L314.033 200.209L314.8 201.262L315.567 202.293L316.333 203.303L317.1 204.291L317.867 205.258L318.633 206.204L319.4 207.129L320.167 208.033L320.933 208.916L321.7 209.778L322.467 210.62L323.233 211.442L324 212.244L324.767 213.026L325.533 213.788L326.3 214.532L327.067 215.256L327.833 215.961L328.6 216.647L329.367 217.315L330.133 217.966L330.9 218.598L331.667 219.213L332.433 219.81L333.2 220.391L333.967 220.955L334.733 221.503L335.5 222.035L336.267 222.55L337.033 223.051L337.8 223.536L338.567 224.007L339.333 224.462L340.1 224.904L340.867 225.332L341.633 225.746L342.4 226.146L343.167 226.534L343.933 226.909L344.7 227.272L345.467 227.622L346.233 227.961L347 228.288L347.767 228.603L348.533 228.908L349.3 229.202L350.067 229.486L350.833 229.76L351.6 230.023L352.367 230.278L353.133 230.523L353.9 230.759L354.667 230.986L355.433 231.204L356.2 231.415L356.967 231.617L357.733 231.812L358.5 231.999L359.267 232.179L360.033 232.351L360.8 232.517L361.567 232.676L362.333 232.829L363.1 232.976L363.867 233.117L364.633 233.252L365.4 233.381L366.167 233.505L366.933 233.624L367.7 233.737L368.467 233.846L369.233 233.95L370 234.05L370.767 234.145L371.533 234.237L372.3 234.324L373.067 234.407L373.833 234.487L374.6 234.563L375.367 234.635L376.133 234.704L376.9 234.771L377.667 234.834L378.433 234.894L379.2 234.951L379.967 235.006L380.733 235.058L381.5 235.107L382.267 235.154L383.033 235.199L383.8 235.242L384.567 235.283L385.333 235.321L386.1 235.358L386.867 235.393L387.633 235.426L388.4 235.458L389.167 235.488L389.933 235.516L390.7 235.543L391.467 235.569L392.233 235.593L393 235.616L393.767 235.638L394.533 235.658L395.3 235.678L396.067 235.697L396.833 235.714L397.6 235.731L398.367 235.746L399.133 235.761L399.9 235.775L400.667 235.789L401.433 235.801L402.2 235.813L402.967 235.824L403.733 235.835L404.5 235.845L405.267 235.854L406.033 235.863L406.8 235.872L407.567 235.879L408.333 235.887L409.1 235.894L409.867 235.901L410.633 235.907L411.4 235.913L412.167 235.918L412.933 235.923L413.7 235.928L414.467 235.933L415.233 235.937L416 235.941" stroke="var(--blue)"/>
+<path id="limits" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 4"/>
+</svg>
+<figcaption><span>ρ(x) = e<sup>−x²/2</sup>/√(2π)</span><span>P(−a ≤ X ≤ a) = ∫<sub>−a</sub><sup>a</sup> ρ(x) dx</span></figcaption>
+</figure>
+<div>
+<div class="slider"><div class="row"><label for="width">Interval half-width a</label><output id="widthOut" for="width"></output></div><input id="width" type="range" min="0" max="4" step="0.1" value="1"><div class="ticks" aria-hidden="true"><span>0</span><span>4</span></div></div>
+<div class="actions"><button id="grow" class="play">Widen the interval</button><button data-set="width=0">a = 0</button><button data-set="width=1">a = 1</button><button data-set="width=2">a = 2</button></div>
+<div class="readings">
+<div class="reading row"><span>Measurement interval</span><output id="interval" for="width"></output></div>
+<div class="reading row"><span>Probability of finding the particle in [−a, a]</span><output id="prob" for="width"></output></div>
+<div class="reading row"><span>Probability outside</span><output id="outside" for="width"></output></div>
+</div>
+<p>Set the half-width to zero. The density still peaks at the origin, yet a single point has zero probability. Increase the half-width to one. The green area accounts for 68.27% of the total area under the curve.</p>
+</div></div>
+<div class="mathlinks"><span>Lecture formulas</span><a href="4en.html#line=530">P(a ≤ X ≤ b) ↗</a><a href="4en.html#line=535">P(X = x₀) ↗</a><a href="4en.html#line=539">ρ(x) ↗</a></div>
+</section>
+<section id="state">
+<div class="titlebar"><a href="4en.html#line=852">Lab 05　·　§ 4.12.5</a><a href="4en.html#line=864">Open in lecture →</a></div>
+<h2>Reconstructing a quantum state from three measurements</h2>
+<div class="grid">
+<figure>
+<div class="legend"><span><i class="swatch"></i>Outcome +1</span><span class="alt"><i class="swatch"></i>Outcome −1</span></div>
+<svg viewBox="0 0 444 280" role="img" aria-label="Probabilities and differences for measurements of X, Y and Z">
+<text x="24" y="28" class="value" text-anchor="start">X</text><text id="rvX" x="417" y="28" text-anchor="end"></text><rect x="24" y="37" width="393" height="18" rx="3" fill="#cf6029"/><rect id="barX" x="24" y="37" width="0" height="18" rx="3" fill="#216496"/><text id="plusX" x="24" y="77" class="blue"></text><text id="minusX" x="417" y="77" class="orange" text-anchor="end"></text><text x="24" y="116" class="value" text-anchor="start">Y</text><text id="rvY" x="417" y="116" text-anchor="end"></text><rect x="24" y="125" width="393" height="18" rx="3" fill="#cf6029"/><rect id="barY" x="24" y="125" width="0" height="18" rx="3" fill="#216496"/><text id="plusY" x="24" y="165" class="blue"></text><text id="minusY" x="417" y="165" class="orange" text-anchor="end"></text><text x="24" y="204" class="value" text-anchor="start">Z</text><text id="rvZ" x="417" y="204" text-anchor="end"></text><rect x="24" y="213" width="393" height="18" rx="3" fill="#cf6029"/><rect id="barZ" x="24" y="213" width="0" height="18" rx="3" fill="#216496"/><text id="plusZ" x="24" y="253" class="blue"></text><text id="minusZ" x="417" y="253" class="orange" text-anchor="end"></text>
+</svg>
+<figcaption><span>|ψ⟩ = <span id="alpha"></span>|0⟩ + <span id="weight"></span>e<sup id="factor"></sup>|1⟩</span></figcaption>
+</figure>
+<div>
+<div class="slider"><div class="row"><label for="theta">Polar angle θ</label><output id="thetaOut" for="theta"></output></div><input id="theta" type="range" min="0" max="180" step="1" value="60"><div class="ticks" aria-hidden="true"><span>0</span><span>180</span></div></div>
+<div class="slider"><div class="row"><label for="phi">Relative phase φ</label><output id="phiOut" for="phi"></output></div><input id="phi" type="range" min="0" max="360" step="1" value="90"><div class="ticks" aria-hidden="true"><span>0</span><span>360</span></div></div>
+<div class="actions"><button id="sweep" class="play">Vary phase only</button><button data-set="theta=0&amp;phi=0">North pole</button><button data-set="theta=60&amp;phi=90" class="reset">Reset</button></div>
+<div class="readings">
+<div class="reading row"><span>θ from r_z</span><output id="polar" for="theta"></output></div>
+<div class="reading row"><span>φ from rₓ, rᵧ</span><output id="azimuth" for="theta phi"></output></div>
+</div>
+<p>Keep θ fixed and vary only φ. The Z probabilities stay the same while the X and Y probabilities change. This is how measurements in other bases recover phase information. The graph shows ideal probabilities. Experiments estimate them from repeated measurements.</p>
+</div></div>
+<div class="formula"><span>r<sub>k</sub> = P<sub>k</sub>(+1) − P<sub>k</sub>(−1)</span><span>θ = arccos r<sub>z</sub></span><span>φ = atan2(r<sub>y</sub>, r<sub>x</sub>)</span></div>
+<p class="note">Calculations use full precision before rounding for display. Phase is given modulo 360°. At either pole only one component is nonzero, so the relative phase is immaterial.</p>
+<div class="mathlinks"><span>Lecture formulas</span><a href="4en.html#line=854">r ↗</a><a href="4en.html#line=860">φ ↗</a><a href="4en.html#line=863">|ψ⟩ ↗</a><a href="4en.html#line=886">ρ̂ ↗</a></div>
+</section>
+<section id="flow">
+<div class="titlebar"><a href="4en.html#line=1071">Lab 06　·　§ 4.16</a><a href="4en.html#line=1088">Open in lecture →</a></div>
+<h2>Does a quadratic phase make the packet expand or contract?</h2>
+<div class="grid">
+<figure>
+<div class="legend"><span><i class="swatch"></i>ρ(x)</span><span>Arrows show the initial current j(x)</span></div>
+<svg viewBox="0 0 444 280" role="img" aria-label="Initial Gaussian density with local probability current on both sides of the origin">
+<path class="gridline" d="M48 241V30M94 241V30M140 241V30M186 241V30M232 241V30M278 241V30M324 241V30M370 241V30M416 241V30M48 192H416M48 148H416M48 104H416M48 60H416"/><path class="axis" d="M48 236H416 M232 30V236"/><text x="48" y="260" class="tick" text-anchor="middle">-4</text><text x="94" y="260" class="tick" text-anchor="middle">-3</text><text x="140" y="260" class="tick" text-anchor="middle">-2</text><text x="186" y="260" class="tick" text-anchor="middle">-1</text><text x="232" y="260" class="tick" text-anchor="middle">0</text><text x="278" y="260" class="tick" text-anchor="middle">1</text><text x="324" y="260" class="tick" text-anchor="middle">2</text><text x="370" y="260" class="tick" text-anchor="middle">3</text><text x="416" y="260" class="tick" text-anchor="middle">4</text><text x="40" y="197" class="tick" text-anchor="end">0.1</text><text x="40" y="153" class="tick" text-anchor="end">0.2</text><text x="40" y="109" class="tick" text-anchor="end">0.3</text><text x="40" y="65" class="tick" text-anchor="end">0.4</text><text x="433" y="241" class="tick" text-anchor="middle">x</text><text x="48" y="21" class="tick" text-anchor="start">ρ(x)</text>
+<path d="M48 235.941L48.767 235.937L49.533 235.933L50.3 235.928L51.067 235.923L51.833 235.918L52.6 235.913L53.367 235.907L54.133 235.901L54.9 235.894L55.667 235.887L56.433 235.879L57.2 235.872L57.967 235.863L58.733 235.854L59.5 235.845L60.267 235.835L61.033 235.824L61.8 235.813L62.567 235.801L63.333 235.789L64.1 235.775L64.867 235.761L65.633 235.746L66.4 235.731L67.167 235.714L67.933 235.697L68.7 235.678L69.467 235.658L70.233 235.638L71 235.616L71.767 235.593L72.533 235.569L73.3 235.543L74.067 235.516L74.833 235.488L75.6 235.458L76.367 235.426L77.133 235.393L77.9 235.358L78.667 235.321L79.433 235.283L80.2 235.242L80.967 235.199L81.733 235.154L82.5 235.107L83.267 235.058L84.033 235.006L84.8 234.951L85.567 234.894L86.333 234.834L87.1 234.771L87.867 234.704L88.633 234.635L89.4 234.563L90.167 234.487L90.933 234.407L91.7 234.324L92.467 234.237L93.233 234.145L94 234.05L94.767 233.95L95.533 233.846L96.3 233.737L97.067 233.624L97.833 233.505L98.6 233.381L99.367 233.252L100.133 233.117L100.9 232.976L101.667 232.829L102.433 232.676L103.2 232.517L103.967 232.351L104.733 232.179L105.5 231.999L106.267 231.812L107.033 231.617L107.8 231.415L108.567 231.204L109.333 230.986L110.1 230.759L110.867 230.523L111.633 230.278L112.4 230.023L113.167 229.76L113.933 229.486L114.7 229.202L115.467 228.908L116.233 228.603L117 228.288L117.767 227.961L118.533 227.622L119.3 227.272L120.067 226.909L120.833 226.534L121.6 226.146L122.367 225.746L123.133 225.332L123.9 224.904L124.667 224.462L125.433 224.007L126.2 223.536L126.967 223.051L127.733 222.55L128.5 222.035L129.267 221.503L130.033 220.955L130.8 220.391L131.567 219.81L132.333 219.213L133.1 218.598L133.867 217.966L134.633 217.315L135.4 216.647L136.167 215.961L136.933 215.256L137.7 214.532L138.467 213.788L139.233 213.026L140 212.244L140.767 211.442L141.533 210.62L142.3 209.778L143.067 208.916L143.833 208.033L144.6 207.129L145.367 206.204L146.133 205.258L146.9 204.291L147.667 203.303L148.433 202.293L149.2 201.262L149.967 200.209L150.733 199.134L151.5 198.038L152.267 196.92L153.033 195.78L153.8 194.618L154.567 193.435L155.333 192.23L156.1 191.003L156.867 189.755L157.633 188.486L158.4 187.195L159.167 185.883L159.933 184.55L160.7 183.196L161.467 181.822L162.233 180.427L163 179.012L163.767 177.578L164.533 176.124L165.3 174.651L166.067 173.159L166.833 171.648L167.6 170.12L168.367 168.574L169.133 167.011L169.9 165.431L170.667 163.836L171.433 162.224L172.2 160.598L172.967 158.957L173.733 157.302L174.5 155.634L175.267 153.954L176.033 152.262L176.8 150.558L177.567 148.844L178.333 147.121L179.1 145.388L179.867 143.647L180.633 141.899L181.4 140.145L182.167 138.385L182.933 136.62L183.7 134.852L184.467 133.08L185.233 131.307L186 129.533L186.767 127.759L187.533 125.985L188.3 124.214L189.067 122.446L189.833 120.682L190.6 118.922L191.367 117.17L192.133 115.424L192.9 113.687L193.667 111.959L194.433 110.241L195.2 108.536L195.967 106.843L196.733 105.164L197.5 103.5L198.267 101.852L199.033 100.221L199.8 98.608L200.567 97.015L201.333 95.443L202.1 93.892L202.867 92.364L203.633 90.86L204.4 89.381L205.167 87.928L205.933 86.502L206.7 85.105L207.467 83.736L208.233 82.398L209 81.091L209.767 79.817L210.533 78.575L211.3 77.368L212.067 76.196L212.833 75.06L213.6 73.961L214.367 72.9L215.133 71.877L215.9 70.894L216.667 69.951L217.433 69.05L218.2 68.189L218.967 67.372L219.733 66.597L220.5 65.866L221.267 65.179L222.033 64.538L222.8 63.941L223.567 63.391L224.333 62.887L225.1 62.429L225.867 62.019L226.633 61.656L227.4 61.341L228.167 61.074L228.933 60.855L229.7 60.685L230.467 60.563L231.233 60.49L232 60.465L232.767 60.49L233.533 60.563L234.3 60.685L235.067 60.855L235.833 61.074L236.6 61.341L237.367 61.656L238.133 62.019L238.9 62.429L239.667 62.887L240.433 63.391L241.2 63.941L241.967 64.538L242.733 65.179L243.5 65.866L244.267 66.597L245.033 67.372L245.8 68.189L246.567 69.05L247.333 69.951L248.1 70.894L248.867 71.877L249.633 72.9L250.4 73.961L251.167 75.06L251.933 76.196L252.7 77.368L253.467 78.575L254.233 79.817L255 81.091L255.767 82.398L256.533 83.736L257.3 85.105L258.067 86.502L258.833 87.928L259.6 89.381L260.367 90.86L261.133 92.364L261.9 93.892L262.667 95.443L263.433 97.015L264.2 98.608L264.967 100.221L265.733 101.852L266.5 103.5L267.267 105.164L268.033 106.843L268.8 108.536L269.567 110.241L270.333 111.959L271.1 113.687L271.867 115.424L272.633 117.17L273.4 118.922L274.167 120.682L274.933 122.446L275.7 124.214L276.467 125.985L277.233 127.759L278 129.533L278.767 131.307L279.533 133.08L280.3 134.852L281.067 136.62L281.833 138.385L282.6 140.145L283.367 141.899L284.133 143.647L284.9 145.388L285.667 147.121L286.433 148.844L287.2 150.558L287.967 152.262L288.733 153.954L289.5 155.634L290.267 157.302L291.033 158.957L291.8 160.598L292.567 162.224L293.333 163.836L294.1 165.431L294.867 167.011L295.633 168.574L296.4 170.12L297.167 171.648L297.933 173.159L298.7 174.651L299.467 176.124L300.233 177.578L301 179.012L301.767 180.427L302.533 181.822L303.3 183.196L304.067 184.55L304.833 185.883L305.6 187.195L306.367 188.486L307.133 189.755L307.9 191.003L308.667 192.23L309.433 193.435L310.2 194.618L310.967 195.78L311.733 196.92L312.5 198.038L313.267 199.134L314.033 200.209L314.8 201.262L315.567 202.293L316.333 203.303L317.1 204.291L317.867 205.258L318.633 206.204L319.4 207.129L320.167 208.033L320.933 208.916L321.7 209.778L322.467 210.62L323.233 211.442L324 212.244L324.767 213.026L325.533 213.788L326.3 214.532L327.067 215.256L327.833 215.961L328.6 216.647L329.367 217.315L330.133 217.966L330.9 218.598L331.667 219.213L332.433 219.81L333.2 220.391L333.967 220.955L334.733 221.503L335.5 222.035L336.267 222.55L337.033 223.051L337.8 223.536L338.567 224.007L339.333 224.462L340.1 224.904L340.867 225.332L341.633 225.746L342.4 226.146L343.167 226.534L343.933 226.909L344.7 227.272L345.467 227.622L346.233 227.961L347 228.288L347.767 228.603L348.533 228.908L349.3 229.202L350.067 229.486L350.833 229.76L351.6 230.023L352.367 230.278L353.133 230.523L353.9 230.759L354.667 230.986L355.433 231.204L356.2 231.415L356.967 231.617L357.733 231.812L358.5 231.999L359.267 232.179L360.033 232.351L360.8 232.517L361.567 232.676L362.333 232.829L363.1 232.976L363.867 233.117L364.633 233.252L365.4 233.381L366.167 233.505L366.933 233.624L367.7 233.737L368.467 233.846L369.233 233.95L370 234.05L370.767 234.145L371.533 234.237L372.3 234.324L373.067 234.407L373.833 234.487L374.6 234.563L375.367 234.635L376.133 234.704L376.9 234.771L377.667 234.834L378.433 234.894L379.2 234.951L379.967 235.006L380.733 235.058L381.5 235.107L382.267 235.154L383.033 235.199L383.8 235.242L384.567 235.283L385.333 235.321L386.1 235.358L386.867 235.393L387.633 235.426L388.4 235.458L389.167 235.488L389.933 235.516L390.7 235.543L391.467 235.569L392.233 235.593L393 235.616L393.767 235.638L394.533 235.658L395.3 235.678L396.067 235.697L396.833 235.714L397.6 235.731L398.367 235.746L399.133 235.761L399.9 235.775L400.667 235.789L401.433 235.801L402.2 235.813L402.967 235.824L403.733 235.835L404.5 235.845L405.267 235.854L406.033 235.863L406.8 235.872L407.567 235.879L408.333 235.887L409.1 235.894L409.867 235.901L410.633 235.907L411.4 235.913L412.167 235.918L412.933 235.923L413.7 235.928L414.467 235.933L415.233 235.937L416 235.941" class="line" stroke="var(--blue)"/>
+<path id="flow-5" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path id="flow-4" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path id="flow-3" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path id="flow-2" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path id="flow-1" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path id="flow1" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path id="flow2" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path id="flow3" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path id="flow4" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path id="flow5" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<figcaption><span>S(x) = ax²</span><span>j(x) = 2axρ(x)/m</span></figcaption>
+</figure>
+<div>
+<div class="slider"><div class="row"><label for="chirp">Quadratic phase coefficient a</label><output id="chirpOut" for="chirp"></output></div><input id="chirp" type="range" min="-1" max="1" step="0.05" value="0.5"><div class="ticks" aria-hidden="true"><span>-1</span><span>0</span><span>1</span></div></div>
+<div class="actions"><button data-set="chirp=-0.5">Inward</button><button data-set="chirp=0">a = 0</button><button data-set="chirp=0.5">Outward</button></div>
+<div class="readings">
+<div class="reading row"><span>Current at two points (j(−1), j(1))</span><output id="currentPair" for="chirp"></output></div>
+<div class="reading row"><span>Initial rate of change of ⟨x²⟩</span><output id="moment" for="chirp"></output></div>
+</div>
+<p class="status" id="direction"></p>
+<p>Set m = 1 and use the standard normal density above, so the initial second moment is one. Arrow lengths scale with the local current magnitude. Changing a changes only the initial phase. The initial rate describes the trend at this instant and does not imply indefinite contraction or expansion.</p>
+</div></div>
+<div class="formula"><span>d⟨x²⟩/dt ∣<sub>t=0</sub> = (4a/m) ⟨x²⟩<sub>0</sub></span></div>
+<div class="mathlinks"><span>Lecture formulas</span><a href="4en.html#line=1082">j(x) ↗</a><a href="4en.html#line=1084">v(x) ↗</a><a href="4en.html#line=1095">d⟨x²⟩/dt ↗</a></div>
+</section>
+<footer><a href="4en.html#line=1138">Lecture summary →</a><a href="#packets">↑ First experiment</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), val=id=>Number($(id).value);
+const put=(id,v)=>{$(id).textContent=v}, attr=(id,k,v)=>$(id).setAttribute(k,String(v));
+const path=(id,d)=>attr(id,'d',d);
+const sections={"packets": 108, "winding": 315, "basis": 473, "area": 538, "state": 864, "flow": 1088};
+const controls={"time": "packets", "turns": "winding", "angle": "winding", "rotation": "basis", "width": "area", "theta": "state", "phi": "state", "chirp": "flow"};
+const fixed=(n,k=2)=>(Math.abs(n)<1e-9?0:n).toFixed(k);
+const fmt={time:1,turns:0,angle:0,rotation:0,width:1,theta:0,phi:0,chirp:2};
+const target=$('language').getAttribute('href'), back=$('back').getAttribute('href').split('#')[0];
+const anchor=()=>Object.prototype.hasOwnProperty.call(sections,location.hash.slice(1))?location.hash.slice(1):'packets';
+let current=anchor();
+const params=new URLSearchParams(location.search);
+for(const id of Object.keys(controls)){
+  const el=$(id), v=Number(params.get(id));
+  const [lo,hi,step]=[+el.min,+el.max,+el.step];
+  const n=(v-lo)/step;
+  if(params.get(id)?.trim()&&v>=lo&&v<=hi&&Math.abs(Math.round(n)-n)<1e-7)el.value=String(Number((lo+Math.round(n)*step).toFixed(3)));
+}
+function sync(){
+  const p=new URLSearchParams();
+  for(const k of Object.keys(controls))p.set(k,$(k).value);
+  attr('language','href',target+'?'+p+'#'+current);
+  attr('back','href',back+'#line='+sections[current]);
+}
+window.addEventListener('hashchange',()=>{current=anchor();sync()});
+window.addEventListener('scroll',()=>{
+  let next='packets';
+  for(const k of Object.keys(sections)){
+    if($(k).getBoundingClientRect().top<=Math.min(window.innerHeight*.4,245))next=k;
+  }
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)next='flow';
+  if(next!==current){current=next;sync()}
+},{passive:true});
+
+const {PI,cos,sin,sqrt,exp}=Math, rad=PI/180;
+const pdf=x=>exp(-x*x/2)/sqrt(2*PI),pt=(id,x,y)=>{attr(id,'cx',x);attr(id,'cy',y)};
+const line=(x,y,a,b)=>'M'+x+' '+y+'L'+a+' '+b;
+function pathOf(n,f){
+  let s='';
+  for(let j=0;j<=n;j++){const [x,y]=f(j/n);s+=(j?'L':'M')+fixed(x,3)+' '+fixed(y,3)}
+  return s
+}
+function packets(){
+  const t=val('time'),s=Math.hypot(1,t/2);
+  for(const [sign,name,peak,key] of [[1,'plusPacket','bluePeak','blueX'],[-1,'minusPacket','orangePeak','orangeX']]){
+    const x0=sign*t;
+    path(name,pathOf(480,u=>[48+368*u,236-440*pdf((u*20-10-x0)/s)/s]));
+    pt(peak,232+18.4*x0,236-440*pdf(0)/s);
+    put(key,fixed(x0));
+  }
+  put('sigma',fixed(s,3));
+}
+let lastN;
+function winding(){
+  const n=val('turns'),a=val('angle'),t=rad*a,w=n*t;
+  const color=x=>'hsl('+((208+x%360+360)%360)+',68%,42%)';
+  if(lastN!==n){
+    for(let i=0;i<180;i++)attr('arc'+i,'stroke',color(i*2*n));
+    lastN=n;
+  }
+  const u=115+78*cos(t),v=132-78*sin(t),x=329+78*cos(w),y=132-78*sin(w),c=color(n*a);
+  path('traced',pathOf(150,r=>[115+65*cos(r*t),132-65*sin(r*t)]));
+  path('radius',line(115,132,u,v));pt('walker',u,v);attr('walker','fill',c);
+  path('phasor',line(329,132,x,y));pt('tip',x,y);attr('tip','fill',c);attr('phasor','stroke',c);
+  put('thetaLabel','θ = '+a+'°');put('phaseLabel','nθ = '+(n*a)+'°');
+  put('cycles',fixed(n*a/360,3));put('circ',String(n));
+}
+function probabilities(angle){
+  const t=angle*rad,u=(cos(t)+sin(t))/2,v=(sin(t)-cos(t))/2,A=u**4+v**4;
+  return [u,v,u*u+v*v,A/(A+.25)];
+}
+const xB=a=>58+a*348/90,yB=p=>223-(p-.3)*590;
+path('quartic',pathOf(180,k=>[xB(k*90),yB(probabilities(k*90)[3])]));
+function basis(){
+  const a=val('rotation'),x=xB(a),[u,v,b,f]=probabilities(a);
+  put('components','('+fixed(u,3)+', '+fixed(v,3)+')');
+  put('bornP',fixed(100*b,2)+'%');put('fourP',fixed(100*f,2)+'%');
+  path('guide',line(x,28,x,223));pt('bornHit',x,yB(b));pt('fourHit',x,yB(f));
+}
+function area(){
+  const a=val('width'),u=232-46*a,v=232+46*a,y=236-440*pdf(a);
+  const data=pathOf(240,t=>[u+(v-u)*t,236-440*pdf(a*(2*t-1))]);
+  path('fillArea',data+'L'+v+' 236L'+u+' 236Z');
+  path('limits',line(u,236,u,y)+line(v,236,v,y));
+  // Composite Simpson quadrature on [0,a], mirrored by symmetry.
+  const N=512;
+  let sum=pdf(0)+pdf(a);
+  for(let i=1;i<N;i++)sum+=(i%2?4:2)*pdf(i*a/N);
+  const p=2*sum*a/(3*N);
+  put('interval','['+fixed(-a,1)+', '+fixed(a,1)+']');
+  put('prob',fixed(100*p)+'%');put('outside',fixed(100*(1-p))+'%');
+}
+function state(){
+  const t=val('theta')*rad,f=val('phi')*rad;
+  const r={X:sin(t)*cos(f),Y:sin(t)*sin(f),Z:cos(t)};
+  const calc={};
+  for(const [k,s] of Object.entries(r)){
+    const p=(1+s)/2,q=1-p;
+    calc[k]=p-q;
+    put('rv'+k,'Difference r'+({X:'ₓ',Y:'ᵧ',Z:'_z'})[k]+' = '+fixed(calc[k],3));
+    attr('bar'+k,'width',393*p);
+    put('plus'+k,'+1   '+fixed(100*p,1)+'%');put('minus'+k,'−1   '+fixed(100*q,1)+'%');
+  }
+  put('alpha',fixed(cos(t/2),3));put('weight',fixed(sin(t/2),3));put('factor','i'+fixed(f/PI)+'π');
+  const polar=Math.acos(calc.Z)/rad,az=(Math.round(Math.atan2(calc.Y,calc.X)/rad)+360)%360;
+  put('polar',Math.round(polar)+'°');
+  put('azimuth',Math.abs(calc.Z)===1?'Irrelevant at a pole':az+'°');
+}
+function flow(){
+  const a=val('chirp'),j=x=>2*a*x*pdf(x);
+  for(let i=-5;i<=5;i++){
+    if(!i)continue;
+    const x=i*.55,from=232+46*x,dx=j(x)*77,to=from+dx,y=217-415*pdf(x);
+    const cap=Math.sign(dx)*Math.min(6,Math.abs(dx)*.45);
+    const id='flow'+i;
+    path(id,dx===0?'':line(from,y,to,y)+line(to-cap,y-cap*.75,to,y)+'L'+(to-cap)+' '+(y+cap*.75));
+    attr(id,'stroke',a>0?'var(--teal)':'var(--orange)');
+  }
+  put('currentPair','('+fixed(j(-1),3)+', '+fixed(j(1),3)+')');
+  put('moment',fixed(4*a));
+  put('direction',a>0?'For positive a, probability flows outward and the second moment increases initially.':
+     a<0?'For negative a, probability flows inward and the second moment decreases initially.':
+     'For zero a, both the initial current and the initial rate of change of the second moment vanish.');
+  attr('direction','data-match',a>=0);
+}
+const render={packets,winding,basis,area,state,flow};
+const presets=Array.from(document.querySelectorAll('[data-set]')).map(b=>[b,new URLSearchParams(b.dataset.set)]);
+function show(key){
+  for(const [id,s] of Object.entries(controls))if(s===key){
+    const v=fixed(val(id),fmt[id])+(['angle','rotation','theta','phi'].includes(id)?'°':'');put(id+'Out',v);attr(id,'aria-valuetext',v);
+  }
+  render[key]();
+  for(const [b,p] of presets){
+    if(!b.classList.contains('reset')&&controls[p.keys().next().value]===key)
+      b.setAttribute('aria-pressed',String(Array.from(p).every(([id,v])=>val(id)===Number(v))));
+  }
+}
+let active=null, frame=null, pausedAt=null;
+const players={
+  evolve:['time',6000,u=>Math.round(40*u)/10],
+  walk:['angle',6500,u=>Math.round(360*u)],
+  rotate:['rotation',5800,u=>Math.round(90*u)],
+  grow:['width',5000,u=>Math.round(40*u)/10],
+  sweep:['phi',7000,u=>Math.round(360*u)]
+};
+const titles=Object.fromEntries(Object.keys(players).map(k=>[k,$(k).textContent]));
+function stop(pause=false){
+  if(frame!==null)cancelAnimationFrame(frame);
+  if(pausedAt){put(pausedAt.button,titles[pausedAt.button]);pausedAt=null}
+  if(active)put(active,pause?'Resume':titles[active]);
+  frame=active=null;
+}
+function update(key){
+  stop();current=key;show(key);sync();
+}
+for(const [button,[id,duration,fn]] of Object.entries(players)){
+  let progress=0;
+  $(button).onclick=()=>{
+    if(active===button){stop(true);pausedAt={button,progress};return}
+    progress=pausedAt?.button===button?pausedAt.progress:0;
+    stop();
+    active=button;current=controls[id];put(button,'Pause');
+    const now=performance.now(),start=now-progress*duration;
+    function tick(now){
+      const u=Math.max(0,Math.min(1,(now-start)/duration)),v=fn(u);
+      progress=u;
+      if(v!==val(id)||!u){$(id).value=String(v);show(controls[id]);sync()}
+      if(u<1)frame=requestAnimationFrame(tick);else stop();
+    }
+    tick(now);
+  };
+}
+for(const [id,s] of Object.entries(controls))$(id).addEventListener('input',()=>update(s));
+for(const [b,p] of presets)b.onclick=()=>{
+  for(const [k,v] of p)$(k).value=v;
+  update(controls[p.keys().next().value]);
+};
+for(const k of Object.keys(sections))show(k);
+sync();
+</script>
+</body></html>
