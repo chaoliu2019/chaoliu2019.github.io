@@ -10,6 +10,11 @@
   <link rel="alternate" hreflang="zh-CN" href="./">
   <link rel="stylesheet" href="catalog.css">
   <link rel="stylesheet" href="series.css">
+<style>
+@media(max-width:970px){.series-switch{flex-wrap:wrap;gap:0 21px}.series-switch a{white-space:normal}}
+@media(max-width:740px){html[lang=en] .series-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}html[lang=en] .series-switch a{align-self:stretch;overflow-wrap:anywhere;font-size:clamp(12px,3.3vw,14px);padding:10px 0 8px}}
+@media(max-width:570px){html:not([lang=en]) .series-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}html:not([lang=en]) .series-switch a{white-space:nowrap;font-size:clamp(12px,3.4vw,14px);padding:10px 0 8px}}
+</style>
 </head>
 <body>
   <a class="skip" href="#library" data-en="Skip to lectures">跳到课程目录</a>
@@ -32,6 +37,7 @@
       <a id="riemann" href="../riemann/" data-en="Riemannian Geometry">黎曼几何</a>
       <a id="gr" href="../gr/" data-en="General Relativity">广义相对论</a>
       <a id="qm" href="index.html" aria-current="page" data-en="Quantum Mechanics">量子力学</a>
+      <a id="neuro" href="../neuro/" data-en="Mathematical Neuroscience">数学神经科学</a>
     </nav>
   <main id="library">
     <article id="lecture-1">
@@ -146,5 +152,10 @@
   <footer data-en="Each study page includes the notes and transcript. Switch languages to return to the same line.">学习页内可查阅讲义和字幕。切换语言时可回到同一行。</footer>
   <script src="sources.js"></script>
   <script src="catalog.js"></script>
+<script>
+if(new URLSearchParams(location.search).get('lang')==='en'){
+  document.getElementById('neuro').href='../neuro/index.html?lang=en';
+}
+</script>
 </body>
 </html>
