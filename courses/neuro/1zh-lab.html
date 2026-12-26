@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一讲 · 什么是神经元？大脑究竟是由什么组成的？</title>
+<style>
+:root{--navy:#102f48;--teal:#007972;--mint:#8fe9d8;--mist:#eff8f6;--rule:#cbdedc;--orange:#b85317;--blue:#276da6;--grey:#496578;--violet:#75519c;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:#f6f9f8;color:var(--navy);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(26px,3.3vw,43px);letter-spacing:-.02em}
+h2{font-size:clamp(21px,2.3vw,29px);margin:6px 0 9px}
+h1:lang(en),h2:lang(en){font-family:var(--serif)}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+button,input,summary{cursor:pointer;font:inherit}
+:focus-visible{outline:3px solid #de7921;outline-offset:4px}
+button{font-size:14px;line-height:1.3;padding:8px 11px;background:white;border:1px solid var(--rule);border-radius:6px;color:var(--navy);font-weight:600}
+button:hover{border-color:var(--teal);background:var(--mist)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.wrap{width:min(1110px,93%);margin:auto}
+header{background:var(--navy);color:white}
+.row,nav,.buttons,.ticks,footer,.lead,.headlinks,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lead{padding:17px 0 25px;flex-wrap:nowrap;gap:20px}
+.lead svg{width:136px;flex-shrink:0}
+header .row{padding:18px 0 0;line-height:1.4}
+header a{color:var(--mint);font-size:14px}
+.headlinks{gap:18px}
+.eyebrow,.num{font-size:13px;color:var(--mint);font-weight:750;letter-spacing:.095em}
+.num{color:var(--teal);letter-spacing:.04em}
+nav{justify-content:flex-start;gap:8px 26px;padding:18px 0 0;font-size:15px}
+nav a{padding:3px 0;text-decoration:none;border-bottom:1px solid var(--teal)}
+section{margin:25px 0 34px;background:white;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.intro{padding:22px 27px 19px;border-bottom:1px solid var(--rule)}
+.intro p{color:var(--grey);max-width:none}
+.intro .row a{font-size:14px}
+.grid{display:grid;grid-template-columns:1.04fr 1fr}
+.grid>*{min-width:0;padding:23px 27px}
+.grid>:first-child{border-right:1px solid var(--rule);background:linear-gradient(165deg,#eff9f6,#fbfdfd)}
+figure,.panel{display:flex;flex-direction:column;justify-content:center;gap:14px}
+figure{align-items:stretch}
+svg{display:block;width:100%;height:auto;overflow:visible;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--navy)}
+figure svg{max-width:490px;margin:0 auto}
+.ticks,figcaption,.sml,footer{font-size:14px;line-height:1.5;color:var(--grey)}
+.ticks{font-size:13px;margin-top:1px}
+.control .row{gap:4px 8px}
+label{font-size:15px;font-weight:650}
+output,b{font-weight:650}
+output{color:var(--teal);font:650 17px ui-monospace,monospace;white-space:nowrap}
+input[type=range]{height:25px;width:100%;accent-color:var(--teal);display:block;margin:4px 0 0}
+.buttons{justify-content:flex-start;gap:7px}
+.legend{justify-content:center;gap:9px 20px;font:17px Georgia,serif}
+.legend span{white-space:nowrap}
+.legend span:before{display:inline-block;content:"";vertical-align:middle;width:23px;border-top:3px solid currentColor;margin-right:6px}
+.orange{color:var(--orange)}.blue{color:var(--blue)}.teal{color:var(--teal)}.violet{color:var(--violet)}
+.math,.eq{font:18px/1.4 Georgia,"Times New Roman","Songti SC",serif;overflow-wrap:anywhere}
+.eq{font-size:19px}
+sub,sup{line-height:0;font-size:.72em}
+.key{padding:11px 13px;border-left:3px solid var(--teal);background:var(--mist);font-size:15px}
+.box{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
+.box div{border:1px solid var(--rule);border-radius:6px;display:grid;min-width:0;padding:5px 0}
+.box b{font-size:18px}
+.box span{font:italic 18px/1.3 Georgia,serif}
+.readouts>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;padding:6px 0;border-top:1px solid var(--rule);flex-wrap:wrap}
+.readouts>div:first-child{padding-top:0;border:0}
+.readouts b{font-size:18px}
+.readouts .math{white-space:nowrap}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:16px}
+th,td{padding:5px 3px}
+th{font-size:14px;font-weight:620;line-height:1.28}
+tr+tr,tbody tr:first-child{border-top:1px solid var(--rule)}
+tbody th,thead th:first-child{text-align:left}
+table button{padding:4px 8px;min-width:56px}
+tr.active{background:var(--mist)}
+.selected{border:1px solid var(--rule);background:white;padding:11px 13px;border-radius:7px}
+.selected .row{gap:5px}
+.selected .row+.row{margin-top:4px}
+.selected b{font-size:17px}
+details{border-top:1px solid var(--rule);padding:14px 27px;font-size:15px}
+summary{color:var(--teal);font-weight:650}
+details p{margin:8px 0;max-width:none}
+details .eq{margin:7px 0}
+footer{padding:0 0 34px}
+@media(max-width:970px){.intro,.grid>*,details{padding-inline:18px}.grid{grid-template-columns:1fr 1fr}.box b{font-size:16px}}
+@media(max-width:800px){.lead svg{width:90px}.grid{grid-template-columns:1fr}.grid>:first-child{border-right:none;border-bottom:1px solid var(--rule)}.grid>*{padding-block:18px}.wrap{width:min(635px,94%)}.lead{padding:16px 0 22px}nav{gap:9px 18px}section{margin:20px 0}.intro{padding-top:17px;padding-bottom:14px}.grid .panel{order:-1;border-bottom:1px solid var(--rule)}.grid>figure{border-bottom:0}.box b{font-size:18px}section>.grid>figure{order:-2;border-bottom:1px solid var(--rule)}section>.grid>.panel{border-bottom:none}}
+@media(max-width:535px){.lead svg{display:none}.eyebrow{font-size:11px;letter-spacing:.04em}.headlinks{gap:11px}header a,nav,.intro .row a,.num{font-size:13px}nav{gap:7px 15px}.legend{font-size:15px;gap:7px 12px}.grid>*,.intro,details{padding-inline:13px}button{font-size:13px;padding-inline:9px}body{font-size:15px}.grid>figure{padding-inline:11px}output{font-size:15px}.legend span:before{width:17px}.eq,.math,.selected b{font-size:17px}.ticks,.sml,figcaption{font-size:13px}.box b{font-size:15px}th{font-size:13px}table{font-size:14px}.box{gap:3px}.control .row label{font-size:14px}}
+@media(max-width:355px){.intro .row{gap:4px}.intro .row a,.headlinks a,.num{font-size:12px}.box b{font-size:14px}table button{min-width:44px;padding-inline:5px}.selected{padding:9px}}
+@media print{body{background:white}.wrap{width:100%}button:not(table button),input,nav,header a,footer,.ticks{display:none}section{break-inside:avoid}.grid{grid-template-columns:1fr 1fr}*{print-color-adjust:exact}header{padding:0 16px}}
+:root{--blue:#22669b;--orange:#ad4d12;--violet:#78569f}
+body{overflow-wrap:anywhere}
+.lead h1{max-width:850px}
+.lead svg{width:116px}
+nav{column-gap:19px}
+[hidden]{display:none!important}
+button:disabled{opacity:.42;cursor:default}
+figure svg text{font-size:12px}
+.readouts b, .compact td {font:600 15px ui-monospace,monospace}
+.readouts b{font-size:16px}
+figure .buttons{justify-content:center}
+h3{font-size:16px}
+.panel{gap:19px}
+@media(max-width:535px){table button{min-width:42px}input[type=range]{height:32px}}
+.legend{font:15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;gap:7px 14px}
+.box b{font:600 16px ui-monospace,monospace}
+.key{line-height:1.6}
+table button{min-height:35px}
+figcaption{line-height:1.6}
+@media(max-width:440px){.panel{gap:14px}.readouts b{font-size:14px}.eq{font-size:16px}}
+figure svg text{font-size:14px}
+.readouts .math{white-space:normal}
+h1,h2,h3,th{overflow-wrap:normal}
+.math{overflow-wrap:anywhere}
+</style></head>
+<body id="top">
+<header><div class="wrap"><div class="row"><span class="eyebrow">数学神经科学 &nbsp; / &nbsp; 01 &nbsp; · &nbsp; 互动实验</span>
+<div class="headlinks"><a href="1zh.html">← 学习页</a><a id="lang" hreflang="en" href="1en-lab.html">English</a></div></div>
+<div class="lead"><h1>什么是神经元？大脑究竟是由什么组成的？</h1>
+<svg viewBox="0 0 136 108" aria-hidden="true" id="mark"></svg></div></div></header>
+<main class="wrap">
+<nav aria-label="跳到实验"><a href="#rate">1.8　平均放电率</a><a href="#membrane">1.9　膜电位恢复</a></nav>
+<section id="rate">
+<div class="intro"><div class="row"><span class="num">§ 1.8 &nbsp;/&nbsp; 原文实验</span><a href="1zh.html#step=r0953">回看推导 ↗</a></div>
+<h2>放电率交互实验</h2>
+<p>在 0.2 秒内观察到 10 次动作电位。保持次数不变，把观测时间缩短到 0.1 秒，平均放电率会怎样变化？</p></div>
+<div class="grid">
+<figure>
+<svg id="train" role="img" viewBox="0 0 320 101" aria-label="观测时间内的脉冲序列"></svg>
+<figcaption>此处脉冲位置为示意。模型只计算平均放电率，不考虑真实神经元的不应期等放电限制。</figcaption>
+</figure>
+<div class="panel">
+<div class="control"><div class="row"><label id="windowName" for="windowMs">观测时间</label></div>
+<div class="buttons" role="group" aria-labelledby="windowName" style="margin-top:6px">
+<select id="windowMs" hidden><option value="100">0.1 s</option><option value="200" selected>0.2 s</option><option value="1000">1 s</option></select>
+<button type="button" data-window="100">0.1 秒</button><button type="button" data-window="200">0.2 秒</button><button type="button" data-window="1000">1 秒</button></div></div>
+<div class="control"><div class="row"><label for="spikes">动作电位次数</label><output for="spikes" id="spikesv"></output></div><input type="range" min="0" max="25" step="1" value="10" id="spikes" data-precision="0"><div class="ticks"><span>0</span><span>25</span></div></div>
+<div class="key" aria-live="polite"><div>平均放电率</div><div class="eq">r = n / T = <span id="division"></span> = <b id="hz"></b> Hz</div></div>
+<div class="buttons"><button data-reset>恢复原例</button></div>
+</div></div>
+<details><summary>补充说明 · 相同的频率，能确定脉冲时刻吗？</summary>
+<p>第 1.8.2 节给出两组放电时刻。A 在 10、35、60、85 毫秒时放电，B 在 10、12、14、16 毫秒时放电。它们在 100 毫秒内都放电 4 次，故平均放电率都是 4 / 0.1 = 40 Hz。</p>
+<svg role="img" id="pair" viewBox="0 0 340 127" style="max-width:520px;margin:auto" aria-label="两组等放电率的脉冲序列"></svg>
+<p>A 的相邻脉冲相隔 25 毫秒，B 的相邻脉冲只隔 2 毫秒。只知道 n 和 T，就无法恢复这些间隔。</p></details></section>
+<section id="membrane"><div class="intro"><div class="row"><span class="num">§ 1.9 &nbsp;/&nbsp; 原文实验</span><a href="1zh.html#step=r1057">回看推导 ↗</a></div>
+<h2>神经元膜电位恢复过程</h2>
+<p>初始膜电位为 −60 mV，静息膜电位为 −70 mV。如果把时间常数从 20 ms 加倍到 40 ms，20 ms 后还剩多少扰动？</p></div>
+<div class="grid">
+<figure>
+<svg id="curve" role="img" viewBox="0 0 340 220" aria-label="膜电位随时间恢复的曲线"></svg>
+<div class="legend"><span class="blue">V(t)</span><span class="orange">静息膜电位</span></div>
+<figcaption>这是被动亚阈值模型，不包含动作电位及离子通道的非线性变化。</figcaption>
+</figure>
+<div class="panel">
+<div class="control"><div class="row"><label for="startV">初始膜电位 V(0)  ·  mV</label><output for="startV" id="startVv"></output></div><input type="range" min="-70" max="-55" step="1" value="-60" id="startV" data-precision="0"><div class="ticks"><span>−70</span><span>-55</span></div></div>
+<div class="control"><div class="row"><label for="tau">时间常数 τ  ·  ms</label><output for="tau" id="tauv"></output></div><input type="range" min="5" max="50" step="1" value="20" id="tau" data-precision="0"><div class="ticks"><span>5</span><span>50</span></div></div>
+<div class="eq">V(t) = −70 + <span id="delta"></span>e<sup>−t/<span id="decay"></span></sup></div>
+<div class="readouts" aria-live="polite">
+<div><span>经过 20 毫秒</span><b id="twenty"></b></div>
+<div><span>扰动衰减一半所需时间</span><b id="half"></b></div>
+</div>
+<div class="buttons"><button data-setting="-60,40">试试 τ = 40 ms</button><button data-reset>恢复原例</button></div>
+</div></div>
+<details><summary>补充计算 · 如何求出恢复时间？</summary>
+<p>令 u(t) = V(t) − Vᵣ，Vᵣ = −70 mV。把 τu′ = −u 两边乘以 e 的 t/τ 次方，再除以 τ，就能把左边写成乘积的导数。</p>
+<div class="eq">d[e<sup>t/τ</sup>u(t)] / dt = e<sup>t/τ</sup> [u′(t) + u(t)/τ] = 0.</div>
+<p>因此 e 的 t/τ 次方乘以 u(t) 始终等于 u(0)。若 u(0) ≠ 0，要求剩余扰动的比例为 q，取 0 &lt; q &lt; 1，就有</p>
+<div class="eq">q = u(t) / u(0) = e<sup>−t/τ</sup>,　t = τ ln(1/q).</div>
+<p>取 q = 1/2 得到 τ ln 2。第 1.15 节的练习 3 取 q = 1/10，得到 τ ln 10。若初始扰动为零，膜电位始终为 −70 mV，剩余比例无定义。</p>
+<div class="readouts"><div><span>20 毫秒后的剩余比例</span><b id="remaining"></b></div>
+<div><span>剩下 10% 所需时间</span><b id="tenth"></b></div></div>
+</details></section>
+<p class="sml" style="margin-bottom:18px">两个实验沿用原文的初始读数、滑块范围与公式。展开各项下方的补充计算，可核对推导。</p>
+<footer><a href="1zh.html">← 返回第一讲</a><a href="#top">回到顶部 ↑</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+const put=(n,v)=>{$(n).textContent=String(v)};
+const fmt=(v,k=6)=>(Math.abs(v)<.5*10**(-k)?0:v).toFixed(k).replace('-','−');
+const incoming=new URLSearchParams(location.search),langPath=$('lang').getAttribute('href');
+const sliders=all('input[type="range"]');
+const ink='#102f48',grey='#547585',rule='#cbdddc',orange='#b65418',blue='#2269a4',teal='#007972',purple='#75519c';
+function setAttrs(n,values){for(const [k,v] of Object.entries(values))n.setAttribute(k,v);return n}
+function append(parent,tag,txt,attrs={}){
+ const el=document.createElementNS(parent.namespaceURI,tag);setAttrs(el,attrs);
+ if(txt!==null)el.textContent=txt;parent.append(el);return el;
+}
+function label(parent,x,y,s,anchor='middle',c=ink){return append(parent,'text',s,{x,y,'text-anchor':anchor,fill:c})}
+function path(parent,d,color=rule,width=1,attrs={}){return append(parent,'path',null,{d,stroke:color,'stroke-width':width,fill:'none',...attrs})}
+function line(parent,x,y,X,Y,color=rule,width=1,dash=false){return path(parent,'M'+x+' '+y+' L'+X+' '+Y,color,width,dash?{'stroke-dasharray':'4 4'}:{})}
+function circle(parent,cx,cy,r,fill,stroke='none',width=1){return append(parent,'circle',null,{cx,cy,r,fill,stroke,'stroke-width':width})}
+function trace(parent,n,point,c,w){return path(parent,Array.from({length:n+1},(_,i)=>(i?'L':'M')+point(i/n).join(' ')).join(' '),c,w)}
+function pressed(el,v){el.setAttribute('aria-pressed',String(v))}
+function bind(el,cb){el.onclick=()=>{cb();switchLink()}}
+function val(id){return Number($(id).value)}
+function showValue(id,name,text){put(name,text);$(id).setAttribute('aria-valuetext',text)}
+const timesA=[10,35,60,85],timesB=[10,12,14,16];
+function firing(n,ms){return {rate:1000*n/ms,times:Array.from({length:n},(_,i)=>(i+.5)*ms/n)}}
+function decay(v,tau,t){return -70+(v+70)*Math.exp(-t/tau)}
+function reach(v,tau,q){return v===-70?null:-tau*Math.log(q)}
+function clear(id){const el=$(id);el.replaceChildren();return el}
+function showRate(n){
+ const g=clear('train'),ms=val('windowMs');
+ for(const b of all('[data-window]'))pressed(b,+b.dataset.window===ms);
+ const {rate,times}=firing(n,ms);
+ line(g,12,54,308,54,grey,1.1);
+ for(const t of times){const x=12+296*t/ms;line(g,x,54,x,15,blue,2)}
+ for(let i=0;i<=4;i++)label(g,12+74*i,73,ms*i/4,i===0?'start':i===4?'end':'middle');
+ label(g,160,95,'时间 (ms)');
+ put('division',n+' / '+ms/1000);put('hz',rate)
+}
+function showPair(){
+ const g=clear('pair');
+ [timesA,timesB].forEach((ts,i)=>{
+  const y=36+41*i;
+  label(g,10,y-10,i?'B':'A','start',i?purple:teal);
+  line(g,32,y,320,y,grey);
+  for(const t of ts){const x=32+2.88*t;line(g,x,y,x,y-26,i?purple:teal,2.35)}
+ });
+ for(let i=0;i<=5;i++)label(g,32+57.6*i,96,20*i);
+ label(g,176,120,'时间 (ms)')
+}
+function showMembrane(v,tau){
+ const g=clear('curve');
+ const x=t=>45+277*t/100,y=v=>168-6.3*(v+70);
+ for(let n=-70;n<=-50;n+=5){
+  line(g,45,y(n),322,y(n),rule);label(g,37,y(n)+4,'−'+(-n),'end');
+ }
+ line(g,45,168,322,168,orange,1.75,true);
+ line(g,45,29,45,179,grey);line(g,45,179,322,179,grey);
+ line(g,x(20),29,x(20),179,grey,1,true);
+ for(let t=0;t<=100;t+=20)label(g,x(t),195,t);
+ label(g,45,17,'膜电位 (mV)','start');label(g,184,216,'时间 (ms)');
+ trace(g,200,t=>[x(100*t),y(decay(v,tau,100*t))],blue,2.8);
+ circle(g,x(20),y(decay(v,tau,20)),4.5,blue,'white',1.3);
+ put('delta',v+70);put('decay',tau);put('twenty',fmt(decay(v,tau,20),2)+' mV');
+ for(const [id,q]of [['half',.5],['tenth',.1]]){
+  const t=reach(v,tau,q);put(id,t===null?'无扰动':fmt(t,2)+' ms')
+ }
+ put('remaining',v===-70?'未定义':fmt(100*Math.exp(-20/tau),2)+'%')
+}
+const renderers={rate:showRate,membrane:showMembrane};
+function mark(){
+ const g=clear('mark');line(g,10,89,126,89,'#ffcb7e',1,true);
+ trace(g,80,u=>[10+116*u,89-70*Math.exp(-5*u)],'#8decd7',2.4);
+ circle(g,33.2,89-70/Math.E,4,'#ffcb7e')
+}
+showPair();
+if(['100','200','1000'].includes(incoming.get('windowMs')))$('windowMs').value=incoming.get('windowMs');
+
+function switchLink(){
+ const q=new URLSearchParams();q.set('windowMs',$('windowMs').value);for(const s of sliders)q.set(s.id,s.value);
+ q.set('details',all('details[open]').map(t=>t.closest('section').id).join(','));
+ $('lang').href=langPath+'?'+q.toString()+location.hash
+}
+for(const section of all('section')){
+ const render=renderers[section.id],controls=Array.from(section.querySelectorAll('input[type=range]'));
+ function refresh(){
+  for(const s of controls)showValue(s.id,s.id+'v',fmt(+s.value,Number(s.dataset.precision||2)));
+  for(const b of section.querySelectorAll('[data-setting]'))pressed(b,b.dataset.setting.split(',').every((a,j)=>+a===+controls[j].value));
+  render(...controls.map(s=>+s.value));switchLink()
+ }
+ for(const b of section.querySelectorAll('[data-setting]'))bind(b,()=>{b.dataset.setting.split(',').forEach((a,j)=>controls[j].value=a);refresh()});
+ for(const b of section.querySelectorAll('[data-reset]'))bind(b,()=>{for(const s of controls)s.value=s.defaultValue;if(section.id==='rate')$('windowMs').value='200';refresh()});
+ for(const b of section.querySelectorAll('[data-window]'))bind(b,()=>{$('windowMs').value=b.dataset.window;refresh()});
+ for(const s of controls){
+  const v=incoming.get(s.id);if(v!==null&&Number.isFinite(+v)&&+v>=+s.min&&+v<=+s.max)s.value=v;
+  s.oninput=refresh;
+ }
+ refresh()
+}
+for(const d of all('details')){
+ d.open=(incoming.get('details')||'').split(',').includes(d.closest('section').id);
+ d.addEventListener('toggle',switchLink)
+}
+mark();switchLink();window.addEventListener('hashchange',switchLink)
+</script></body></html>

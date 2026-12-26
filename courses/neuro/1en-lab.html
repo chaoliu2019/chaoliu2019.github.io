@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecture 1 · What Is a Neuron? From Biological Cells to Mathematical Models</title>
+<style>
+:root{--navy:#102f48;--teal:#007972;--mint:#8fe9d8;--mist:#eff8f6;--rule:#cbdedc;--orange:#b85317;--blue:#276da6;--grey:#496578;--violet:#75519c;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:#f6f9f8;color:var(--navy);font:16px/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.25;text-wrap:balance}
+h1{font-size:clamp(26px,3.3vw,43px);letter-spacing:-.02em}
+h2{font-size:clamp(21px,2.3vw,29px);margin:6px 0 9px}
+h1:lang(en),h2:lang(en){font-family:var(--serif)}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+button,input,summary{cursor:pointer;font:inherit}
+:focus-visible{outline:3px solid #de7921;outline-offset:4px}
+button{font-size:14px;line-height:1.3;padding:8px 11px;background:white;border:1px solid var(--rule);border-radius:6px;color:var(--navy);font-weight:600}
+button:hover{border-color:var(--teal);background:var(--mist)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.wrap{width:min(1110px,93%);margin:auto}
+header{background:var(--navy);color:white}
+.row,nav,.buttons,.ticks,footer,.lead,.headlinks,.legend{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lead{padding:17px 0 25px;flex-wrap:nowrap;gap:20px}
+.lead svg{width:136px;flex-shrink:0}
+header .row{padding:18px 0 0;line-height:1.4}
+header a{color:var(--mint);font-size:14px}
+.headlinks{gap:18px}
+.eyebrow,.num{font-size:13px;color:var(--mint);font-weight:750;letter-spacing:.095em}
+.num{color:var(--teal);letter-spacing:.04em}
+nav{justify-content:flex-start;gap:8px 26px;padding:18px 0 0;font-size:15px}
+nav a{padding:3px 0;text-decoration:none;border-bottom:1px solid var(--teal)}
+section{margin:25px 0 34px;background:white;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.intro{padding:22px 27px 19px;border-bottom:1px solid var(--rule)}
+.intro p{color:var(--grey);max-width:none}
+.intro .row a{font-size:14px}
+.grid{display:grid;grid-template-columns:1.04fr 1fr}
+.grid>*{min-width:0;padding:23px 27px}
+.grid>:first-child{border-right:1px solid var(--rule);background:linear-gradient(165deg,#eff9f6,#fbfdfd)}
+figure,.panel{display:flex;flex-direction:column;justify-content:center;gap:14px}
+figure{align-items:stretch}
+svg{display:block;width:100%;height:auto;overflow:visible;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--navy)}
+figure svg{max-width:490px;margin:0 auto}
+.ticks,figcaption,.sml,footer{font-size:14px;line-height:1.5;color:var(--grey)}
+.ticks{font-size:13px;margin-top:1px}
+.control .row{gap:4px 8px}
+label{font-size:15px;font-weight:650}
+output,b{font-weight:650}
+output{color:var(--teal);font:650 17px ui-monospace,monospace;white-space:nowrap}
+input[type=range]{height:25px;width:100%;accent-color:var(--teal);display:block;margin:4px 0 0}
+.buttons{justify-content:flex-start;gap:7px}
+.legend{justify-content:center;gap:9px 20px;font:17px Georgia,serif}
+.legend span{white-space:nowrap}
+.legend span:before{display:inline-block;content:"";vertical-align:middle;width:23px;border-top:3px solid currentColor;margin-right:6px}
+.orange{color:var(--orange)}.blue{color:var(--blue)}.teal{color:var(--teal)}.violet{color:var(--violet)}
+.math,.eq{font:18px/1.4 Georgia,"Times New Roman","Songti SC",serif;overflow-wrap:anywhere}
+.eq{font-size:19px}
+sub,sup{line-height:0;font-size:.72em}
+.key{padding:11px 13px;border-left:3px solid var(--teal);background:var(--mist);font-size:15px}
+.box{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
+.box div{border:1px solid var(--rule);border-radius:6px;display:grid;min-width:0;padding:5px 0}
+.box b{font-size:18px}
+.box span{font:italic 18px/1.3 Georgia,serif}
+.readouts>div{display:flex;align-items:baseline;justify-content:space-between;gap:4px 8px;padding:6px 0;border-top:1px solid var(--rule);flex-wrap:wrap}
+.readouts>div:first-child{padding-top:0;border:0}
+.readouts b{font-size:18px}
+.readouts .math{white-space:nowrap}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:16px}
+th,td{padding:5px 3px}
+th{font-size:14px;font-weight:620;line-height:1.28}
+tr+tr,tbody tr:first-child{border-top:1px solid var(--rule)}
+tbody th,thead th:first-child{text-align:left}
+table button{padding:4px 8px;min-width:56px}
+tr.active{background:var(--mist)}
+.selected{border:1px solid var(--rule);background:white;padding:11px 13px;border-radius:7px}
+.selected .row{gap:5px}
+.selected .row+.row{margin-top:4px}
+.selected b{font-size:17px}
+details{border-top:1px solid var(--rule);padding:14px 27px;font-size:15px}
+summary{color:var(--teal);font-weight:650}
+details p{margin:8px 0;max-width:none}
+details .eq{margin:7px 0}
+footer{padding:0 0 34px}
+@media(max-width:970px){.intro,.grid>*,details{padding-inline:18px}.grid{grid-template-columns:1fr 1fr}.box b{font-size:16px}}
+@media(max-width:800px){.lead svg{width:90px}.grid{grid-template-columns:1fr}.grid>:first-child{border-right:none;border-bottom:1px solid var(--rule)}.grid>*{padding-block:18px}.wrap{width:min(635px,94%)}.lead{padding:16px 0 22px}nav{gap:9px 18px}section{margin:20px 0}.intro{padding-top:17px;padding-bottom:14px}.grid .panel{order:-1;border-bottom:1px solid var(--rule)}.grid>figure{border-bottom:0}.box b{font-size:18px}section>.grid>figure{order:-2;border-bottom:1px solid var(--rule)}section>.grid>.panel{border-bottom:none}}
+@media(max-width:535px){.lead svg{display:none}.eyebrow{font-size:11px;letter-spacing:.04em}.headlinks{gap:11px}header a,nav,.intro .row a,.num{font-size:13px}nav{gap:7px 15px}.legend{font-size:15px;gap:7px 12px}.grid>*,.intro,details{padding-inline:13px}button{font-size:13px;padding-inline:9px}body{font-size:15px}.grid>figure{padding-inline:11px}output{font-size:15px}.legend span:before{width:17px}.eq,.math,.selected b{font-size:17px}.ticks,.sml,figcaption{font-size:13px}.box b{font-size:15px}th{font-size:13px}table{font-size:14px}.box{gap:3px}.control .row label{font-size:14px}}
+@media(max-width:355px){.intro .row{gap:4px}.intro .row a,.headlinks a,.num{font-size:12px}.box b{font-size:14px}table button{min-width:44px;padding-inline:5px}.selected{padding:9px}}
+@media print{body{background:white}.wrap{width:100%}button:not(table button),input,nav,header a,footer,.ticks{display:none}section{break-inside:avoid}.grid{grid-template-columns:1fr 1fr}*{print-color-adjust:exact}header{padding:0 16px}}
+:root{--blue:#22669b;--orange:#ad4d12;--violet:#78569f}
+body{overflow-wrap:anywhere}
+.lead h1{max-width:850px}
+.lead svg{width:116px}
+nav{column-gap:19px}
+[hidden]{display:none!important}
+button:disabled{opacity:.42;cursor:default}
+figure svg text{font-size:12px}
+.readouts b, .compact td {font:600 15px ui-monospace,monospace}
+.readouts b{font-size:16px}
+figure .buttons{justify-content:center}
+h3{font-size:16px}
+.panel{gap:19px}
+@media(max-width:535px){table button{min-width:42px}input[type=range]{height:32px}}
+.legend{font:15px -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;gap:7px 14px}
+.box b{font:600 16px ui-monospace,monospace}
+.key{line-height:1.6}
+table button{min-height:35px}
+figcaption{line-height:1.6}
+@media(max-width:440px){.panel{gap:14px}.readouts b{font-size:14px}.eq{font-size:16px}}
+figure svg text{font-size:14px}
+.readouts .math{white-space:normal}
+h1,h2,h3,th{overflow-wrap:normal}
+.math{overflow-wrap:anywhere}
+</style></head>
+<body id="top">
+<header><div class="wrap"><div class="row"><span class="eyebrow">MATH NEUROSCIENCE &nbsp; / &nbsp; 01 &nbsp; · &nbsp; LAB</span>
+<div class="headlinks"><a href="1en.html">← Study</a><a id="lang" hreflang="zh-Hans" href="1zh-lab.html">中文</a></div></div>
+<div class="lead"><h1>What Is a Neuron? From Biological Cells to Mathematical Models</h1>
+<svg viewBox="0 0 136 108" aria-hidden="true" id="mark"></svg></div></div></header>
+<main class="wrap">
+<nav aria-label="Go to experiment"><a href="#rate">1.8　Mean firing rate</a><a href="#membrane">1.9　Membrane recovery</a></nav>
+<section id="rate">
+<div class="intro"><div class="row"><span class="num">§ 1.8 &nbsp;/&nbsp; Source experiment</span><a href="1en.html#step=r0953">Derivation ↗</a></div>
+<h2>Firing rate experiment</h2>
+<p>Suppose you count 10 spikes in 0.2 seconds. What happens to the mean firing rate if the same count occurs in just 0.1 seconds?</p></div>
+<div class="grid">
+<figure>
+<svg id="train" role="img" viewBox="0 0 320 101" aria-label="Spike train in the observation window"></svg>
+<figcaption>The spike locations are illustrative. This model computes only the mean firing rate. It ignores physiological constraints such as the refractory period.</figcaption>
+</figure>
+<div class="panel">
+<div class="control"><div class="row"><label id="windowName" for="windowMs">Observation window</label></div>
+<div class="buttons" role="group" aria-labelledby="windowName" style="margin-top:6px">
+<select id="windowMs" hidden><option value="100">0.1 s</option><option value="200" selected>0.2 s</option><option value="1000">1 s</option></select>
+<button type="button" data-window="100">0.1 s</button><button type="button" data-window="200">0.2 s</button><button type="button" data-window="1000">1 s</button></div></div>
+<div class="control"><div class="row"><label for="spikes">Number of spikes</label><output for="spikes" id="spikesv"></output></div><input type="range" min="0" max="25" step="1" value="10" id="spikes" data-precision="0"><div class="ticks"><span>0</span><span>25</span></div></div>
+<div class="key" aria-live="polite"><div>Mean firing rate</div><div class="eq">r = n / T = <span id="division"></span> = <b id="hz"></b> Hz</div></div>
+<div class="buttons"><button data-reset>Reset example</button></div>
+</div></div>
+<details><summary>Extra calculation · Do equal rates imply equal spike times?</summary>
+<p>Section 1.8.2 gives two spike trains. A fires at 10, 35, 60 and 85 ms. B fires at 10, 12, 14 and 16 ms. Both fire four times in 100 ms, so both have a mean rate of 4 / 0.1 = 40 Hz.</p>
+<svg role="img" id="pair" viewBox="0 0 340 127" style="max-width:520px;margin:auto" aria-label="Two spike trains with equal rates"></svg>
+<p>Consecutive spikes are 25 ms apart in A and just 2 ms apart in B. Knowing only n and T leaves these intervals undetermined.</p></details></section>
+<section id="membrane"><div class="intro"><div class="row"><span class="num">§ 1.9 &nbsp;/&nbsp; Source experiment</span><a href="1en.html#step=r1057">Derivation ↗</a></div>
+<h2>Recovery of the membrane potential</h2>
+<p>The initial potential is −60 mV and the resting potential is −70 mV. If the time constant doubles from 20 to 40 ms, how much of the initial disturbance remains after 20 ms?</p></div>
+<div class="grid">
+<figure>
+<svg id="curve" role="img" viewBox="0 0 340 220" aria-label="Membrane potential over time"></svg>
+<div class="legend"><span class="blue">V(t)</span><span class="orange">Resting potential</span></div>
+<figcaption>This passive subthreshold model omits action potentials and nonlinear ion-channel dynamics.</figcaption>
+</figure>
+<div class="panel">
+<div class="control"><div class="row"><label for="startV">Initial potential V(0)  ·  mV</label><output for="startV" id="startVv"></output></div><input type="range" min="-70" max="-55" step="1" value="-60" id="startV" data-precision="0"><div class="ticks"><span>−70</span><span>-55</span></div></div>
+<div class="control"><div class="row"><label for="tau">Time constant τ  ·  ms</label><output for="tau" id="tauv"></output></div><input type="range" min="5" max="50" step="1" value="20" id="tau" data-precision="0"><div class="ticks"><span>5</span><span>50</span></div></div>
+<div class="eq">V(t) = −70 + <span id="delta"></span>e<sup>−t/<span id="decay"></span></sup></div>
+<div class="readouts" aria-live="polite">
+<div><span>After 20 ms</span><b id="twenty"></b></div>
+<div><span>Time to halve the disturbance</span><b id="half"></b></div>
+</div>
+<div class="buttons"><button data-setting="-60,40">Try τ = 40 ms</button><button data-reset>Reset example</button></div>
+</div></div>
+<details><summary>Extra calculation · How long does recovery take?</summary>
+<p>Write u(t) = V(t) − Vᵣ with Vᵣ = −70 mV. Multiply τu′ = −u by exp(t/τ) and divide by τ to obtain a product derivative.</p>
+<div class="eq">d[e<sup>t/τ</sup>u(t)] / dt = e<sup>t/τ</sup> [u′(t) + u(t)/τ] = 0.</div>
+<p>Thus exp(t/τ) times u(t) always equals u(0). For u(0) ≠ 0 and a remaining fraction q between zero and one,</p>
+<div class="eq">q = u(t) / u(0) = e<sup>−t/τ</sup>,　t = τ ln(1/q).</div>
+<p>Setting q = 1/2 gives τ ln 2. Exercise 3 in Section 1.15 uses q = 1/10, giving τ ln 10. With zero initial disturbance the potential stays at −70 mV, so there is no nonzero initial disturbance to divide by.</p>
+<div class="readouts"><div><span>Fraction remaining after 20 ms</span><b id="remaining"></b></div>
+<div><span>Time to reach 10%</span><b id="tenth"></b></div></div>
+</details></section>
+<p class="sml" style="margin-bottom:18px">Both experiments use the initial readings, slider ranges and equations from the source. Expand the extra calculations to check the derivations.</p>
+<footer><a href="1en.html">← Back to Lecture 1</a><a href="#top">Top ↑</a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),all=q=>Array.from(document.querySelectorAll(q));
+const put=(n,v)=>{$(n).textContent=String(v)};
+const fmt=(v,k=6)=>(Math.abs(v)<.5*10**(-k)?0:v).toFixed(k).replace('-','−');
+const incoming=new URLSearchParams(location.search),langPath=$('lang').getAttribute('href');
+const sliders=all('input[type="range"]');
+const ink='#102f48',grey='#547585',rule='#cbdddc',orange='#b65418',blue='#2269a4',teal='#007972',purple='#75519c';
+function setAttrs(n,values){for(const [k,v] of Object.entries(values))n.setAttribute(k,v);return n}
+function append(parent,tag,txt,attrs={}){
+ const el=document.createElementNS(parent.namespaceURI,tag);setAttrs(el,attrs);
+ if(txt!==null)el.textContent=txt;parent.append(el);return el;
+}
+function label(parent,x,y,s,anchor='middle',c=ink){return append(parent,'text',s,{x,y,'text-anchor':anchor,fill:c})}
+function path(parent,d,color=rule,width=1,attrs={}){return append(parent,'path',null,{d,stroke:color,'stroke-width':width,fill:'none',...attrs})}
+function line(parent,x,y,X,Y,color=rule,width=1,dash=false){return path(parent,'M'+x+' '+y+' L'+X+' '+Y,color,width,dash?{'stroke-dasharray':'4 4'}:{})}
+function circle(parent,cx,cy,r,fill,stroke='none',width=1){return append(parent,'circle',null,{cx,cy,r,fill,stroke,'stroke-width':width})}
+function trace(parent,n,point,c,w){return path(parent,Array.from({length:n+1},(_,i)=>(i?'L':'M')+point(i/n).join(' ')).join(' '),c,w)}
+function pressed(el,v){el.setAttribute('aria-pressed',String(v))}
+function bind(el,cb){el.onclick=()=>{cb();switchLink()}}
+function val(id){return Number($(id).value)}
+function showValue(id,name,text){put(name,text);$(id).setAttribute('aria-valuetext',text)}
+const timesA=[10,35,60,85],timesB=[10,12,14,16];
+function firing(n,ms){return {rate:1000*n/ms,times:Array.from({length:n},(_,i)=>(i+.5)*ms/n)}}
+function decay(v,tau,t){return -70+(v+70)*Math.exp(-t/tau)}
+function reach(v,tau,q){return v===-70?null:-tau*Math.log(q)}
+function clear(id){const el=$(id);el.replaceChildren();return el}
+function showRate(n){
+ const g=clear('train'),ms=val('windowMs');
+ for(const b of all('[data-window]'))pressed(b,+b.dataset.window===ms);
+ const {rate,times}=firing(n,ms);
+ line(g,12,54,308,54,grey,1.1);
+ for(const t of times){const x=12+296*t/ms;line(g,x,54,x,15,blue,2)}
+ for(let i=0;i<=4;i++)label(g,12+74*i,73,ms*i/4,i===0?'start':i===4?'end':'middle');
+ label(g,160,95,'Time (ms)');
+ put('division',n+' / '+ms/1000);put('hz',rate)
+}
+function showPair(){
+ const g=clear('pair');
+ [timesA,timesB].forEach((ts,i)=>{
+  const y=36+41*i;
+  label(g,10,y-10,i?'B':'A','start',i?purple:teal);
+  line(g,32,y,320,y,grey);
+  for(const t of ts){const x=32+2.88*t;line(g,x,y,x,y-26,i?purple:teal,2.35)}
+ });
+ for(let i=0;i<=5;i++)label(g,32+57.6*i,96,20*i);
+ label(g,176,120,'Time (ms)')
+}
+function showMembrane(v,tau){
+ const g=clear('curve');
+ const x=t=>45+277*t/100,y=v=>168-6.3*(v+70);
+ for(let n=-70;n<=-50;n+=5){
+  line(g,45,y(n),322,y(n),rule);label(g,37,y(n)+4,'−'+(-n),'end');
+ }
+ line(g,45,168,322,168,orange,1.75,true);
+ line(g,45,29,45,179,grey);line(g,45,179,322,179,grey);
+ line(g,x(20),29,x(20),179,grey,1,true);
+ for(let t=0;t<=100;t+=20)label(g,x(t),195,t);
+ label(g,45,17,'Membrane potential (mV)','start');label(g,184,216,'Time (ms)');
+ trace(g,200,t=>[x(100*t),y(decay(v,tau,100*t))],blue,2.8);
+ circle(g,x(20),y(decay(v,tau,20)),4.5,blue,'white',1.3);
+ put('delta',v+70);put('decay',tau);put('twenty',fmt(decay(v,tau,20),2)+' mV');
+ for(const [id,q]of [['half',.5],['tenth',.1]]){
+  const t=reach(v,tau,q);put(id,t===null?'No disturbance':fmt(t,2)+' ms')
+ }
+ put('remaining',v===-70?'No ratio':fmt(100*Math.exp(-20/tau),2)+'%')
+}
+const renderers={rate:showRate,membrane:showMembrane};
+function mark(){
+ const g=clear('mark');line(g,10,89,126,89,'#ffcb7e',1,true);
+ trace(g,80,u=>[10+116*u,89-70*Math.exp(-5*u)],'#8decd7',2.4);
+ circle(g,33.2,89-70/Math.E,4,'#ffcb7e')
+}
+showPair();
+if(['100','200','1000'].includes(incoming.get('windowMs')))$('windowMs').value=incoming.get('windowMs');
+
+function switchLink(){
+ const q=new URLSearchParams();q.set('windowMs',$('windowMs').value);for(const s of sliders)q.set(s.id,s.value);
+ q.set('details',all('details[open]').map(t=>t.closest('section').id).join(','));
+ $('lang').href=langPath+'?'+q.toString()+location.hash
+}
+for(const section of all('section')){
+ const render=renderers[section.id],controls=Array.from(section.querySelectorAll('input[type=range]'));
+ function refresh(){
+  for(const s of controls)showValue(s.id,s.id+'v',fmt(+s.value,Number(s.dataset.precision||2)));
+  for(const b of section.querySelectorAll('[data-setting]'))pressed(b,b.dataset.setting.split(',').every((a,j)=>+a===+controls[j].value));
+  render(...controls.map(s=>+s.value));switchLink()
+ }
+ for(const b of section.querySelectorAll('[data-setting]'))bind(b,()=>{b.dataset.setting.split(',').forEach((a,j)=>controls[j].value=a);refresh()});
+ for(const b of section.querySelectorAll('[data-reset]'))bind(b,()=>{for(const s of controls)s.value=s.defaultValue;if(section.id==='rate')$('windowMs').value='200';refresh()});
+ for(const b of section.querySelectorAll('[data-window]'))bind(b,()=>{$('windowMs').value=b.dataset.window;refresh()});
+ for(const s of controls){
+  const v=incoming.get(s.id);if(v!==null&&Number.isFinite(+v)&&+v>=+s.min&&+v<=+s.max)s.value=v;
+  s.oninput=refresh;
+ }
+ refresh()
+}
+for(const d of all('details')){
+ d.open=(incoming.get('details')||'').split(',').includes(d.closest('section').id);
+ d.addEventListener('toggle',switchLink)
+}
+mark();switchLink();window.addEventListener('hashchange',switchLink)
+</script></body></html>

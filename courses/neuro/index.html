@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102f48">
+  <title>从零开始的数学神经科学 · 刘超</title>
+  <meta name="description" content="从细胞、神经元到膜电位方程与神经网络。中英文视频、讲义、逐步动画图解和交互实验。Bilingual mathematical neuroscience lectures with illustrated guides, notes and interactive labs.">
+  <link rel="alternate" hreflang="en" href="index.html?lang=en">
+  <link rel="alternate" hreflang="zh-CN" href="./">
+  <link rel="stylesheet" href="catalog.css">
+<style>
+@media(max-width:970px){.series-switch{flex-wrap:wrap;gap:0 21px}.series-switch a{white-space:normal}}
+@media(max-width:740px){html[lang=en] .series-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}html[lang=en] .series-switch a{align-self:stretch;overflow-wrap:anywhere;font-size:clamp(12px,3.3vw,14px);padding:10px 0 8px}}
+@media(max-width:570px){html:not([lang=en]) .series-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}html:not([lang=en]) .series-switch a{white-space:nowrap;font-size:clamp(12px,3.4vw,14px);padding:10px 0 8px}}
+</style>
+</head>
+<body>
+  <a class="skip" href="#library" data-en="Skip to lectures">跳到课程目录</a>
+  <header>
+    <div class="box">
+      <svg class="surface" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 185" aria-hidden="true" fill="none" stroke="#95e6d3" stroke-width="2">
+<path d="M23 92H211M115 5V179" stroke="#415f71" stroke-width="1"/>
+<circle cx="115" cy="92" r="84" stroke="#497685" stroke-dasharray="2 5"/>
+<path d="M78 6C78 43 35 55 44 91Q46 101 64 101H94C113 101 99 77 115 77C132 77 118 101 137 101H166Q187 101 186 87C187 54 152 43 152 6" fill="#194457"/>
+<path d="M31 154Q115 105 199 154M38 160Q115 116 192 160" stroke="#56adab"/>
+<g stroke="#ffd096"><circle cx="81" cy="71" r="12"/><circle cx="119" cy="40" r="12"/><circle cx="148" cy="68" r="12"/></g>
+<g stroke="none" fill="#ffe2ae"><circle cx="119" cy="35" r="3"/><circle cx="114" cy="43" r="3"/><circle cx="124" cy="43" r="3"/><circle cx="81" cy="66" r="3"/><circle cx="76" cy="74" r="3"/><circle cx="86" cy="74" r="3"/><circle cx="148" cy="63" r="3"/><circle cx="143" cy="71" r="3"/><circle cx="153" cy="71" r="3"/><circle cx="110" cy="92" r="3"/><circle cx="119" cy="99" r="3"/><circle cx="112" cy="111" r="3"/><circle cx="128" cy="114" r="3"/><circle cx="99" cy="118" r="3"/></g>
+<path stroke="#9be8df" stroke-width="6" stroke-linecap="round" d="M81 126l3 18m10-19 2 17m39-17-2 17m15-16-3 18"/>
+</svg>
+      <div class="top">
+        <div class="kicker" lang="en">MATHEMATICAL NEUROSCIENCE</div>
+        <nav class="tools" aria-label="导航">
+          <a id="home" href="../../index-zh.html" data-en="← Home">← 个人主页</a>
+          <a id="language" lang="en" hreflang="en" href="index.html?lang=en">English</a>
+        </nav>
+      </div>
+      <h1 data-en="Mathematical Neuroscience from Scratch">从零开始的数学神经科学</h1>
+      <p data-en="How does a signal cross the gap between two neurons? Follow the red dot through a synapse, then model how membrane voltage returns to rest.">神经元之间隔着一道缝，信号怎样传过去？跟着红点看一次突触传递，再用微分方程算出膜电位怎样回到静息值。</p>
+    </div>
+  </header>
+    <nav class="series-switch" aria-label="课程系列">
+      <a id="bkl" href="../index.html" data-en="The BKL Conjecture">BKL 猜想</a>
+      <a id="riemann" href="../riemann/" data-en="Riemannian Geometry">黎曼几何</a>
+      <a id="gr" href="../gr/" data-en="General Relativity">广义相对论</a>
+      <a id="qm" href="../qm/" data-en="Quantum Mechanics">量子力学</a>
+      <a id="neuro" href="index.html" aria-current="page" data-en="Mathematical Neuroscience">数学神经科学</a>
+    </nav>
+  <main id="library">
+    <article id="lecture-1">
+      <div class="num">01</div>
+      <div>
+        <h2>什么是神经元？大脑究竟是由什么组成的？</h2>
+        <p lang="en">What Is a Neuron? From Biological Cells to Mathematical Models</p>
+        <div class="meta"><span data-en="23 sections">23 节</span><span data-en="51 pages of notes">51 页讲义</span><span data-en="178 formulas">178 条公式</span><span data-en="14 diagrams">14 幅图解</span><span data-en="65 steps">65 步指读</span></div>
+        <div class="row" data-id="1zh">
+          <a class="go" href="1zh.html"><b data-en="Chinese">中文学习页</b><span>1:24:57</span></a>
+          <div class="actions">
+            <a class="video" href="1zh.html#captions" data-en="Transcript">章节与字幕</a>
+            <a href="1zh.pdf" data-en="PDF notes">中文讲义</a>
+            <a href="1zh-guide.pdf" data-en="Guidebook">图解手册</a>
+            <a href="1zh.html#formulas" data-en="Formulas">公式索引</a>
+            <a href="1zh.html#motion" data-en="Diagrams">动画索引</a>
+            <a href="1zh-lab.html" data-en="Lab">交互实验</a>
+          </div>
+        </div>
+        <div class="row" data-id="1en" lang="en">
+          <a class="go" href="1en.html"><b>English</b><span>1:23:28</span></a>
+          <div class="actions">
+            <a class="video" href="1en.html#captions">Transcript</a>
+            <a href="1en.pdf">PDF notes</a>
+            <a href="1en-guide.pdf">Guidebook</a>
+            <a href="1en.html#formulas">Formulas</a>
+            <a href="1en.html#motion">Diagrams</a>
+            <a href="1en-lab.html">Lab</a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer data-en="Select a step, then switch languages to revisit it in the other video.">在学习页点选一步，再切换语言，可以回到另一版的同一处。</footer>
+  <script src="sources.js"></script>
+  <script>
+(() => {
+  const en = new URLSearchParams(location.search).get('lang') === 'en';
+  const selector = document.getElementById('language');
+  if(en){
+    document.documentElement.lang='en';
+    document.title='Mathematical Neuroscience from Scratch · Chao Liu';
+    document.getElementById('home').href='../../index.html';
+    document.getElementById('bkl').href='../index.html?lang=en';
+    document.getElementById('riemann').href='../riemann/index.html?lang=en';
+    document.getElementById('gr').href='../gr/index.html?lang=en';
+    document.getElementById('qm').href='../qm/index.html?lang=en';
+    document.getElementById('neuro').href='index.html?lang=en';
+    document.querySelector('.tools').setAttribute('aria-label','Navigation');
+    document.querySelector('.series-switch').setAttribute('aria-label','Video courses');
+    document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en);
+    Object.assign(selector,{lang:'zh-CN',hreflang:'zh-CN',textContent:'中文'});
+    document.querySelectorAll('article').forEach(article=>{
+      const a=article.querySelector('h2'),b=article.querySelector('p');
+      [a.textContent,b.textContent]=[b.textContent,a.textContent];
+      b.lang='zh-CN';
+      article.querySelector('.row').before(article.querySelector('[data-id$="en"]'));
+    });
+  }
+  function anchor(){
+    const hash=/^#lecture-\d+$/.test(location.hash)?location.hash:'';
+    selector.href=(en?'index.html':'index.html?lang=en')+hash;
+  }
+  anchor();
+  window.addEventListener('hashchange',anchor);
+  document.querySelectorAll('.row').forEach(row=>{
+    const id=row.dataset.id, medium=id.endsWith('en')?'English':en?'Chinese':'中文';
+    const source=(window.RG_MEDIA||{})[id];
+    const video=row.querySelector('.video');
+    if(source && /^BV[a-zA-Z0-9]{10}$/.test(source.bvid)){
+      video.href='https://www.bilibili.com/video/'+source.bvid+'/';
+      video.target='_blank';
+      video.rel='noopener';
+      video.textContent=(en||id.endsWith('en'))?'Full video':'完整视频';
+    }
+    row.querySelectorAll('a').forEach(link=>{
+      const number=parseInt(id,10), label=en||id.endsWith('en')?'Lecture '+number+', '+medium:'第'+number+'讲，中文';
+      link.setAttribute('aria-label',label+' · '+link.textContent.trim());
+    });
+  });
+})();
+</script>
+</body>
+</html>
