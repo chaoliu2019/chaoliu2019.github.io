@@ -140,7 +140,7 @@ html[lang=en] .series-switch a{display:block;min-width:0;padding:10px 0 8px;alig
     <div class="box">
       <img class="orbit" src="blackhole-web.webp" width="920" height="410" alt="">
       <div class="top">
-        <div class="kicker" lang="en">MATHEMATICAL RELATIVITY<span>/</span><b class="range">01 — 03</b></div>
+        <div class="kicker" lang="en">MATHEMATICAL RELATIVITY<span>/</span><b class="range">01 — 04</b></div>
         <nav class="tools" aria-label="导航">
           <a id="home" href="../index-zh.html" data-en="← Home">← 个人主页</a>
           <a id="language" lang="en" hreflang="en" href="index.html?lang=en">English</a>
@@ -211,6 +211,29 @@ html[lang=en] .series-switch a{display:block;min-width:0;padding:10px 0 8px;alig
         </div>
       </div>
     </article>
+    <article id="lecture-4">
+      <div class="num">04</div>
+      <div>
+        <h2>Lie 群与 Bianchi 分类</h2>
+        <p lang="en">Lie Groups and the Bianchi Classification</p>
+        <div class="meta"><span data-en="26 chapters">26 个视频章节</span><span data-en="74 pages of notes">74 页讲义</span><span data-en="1,516 original passages">1,516 条原文</span></div>
+        <div class="row" data-id="4zh">
+          <a class="go" href="4zh.html"><b data-en="Chinese">中文学习页</b><span>2:12:32</span></a>
+          <div class="actions"><a class="video" href="4zh.html#captions" data-en="Transcript">章节与字幕</a><a href="4zh.pdf" data-en="PDF notes">中文讲义</a><a href="4zh-lab.html" data-en="Lab">互动实验</a></div>
+        </div>
+        <div class="row" data-id="4en" lang="en">
+          <a class="go" href="4en.html"><b>English</b><span>2:13:37</span></a>
+          <div class="actions"><a class="video" href="4en.html#captions">Transcript</a><a href="4en.pdf">PDF notes</a><a href="4en-lab.html">Lab</a></div>
+        </div>
+        <div class="previous">
+          <strong data-en="Experiments">实验直达</strong>
+          <a href="4zh-lab.html#flow" data-en-href="4en-lab.html#flow" data-en="4.6 Flow order">4.6 非交换位移</a>
+          <a href="4zh-lab.html#classify" data-en-href="4en-lab.html#classify" data-en="4.14–15 Classifier">4.14–15 分类器</a>
+          <a href="4zh-lab.html#curvature" data-en-href="4en-lab.html#curvature" data-en="4.18 Sectional curvature">4.18 截面曲率</a>
+          <a href="4zh-lab.html#kasner" data-en-href="4en-lab.html#kasner" data-en="4.19 Kasner instability">4.19 Kasner 失稳</a>
+        </div>
+      </div>
+    </article>
   </main>
 
   <script src="sources.js"></script>
@@ -240,6 +263,7 @@ html[lang=en] .series-switch a{display:block;min-width:0;padding:10px 0 8px;alig
         document.querySelector('#gr').href = 'gr/index.html?lang=en';
         document.querySelector('.series-switch').setAttribute('aria-label', 'Video courses');
         document.querySelectorAll('[data-en]').forEach(el => el.textContent = el.dataset.en);
+        document.querySelectorAll('#lecture-4 [data-en-href]').forEach(el => el.href = el.dataset.enHref);
         Object.assign(switcher, {lang:'zh-CN', hreflang:'zh-CN', href:'index.html?lang=zh', textContent:'中文'});
         document.querySelectorAll('article').forEach(article => {
           const h = article.querySelector('h2');
@@ -251,7 +275,7 @@ html[lang=en] .series-switch a{display:block;min-width:0;padding:10px 0 8px;alig
       }
       function linkSection() {
         switcher.href = 'index.html?lang=' + (en ? 'zh' : 'en') +
-          (/^#lecture-[123]$/.test(location.hash) ? location.hash : '');
+          (/^#lecture-[1234]$/.test(location.hash) ? location.hash : '');
       }
       linkSection();
       window.addEventListener('hashchange',linkSection);
@@ -280,7 +304,7 @@ html[lang=en] .series-switch a{display:block;min-width:0;padding:10px 0 8px;alig
         row.querySelectorAll('a').forEach(link => {
           const medium = id.endsWith('en') ? 'English' : en ? 'Chinese' : '中文';
           const text = link.textContent.trim();
-          const prefix = englishLabels ? 'Lecture ' + id[0] + ', ' + medium : '第' + '一二三'[Number(id[0])-1] + '讲，中文';
+          const prefix = englishLabels ? 'Lecture ' + id[0] + ', ' + medium : '第' + '一二三四'[Number(id[0])-1] + '讲，中文';
           link.setAttribute('aria-label', prefix + ' · ' + (link.classList.contains('go') ?
             (englishLabels ? 'Study page' : '学习页') + ' ' + link.querySelector('span').textContent : text));
         });

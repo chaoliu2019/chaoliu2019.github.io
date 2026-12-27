@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lie groups and the Bianchi classification · Lecture 4 lab</title>
+<style>
+:root{--navy:#102f48;--teal:#007972;--mint:#8fe9d8;--mist:#eff8f6;--rule:#cbdedc;--orange:#b64d17;--blue:#376992;--grey:#496578;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-padding-top:12px}
+body{margin:0;background:#f6f9f8;color:var(--navy);font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,figure{margin:0}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+button,input,summary{cursor:pointer;font:inherit}
+:focus-visible{outline:3px solid #de7921;outline-offset:4px}
+button{font-size:14px;line-height:1.3;padding:8px 12px;background:white;border:1px solid var(--rule);border-radius:6px;color:var(--navy);font-weight:600}
+button:disabled{color:#627988;background:#f3f6f6;cursor:default;opacity:.7}button:hover{border-color:var(--teal);background:var(--mist)}
+button[aria-pressed=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover{background:#005950}
+[hidden]{display:none!important}
+.wrap{width:min(1110px,93%);margin:auto}
+header{background:var(--navy);color:white}
+.row,nav,.buttons,.ticks,footer,.lead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lead{padding:21px 0 28px}
+header .row{padding:18px 0 0;line-height:1.4}
+header a{color:var(--mint);font-size:14px}
+.eyebrow,.num{font-size:13px;color:var(--mint);font-weight:750;letter-spacing:.12em}
+.eyebrow{display:flex;align-items:center;gap:14px}
+h1,h2,h3{line-height:1.26}
+h1{font-size:clamp(26px,3.4vw,43px);letter-spacing:-.025em}
+h1:lang(en),h2:lang(en){font-family:var(--serif)}
+.lead p{color:#d7ebef;margin-top:9px;font-size:16px}
+.lead svg{width:130px;flex-shrink:0}
+nav{justify-content:start;flex-wrap:wrap;gap:9px 26px;padding:18px 0 0;font-size:15px}
+nav a{padding:3px 0;text-decoration:none;border-bottom:1px solid var(--teal)}
+section{margin:25px 0 34px;background:white;border:1px solid var(--rule);border-radius:12px;overflow:hidden}
+.intro{padding:23px 27px 19px;border-bottom:1px solid var(--rule)}
+.num{color:var(--teal);letter-spacing:.05em}
+h2{font-size:clamp(22px,2.3vw,29px);margin:5px 0 9px}
+h3{font-size:16px}
+.sml,.ticks,figcaption,footer{font-size:14px;line-height:1.5;color:var(--grey)}
+.sml{margin-top:6px}
+.grid{display:grid;grid-template-columns:1.04fr 1fr}
+.grid>*{min-width:0;padding:23px 27px}
+.grid>:first-child{border-right:1px solid var(--rule);background:linear-gradient(165deg,#eff9f6,#fbfdfd)}
+figure{display:flex;flex-direction:column;gap:12px;justify-content:center}
+figcaption{text-align:center}
+svg{display:block;width:100%;height:auto;overflow:visible;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:var(--navy)}
+.math,.eq,.matrix,.brackets,.axes{font-family:Georgia,"Times New Roman","Songti SC",serif;font-variant-numeric:lining-nums tabular-nums}
+.math,.brackets{font-size:19px}
+.eq{font-size:clamp(18px,2vw,23px);line-height:1.5}
+sub,sup{line-height:0;font-size:.7em}
+.control+.control,.control+.note,.buttons+.control,.buttons+.note,.control+.buttons,.note+.buttons,.pairs,.brackets{margin-top:14px}
+label{font-weight:620}
+output,b{font-weight:650}
+output{color:var(--teal);font-size:19px;white-space:nowrap}
+input[type=range]{height:24px;width:100%;accent-color:var(--teal);display:block;margin:4px 0 0}
+.ticks{font-size:13px;margin-top:1px}
+.buttons,.legend{flex-wrap:wrap;justify-content:flex-start;gap:7px}
+.legend{display:flex;align-items:center;justify-content:center;gap:7px 20px;font-size:14px;font-weight:650}
+.legend span{white-space:nowrap}
+.legend span:before{display:inline-block;content:"";vertical-align:middle;width:24px;border-top:3px solid currentColor;margin-right:7px}
+.legend .orange:before{border-top-style:dashed}
+.legend .blue:before{border-top-style:dotted}
+.teal{color:var(--teal)}.orange{color:var(--orange)}.blue{color:var(--blue)}
+.pairs>div,.brackets>div{display:flex;align-items:baseline;justify-content:space-between;gap:7px;padding:8px 0;border-top:1px solid var(--rule);flex-wrap:wrap}
+.pairs .math{white-space:nowrap}
+.note{padding:12px 14px;border-left:3px solid var(--teal);background:var(--mist);font-size:15px;line-height:1.55}
+.warn{border-color:var(--orange);background:#fff3e8}
+details{border-top:1px solid var(--rule);padding:14px 27px;font-size:15px}
+summary{color:var(--teal);font-weight:650}
+details p{max-width:84ch;margin:8px 0}
+details .eq{font-size:20px}
+.badge{font-size:14px;color:var(--teal);font-weight:600}
+#typeName{font-size:31px;font-weight:650;line-height:1.4;color:var(--navy)}
+#typeInfo{margin:4px 0 12px;min-height:3em}
+.matrix{display:inline-grid;grid-template-columns:1fr 1fr;line-height:1.35;gap:3px 16px;border-inline:1.4px solid var(--navy);border-radius:8px;vertical-align:middle;padding:4px 13px;text-align:center;font-size:19px}
+.presets{display:grid;grid-template-columns:1.25em repeat(6,1fr);align-items:center;gap:5px;margin-top:9px}
+.presets button{padding:7px 2px}
+#repair{margin-top:8px}
+.brackets b{font-weight:normal}
+#curvature figure>.ticks{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;margin-inline:47px 81px}
+#curvature figure>.ticks span:nth-child(2){text-align:center}#curvature figure>.ticks span:last-child{text-align:right}
+#bars{display:grid;gap:17px}
+.model{padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.barRow{display:grid;grid-template-columns:38px 1fr 72px;align-items:center;gap:9px;margin-top:5px;font-size:14px}
+.track{background:#e1ecec;height:10px;position:relative}
+.track:before{content:"";position:absolute;left:50%;width:1px;top:-4px;bottom:-4px;background:#96adb4}
+.track i{display:block;height:100%;position:absolute}
+.barRow span:last-child{text-align:right}
+table{width:100%;border-collapse:collapse;margin:16px 0}
+th,td{font-size:15px;text-align:right;border-bottom:1px solid var(--rule);padding:6px 4px}
+th:first-child,td:first-child{text-align:left}
+td:last-child{font:14px ui-monospace,monospace}
+footer{padding:0 0 34px}
+footer a:last-child{white-space:nowrap}
+@media(max-width:970px){.intro,.grid>*,details{padding-inline:18px}.grid{grid-template-columns:1fr 1fr}.math,.brackets{font-size:18px}.sml{font-size:13px}}
+@media(max-width:800px){.lead svg{width:90px}.grid{grid-template-columns:1fr}.grid>:first-child{border-right:none;border-bottom:1px solid var(--rule)}.grid>*{padding-block:19px}figure svg{max-width:510px;margin:auto}.lead{padding:16px 0 22px}nav{gap:9px 18px}section{margin:20px 0}.intro{padding-top:17px;padding-bottom:14px}}
+@media(max-width:535px){#curvature figure>.ticks{margin-inline:39px 73px}.lead svg{display:none}.eyebrow{font-size:11px;letter-spacing:.04em}.lead p{font-size:14px}header a,nav{font-size:13px}.legend{font-size:13px;gap:5px 10px}.grid>*,.intro,details{padding-inline:14px}button{font-size:13px;padding-inline:9px}body{font-size:15px}.pairs .math,.brackets,.math{font-size:17px}.presets{gap:4px}.grid>figure{padding-inline:11px}output{font-size:17px}.barRow{grid-template-columns:32px 1fr 66px;gap:7px}.legend span:before{width:16px}.eq{font-size:18px}td:last-child{font-size:13px}figure svg{font-size:17px}}
+@media print{body{background:white}.wrap{width:100%}button,input,nav,header a,footer,.ticks{display:none}section{break-inside:avoid}.grid{grid-template-columns:1fr 1fr}*{print-color-adjust:exact}header{padding:0 16px}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<div class="row"><span class="eyebrow">BKL &nbsp;/&nbsp; LECTURE 04 · LAB</span><a href="4en.html">← Study page</a></div>
+<div class="lead"><div><h1>Lie groups and the Bianchi classification</h1>
+<p>Start with two paths and trace how noncommutativity affects spatial curvature and the Kasner state.</p></div>
+<svg aria-hidden="true" viewBox="0 0 140 94"><g fill="none" stroke-linejoin="round"><path d="M4 64H135M69 93V3M28 87L118 8" stroke="#6d95a4"/><path d="M69 64L34 90L34 36L69 10Z" fill="#8fe9d8" opacity=".12"/><path d="M69 64L34 90L90 36" stroke="#8fe9d8" stroke-width="2"/><path d="M69 64V10L34 36" stroke="#ffbd7d" stroke-dasharray="5 4" stroke-width="2"/><path d="M34 36H90" stroke="white" stroke-width="1.5"/></g><circle cx="34" cy="36" r="3" fill="#ffbd7d"/><circle cx="90" cy="36" r="3" fill="#8fe9d8"/></svg></div>
+</div></header>
+<main class="wrap">
+<nav aria-label="Experiments"><a href="#flow">4.6 Flow order</a><a href="#classify">4.14–15 Classification</a><a href="#curvature">4.18 Curvature</a><a href="#kasner">4.19 Kasner instability</a></nav>
+<section id="flow">
+<div class="intro"><div class="num">§ 4.6.4 &nbsp; / &nbsp; Eq. (4.8)</div>
+<h2>Does the order of the two moves matter?</h2>
+<p>Start at the origin and follow each vector field for the same parameter interval ε. Reverse the order and compare the endpoints.</p></div>
+<div class="grid"><figure>
+<div class="legend"><span class="teal">A &nbsp; X → Y</span><span class="orange">B &nbsp; Y → X</span></div>
+<svg id="paths" viewBox="0 0 455 320" role="img" aria-label="Two paths from the origin and the difference in their x coordinates"></svg>
+<figcaption>Oblique projection. The blue segment joins the two endpoints. Coordinates are rounded to three decimals.</figcaption>
+</figure>
+<div>
+<div class="eq">X = ∂<sub>y</sub> , &nbsp; Y = ∂<sub>z</sub> + y∂<sub>x</sub></div>
+<div class="control"><div class="row"><label for="eps">Flow parameter ε</label><output for="eps" id="epsVal"></output></div>
+<input id="eps" type="range" min=".05" max="1" step="any" value=".75"><div class="ticks"><span>0.05</span><span>1</span></div></div>
+<div class="buttons"><button class="primary" id="animate">Trace both paths</button><button id="halve">Halve ε</button><button data-reset="flow">Reset</button></div>
+<div class="pairs">
+<div><b class="teal">A &nbsp; X → Y</b><span id="posA" class="math"></span></div>
+<div><b class="orange">B &nbsp; Y → X</b><span id="posB" class="math"></span></div>
+<div><b>A − B</b><span id="posD" class="math"></span></div>
+</div>
+<div class="note"><div class="eq">(A − B) / ε² = (1, 0, 0)</div>Halving ε divides the distance by four. After dividing by ε², the difference vector always equals ∂<sub>x</sub>.</div>
+</div></div>
+<details><summary>Where does the extra ε² come from?</summary>
+<p>Following X first takes y to ε. Along Y, the velocity dx/ds = y = ε is constant, so an interval ε adds ε² to x. In reverse order, Y starts at y = 0, and the subsequent X flow leaves x unchanged.</p>
+<div class="eq">[X,Y] = [∂<sub>y</sub>, ∂<sub>z</sub> + y∂<sub>x</sub>] = (∂<sub>y</sub> y)∂<sub>x</sub> = ∂<sub>x</sub>.</div>
+</details>
+</section>
+<section id="classify">
+<div class="intro"><div class="num">§§ 4.14–4.15 &nbsp; / &nbsp; Eqs. (4.29), (4.33), (4.36)</div>
+<h2>Identify the Bianchi type from the structure constants</h2>
+<p>Check the Jacobi identity n<b>a</b> = 0 first. Then ask whether <b>a</b> vanishes. Move a from 0 to 1 and see how the first bracket must change.</p></div>
+<div class="grid">
+<div aria-live="polite">
+<div class="badge" id="className"></div>
+<div id="typeName"></div>
+<p id="typeInfo"></p>
+<div id="jacobi" class="note"></div>
+<button id="repair" hidden>Set n₁ = 0</button>
+<div class="brackets">
+<div><span>[E₂, E₃]</span><b id="br23"></b></div>
+<div><span>[E₃, E₁]</span><b id="br31"></b></div>
+<div><span>[E₁, E₂]</span><b id="br12"></b></div>
+</div>
+<div id="invariants" class="pairs"></div>
+</div>
+<div>
+<div class="eq">n = diag(n₁, n₂, n₃) &nbsp; <b>a</b> = (a, 0, 0)</div>
+<div class="control"><div class="row"><label for="a">Vector parameter a</label><output id="aVal" for="a"></output></div>
+<input type="range" id="a" min="0" max="3" step=".05" value="0"></div>
+<div class="control"><div class="row"><label for="n1">n₁</label><output id="n1Val" for="n1"></output></div><input type="range" id="n1" min="-5" max="5" step="1" value="2"></div>
+<div class="control"><div class="row"><label for="n2">n₂</label><output id="n2Val" for="n2"></output></div><input type="range" id="n2" min="-5" max="5" step="1" value="3"></div>
+<div class="control"><div class="row"><label for="n3">n₃</label><output id="n3Val" for="n3"></output></div><input type="range" id="n3" min="-5" max="5" step="1" value="4"></div>
+<div class="buttons"><button data-reset="classify">Reset (2, 3, 4)</button><button id="exercise">Exercise 2 (2, −3, 5)</button></div>
+<div class="presets"><b>A</b><button data-set="0,0,0,0">I</button><button data-set="0,1,0,0">II</button><button data-set="0,0,1,-1">VI₀</button><button data-set="0,0,1,1">VII₀</button><button data-set="0,-1,1,1">VIII</button><button data-set="0,1,1,1">IX</button></div>
+<div class="presets"><b>B</b><button data-set="1,0,1,-1">III</button><button data-set="1,0,0,1">IV</button><button data-set="1,0,0,0">V</button><button data-set=".5,0,1,-1">VI<sub>h</sub></button><button data-set=".5,0,1,1">VII<sub>h</sub></button></div>
+<p class="sml">Select a type to load an example. Class B uses the Ellis–MacCallum convention for h adopted in this lecture.</p>
+</div></div>
+<details><summary>What survives a change of basis?</summary>
+<p>In class A, rank and the counts of positive and negative eigenvalues determine the type, up to reversing all signs. Set dᵢ = √∣nᵢ∣, using 1 for a zero entry, and D = d₁d₂d₃. Scaling basis vector i by dᵢ/D makes every nonzero coefficient equal to ±1.</p>
+<p>In class B, aligning E₁ with <b>a</b> gives n₁ = 0. Restricting ad<sub>E₁</sub> to the plane spanned by E₂ and E₃ gives the matrix D. Its eigenvalue equation is (λ − a)² = −n₂n₃. For n₂n₃ ≠ 0 the expression below is invariant under similarity and overall rescaling.</p>
+<div class="eq">h = a²/(n₂n₃) = −(tr D)² / [(tr D)² − 4 det D].</div></details>
+</section>
+<section id="curvature">
+<div class="intro"><div class="num">§ 4.18 &nbsp; / &nbsp; Eq. (4.49)</div>
+<h2>Does negative scalar curvature make every sectional curvature negative?</h2>
+<p>Compare orthonormal frames for three models. In Bianchi II the 23 plane has negative curvature, while the other two have positive curvature. The scalar curvature is twice the sum of all three.</p></div>
+<div class="grid"><figure>
+<div class="ticks"><span id="low"></span><span>0</span><span id="high"></span></div>
+<div id="bars"></div>
+<figcaption>All sections share a scale centered on zero. Orange extends left for negative values, green right for positive values.</figcaption>
+</figure>
+<div>
+<div class="row"><h3>Bianchi II · anisotropic</h3><button data-reset="curvature">Reset all</button></div>
+<div class="eq">c = a₁/(a₂a₃) = <span id="cv"></span></div>
+<div class="control"><div class="row"><label for="s1">a₁</label><output id="s1Val" for="s1"></output></div><input type="range" id="s1" min=".5" max="2" step=".05" value="1"></div>
+<div class="control"><div class="row"><label for="s2">a₂</label><output id="s2Val" for="s2"></output></div><input type="range" id="s2" min=".5" max="2" step=".05" value="1"></div>
+<div class="control"><div class="row"><label for="s3">a₃</label><output id="s3Val" for="s3"></output></div><input type="range" id="s3" min=".5" max="2" step=".05" value="1"></div>
+<div class="note">
+<div class="math">K₁₂ = K₃₁ = c²/4 &nbsp; &nbsp; K₂₃ = −3c²/4</div>
+<div class="math">⁽³⁾R = −c²/2</div>
+</div>
+<div class="control"><div class="row"><label for="scale">Bianchi IX · isotropic a</label><output id="scaleVal" for="scale"></output></div>
+<input type="range" id="scale" value="1" min=".5" max="2" step=".05"></div>
+<div class="eq">K = 1/(4a²) &nbsp;&nbsp; ⁽³⁾R = 3/(2a²)</div>
+<p class="sml">For type IX we use [E₁,E₂] = E₃ and its cyclic permutations. The round three-sphere has radius 2a. Type I stays flat.</p>
+</div></div>
+<details><summary>Where does the minus sign in Bianchi II come from?</summary>
+<p>Insert [e₂,e₃] = ce₁ and the connection from the Koszul formula into R(e₂,e₃)e₃. The three terms along e₂ are 0, −c²/4 and −c²/2. Combine the result with the two other planes to get the scalar curvature.</p>
+<div class="eq">K₂₃ = 0 − c²/4 − c²/2 = <span id="sumK"></span></div>
+<div class="eq">⁽³⁾R = 2(K₁₂ + K₂₃ + K₃₁) = <span id="sumR"></span></div>
+</details></section>
+<section id="kasner">
+<div class="intro"><div class="num">§ 4.19.2 &nbsp; / &nbsp; Eq. (4.53)</div>
+<h2>Which structural perturbation grows near the singularity?</h2>
+<p>Fix a set of Kasner exponents. At t₀ = 1, each perturbation starts at 0.01. Move the time slider right to see how the signs of the exponents determine growth or decay.</p></div>
+<div class="grid">
+<figure>
+<div class="legend"><span class="teal">δN₁</span><span class="orange">δN₂</span><span class="blue">δN₃</span></div>
+<svg id="plot" viewBox="0 0 465 365" role="img" aria-label="Logarithmic growth plot for three normalized structural perturbations"></svg>
+<figcaption>Time t decreases to the right. The vertical line marks the selected time. One vertical division represents a factor of 100.</figcaption>
+</figure>
+<div>
+<div class="row"><div class="eq">δNᵢ(t) = 0.01 t<sup>2pᵢ</sup></div><button data-reset="kasner">Reset</button></div>
+<div class="control"><div class="row"><label for="u">Kasner parameter u</label><output for="u" id="uVal"></output></div>
+<input type="range" id="u" min="0" max="2" step=".01" value=".30"><div class="ticks"><span>1</span><span>10</span><span>100</span></div></div>
+<div class="control"><div class="row"><label for="time">Approach the singularity</label><output for="time" id="timeVal"></output></div>
+<input type="range" id="time" min="0" max="6" step=".01" value="2"><div class="ticks"><span>t = 1</span><span>10⁻³</span><span>10⁻⁶</span></div></div>
+<table><thead><tr><th>Axis</th><th>pᵢ</th><th>δNᵢ(t)</th></tr></thead><tbody id="kasValues"></tbody></table>
+<div class="note" id="kasMessage"></div>
+<p class="sml">This is the linear growth law on a fixed Kasner background. Full Bianchi IX dynamics include nonlinear feedback. When the approximation breaks down depends on the background and the errors.</p>
+</div>
+</div>
+<details><summary>From u to δNᵢ</summary>
+<div class="eq">D = 1 + u + u²</div>
+<div class="eq">(p₁, p₂, p₃) = (−u, 1 + u, u + u²) / D</div>
+<p>These exponents satisfy Σpᵢ = Σpᵢ² = 1. Using cᵢ ∼ t<sup>2pᵢ−1</sup> and H ∼ 1/(3t) gives Nᵢ = cᵢ/H ∼ t<sup>2pᵢ</sup>. With s = −log₁₀ t, the slopes in the plot are −2pᵢ.</p>
+<div class="eq">log₁₀ δNᵢ = −2 − 2pᵢ s.</div>
+</details></section>
+</main>
+<footer class="wrap"><a href="4en.html">← Return to Lecture 4</a><a href="#top">Back to top ↑</a></footer>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const val=id=>Number(el(id).value);
+const put=(id,t)=>el(id).textContent=t;
+const html=(id,t)=>el(id).innerHTML=t;
+const fmt=(v,n=4)=>String(Number(v.toFixed(n))).replace('-','−');
+const pow=v=>String(v).replace(/[-0-9]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['0123456789-'.indexOf(c)]);
+const abs=Math.abs;
+const teal='#007972',orange='#b64d17',blue='#376992',navy='#102f48';
+const dot=(xy,r,color,st='#fff')=>'<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="'+r+'" stroke="'+st+'" stroke-width="1.5" fill="'+color+'"/>';
+const seg=(p,q,color,width=1,dash='')=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+(dash||'none')+'" stroke-linecap="round"/>';
+const label=(x,y,t,color=navy,dir='middle')=>'<text text-anchor="'+dir+'" x="'+x+'" y="'+y+'" style="fill:'+color+'">'+t+'</text>';
+function range(id,format=v=>v) {
+  const value=val(id), display=format(value);
+  put(id+'Val',display);
+  el(id).setAttribute('aria-valuetext',display);
+  return value;
+}
+let animation=0;
+function drawFlow(play=false){
+  cancelAnimationFrame(animation);
+  const e=range('eps',x=>fmt(x,8)),d=e*e;
+  const project=(x,y,z)=>[230+172*x-124*y,219+61*y-134*z];
+  const O=project(0,0,0),U=project(0,e,0),V=project(0,0,e),A=project(d,e,e),B=project(0,e,e);
+  let g='';
+  for(let j=0;j<=4;j++){
+    const i=j/4;
+    g+=seg(project(0,i,0),project(1,i,0),'#c9dfde')+seg(project(i,0,0),project(i,1,0),'#c9dfde');
+    g+=seg(project(0,i,0),project(0,i,1),'#c9dfde')+seg(project(0,0,i),project(0,1,i),'#c9dfde');
+  }
+  g+=seg(O,project(1.13,0,0),'#638395',1.5)+seg(O,project(0,1.16,0),'#638395',1.5)+seg(O,project(0,0,1.3),'#638395',1.5);
+  g+='<g class="axes">'+label(438,224,'x')+label(71,301,'y')+label(230,32,'z')+label(246,242,'O')+'</g>';
+  g+=seg(O,U,teal,3.4)+seg(U,A,teal,3.4)+seg(O,V,orange,3.4,'7 6')+seg(V,B,orange,3.4,'7 6');
+  g+=seg(A,B,blue,3.3)+dot(U,3.9,teal)+dot(V,3.9,orange)+dot(O,4.3,navy)+dot(A,5,teal)+dot(B,4.7,orange);
+  g+='<g font-weight="700">'+label(A[0]+18,A[1]+5,'A',teal)+label(B[0]-18,B[1]+5,'B',orange)+'</g>';
+  if(d>.22) g+=label((A[0]+B[0])/2,B[1]-11,'ε²',blue);
+  html('paths',g+'<g id="moving"></g>');
+  const coord=(x,y,z)=>'('+[x,y,z].map(v=>fmt(v,3)).join(', ')+')';
+  put('posA',coord(d,e,e));put('posB',coord(0,e,e));
+  put('posD','('+fmt(d,10)+', 0, 0)');
+  el('halve').disabled=e<.1;
+  if(play===true){
+    const t0=performance.now();
+    const step=t=>{
+      const s=Math.max(0,Math.min(2,(t-t0)/1150));
+      const lerp=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+      const move=(m,n)=>s<1?lerp(O,m,s):lerp(m,n,s-1);
+      html('moving',dot(move(U,A),7,teal)+dot(move(V,B),7,orange));
+      if(s<2) animation=requestAnimationFrame(step);
+    };
+    animation=requestAnimationFrame(step);
+  }
+}
+el('animate').onclick=()=>drawFlow(true);
+el('eps').addEventListener('keydown',e=>{
+ const delta=({ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1})[e.key];
+ if(delta){ e.preventDefault();el('eps').value=val('eps')+.01*delta;drawFlow() }
+});
+el('halve').onclick=()=>{el('eps').value=val('eps')/2;drawFlow()};
+const ns=['a','n1','n2','n3'];
+function loadClass(v){
+ ns.forEach((id,i)=>el(id).value=v[i]);drawClass();
+}
+function signed(terms){
+  let s='';
+  for(const [c,b] of terms)if(c!==0)s+=(c>0?(s?' + ':''):(s?' − ':'−'))+(abs(c)===1?'':fmt(abs(c)))+b;
+  return s||'0';
+}
+const pair=(k,v)=>'<div><span>'+k+'</span><span class="math">'+v+'</span></div>';
+function drawClass(){
+ const input=ns.map(id=>range(id,x=>fmt(x))),[a,x,y,z]=input,vec=[x,y,z],prod=y*z;
+ const invalid=!!(x*a);
+ let type='',info='',note='',extra='';
+ const count=vec.filter(v=>v!==0).length, pos=vec.filter(v=>v>0).length,neg=count-pos;
+ const tint=prod>0?'i':'', sqrt=fmt(Math.sqrt(abs(prod)));
+ if(invalid){
+   type='Jacobi identity fails';
+   info='Both a and n₁ are nonzero. The cyclic sum of nested brackets does not vanish, so no Bianchi type applies.';
+   note='n<b>a</b> = ('+fmt(a*x)+', 0, 0) ≠ 0';
+   extra=pair('Cyclic sum',signed([[-2*a*x,'E₁']]));
+ }else if(!a){
+   type=count===0?'I':count===1?'II':count===2?(pos&&neg?'VI₀':'VII₀'):(pos&&neg?'VIII':'IX');
+   info=({
+    'I':'All brackets vanish, giving the three-dimensional abelian algebra.',
+    'II':'Only one independent bracket is nonzero, giving the Heisenberg algebra.',
+    'VI₀':'The nonzero eigenvalues have opposite signs. This is the Sol algebra.',
+    'VII₀':'The nonzero eigenvalues have the same sign. This gives the Lie algebra of planar Euclidean motions.',
+    'VIII':'Full rank and indefinite, giving sl(2, ℝ).',
+    'IX':'Full rank and definite, giving su(2). Reversing all signs leaves the type unchanged.'
+   })[type];
+   note='n<b>a</b> = 0 &nbsp; · &nbsp; tr(ad<sub>E₁</sub>) = 0';
+   extra=pair('Rank',count)+pair('Positive, negative, zero','('+pos+', '+neg+', '+(3-count)+')')+pair('Rescaled coefficients','('+vec.map(i=>fmt(Math.sign(i))).join(', ')+')');
+ }else{
+   const h=prod?a*a/prod:0;
+   type=!prod?(y||z?'IV':'V'):prod>0?'VII<sub>h</sub>':abs(h+1)<1e-10?'III':'VI<sub>h</sub>';
+   info=!prod?(y||z?'The repeated eigenvalue has a nontrivial Jordan block. The matrix is not diagonalizable.':'D is a scalar matrix. Both directions scale at the same rate.'):prod>0?'Complex conjugate eigenvalues combine rotation and dilation.':type==='III'?'This is the special case h = −1 in family VI, with one zero eigenvalue.':'The two eigenvalues are real and distinct. The parameter h is negative and differs from −1.';
+   note='n<b>a</b> = 0 &nbsp; · &nbsp; tr D = 2a = '+fmt(2*a);
+   extra=pair('D = ad<sub>E₁</sub> |<sub>V</sub>', '<span class="matrix">'+[a,-y,z,a].map(v=>'<span>'+fmt(v)+'</span>').join('')+'</span>')+pair('λ₊, λ₋',prod?fmt(a)+' ± '+sqrt+tint:fmt(a)+', '+fmt(a))+pair('h',prod?'a²/(n₂n₃) ≈ '+fmt(h,6):'undefined');
+ }
+ put('className',invalid?'Check the constraint':a?'Class B · action on a two-dimensional ideal':'Class A · rank and signs');
+ html('typeName',invalid?type:'Bianchi '+type);
+ put('typeInfo',info);html('jacobi',note);html('invariants',extra);
+ el('repair').hidden=!invalid;el('jacobi').classList.toggle('warn',invalid);
+ put('br23',signed([[x,'E₁']]));put('br31',signed([[y,'E₂'],[-a,'E₃']]));put('br12',signed([[a,'E₂'],[z,'E₃']]));
+ document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set.split(',').every((v,i)=>Number(v)===input[i]))));
+}
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>loadClass(b.dataset.set.split(',')));
+el('exercise').onclick=()=>loadClass([0,2,-3,5]);
+el('repair').onclick=()=>{el('n1').value=0;drawClass()};
+function drawCurves(){
+ const [a1,a2,a3,a]=['s1','s2','s3','scale'].map(id=>range(id,x=>x.toFixed(2)));
+ const c=a1/(a2*a3), b=c*c/4, k=1/(4*a*a);
+ const series=[['I',0,0,0],['II',b,-3*b,b],['IX',k,k,k]];
+ const max=Math.max(k,3*b);
+ const num=v=>v.toFixed(abs(v*100-Math.round(v*100))>1e-7?4:2).replace('-','−');
+ put('cv',fmt(c,5));put('low',num(-max));put('high','+'+num(max));
+ html('bars',series.map(([name,p,q,r])=>{
+   let H='<div class="model"><div class="row"><b>Bianchi '+name+'</b><b class="math">⁽³⁾R = '+num(2*(p+q+r))+'</b></div>';
+   return H+[p,q,r].map((v,i)=>{
+   const w=50*abs(v)/max;
+   return '<div class="barRow"><span>K'+['₁₂','₂₃','₃₁'][i]+'</span><div class="track"><i style="left:'+(v<0?50-w:50)+'%;width:'+w+'%;background:'+(v<0?orange:teal)+'"></i></div><span>'+num(v)+'</span></div>';
+   }).join('')+'</div>';
+ }).join(''));
+ put('sumK',num(-3*b));put('sumR',num(-2*b));
+}
+function drawKas(){
+ const u=10**val('u'),s=val('time'),D=1+u+u*u;
+ const p=[-u/D,(1+u)/D,(u+u*u)/D];
+ put('uVal',u.toFixed(3));el('u').setAttribute('aria-valuetext',u.toFixed(3));
+ html('timeVal','t = 10<sup>−'+s.toFixed(2)+'</sup>');
+ el('time').setAttribute('aria-valuetext',(10**-s).toPrecision(4));
+ const X=t=>56+388*t/6,Y=y=>42+(2-y)*17;
+ const colors=[teal,orange,blue], names=['teal','orange','blue'];
+ let g=label(57,21,'log₁₀ δNᵢ',navy,'start');
+ for(let y=-14;y<=2;y+=2)g+=seg([56,Y(y)],[444,Y(y)],y===0?'#869eae':'#ccdfde')+label(43,Y(y)+5,fmt(y),navy,'end');
+ for(let t=0;t<=6;t++)g+=seg([X(t),42],[X(t),314],'#ccdfde')+label(X(t),336,t);
+ g+=label(250,361,'s = −log₁₀ t')+seg([X(s),42],[X(s),314],'#102f48',1.6,'3 4');
+ for(let i=0;i<3;i++)g+=seg([X(0),Y(-2)],[X(6),Y(-2-12*p[i])],colors[i],i===2?2.9:3.2,['','8 6','1 6'][i]);
+ g+=p.map((v,i)=>dot([X(s),Y(-2-2*v*s)],5.6-i*.65,colors[i])).join('');
+ html('plot',g);
+ html('kasValues',p.map((v,i)=>'<tr><th class="'+names[i]+'">'+(i+1)+'</th><td>'+v.toFixed(5)+'</td><td>'+(10**(-2-2*v*s)).toExponential(4)+'</td></tr>').join(''));
+ put('kasMessage',s===0?'All perturbations start equal. As t decreases, the direction with negative p₁ grows.':u===1?'Since p₂ = p₃, the two decay curves coincide. With p₁ = −1/3 the first perturbation grows as t decreases.':'With p₁ < 0 the first perturbation grows. Both p₂ and p₃ are positive, so the other two perturbations decay.');
+}
+const draws={flow:drawFlow,classify:drawClass,curvature:drawCurves,kasner:drawKas};
+for(const [id,draw] of Object.entries(draws)){
+ const inputs=el(id).querySelectorAll('input');
+ inputs.forEach(input=>input.addEventListener('input',()=>{if(input.id==='eps') input.value=(Math.round(input.value*100)/100).toFixed(2);draw()}));
+ el(id).querySelector('[data-reset]').onclick=()=>{inputs.forEach(input=>input.value=input.defaultValue);draw()};
+ draw();
+}
+</script></body></html>
