@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f48">
+<title>黎曼几何第四讲 · 交互演示</title>
+<style>:root{--ink:#102f48;--muted:#48636e;--green:#00746b;--line:#cedfdf;--mint:#a1eadd;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;scroll-padding-top:20px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;background:#f5f8f7;font-variant-numeric:tabular-nums}a{color:var(--green);text-decoration:none;font-weight:600}button,a{touch-action:manipulation}a:hover{text-decoration:underline;text-underline-offset:.2em}input,button{font:inherit;cursor:pointer}button{background:#fff;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:7px 13px;font-size:.9rem;font-weight:600}button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #b85826;outline-offset:3px}
+.wrap{width:min(94%,1120px);margin:auto}header{background:var(--ink);color:white}.bar,.menu,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}.bar,.line{justify-content:space-between}.bar{padding:15px 0}.bar a{color:white}.bar .home{color:var(--mint)}.bar a:last-child{border:1px solid #87a6ad;border-radius:2em;padding:2px 13px}.bar .home{border:0;padding:0}.bar nav{font-size:.92rem}
+.intro{padding:36px 0 25px}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.21;text-wrap:balance;letter-spacing:-.015em}h1{font-size:clamp(1.8rem,4.1vw,3rem);margin:8px 0 14px}h2{font-size:clamp(1.42rem,2.5vw,2rem);margin:7px 0 0}.meta{font-size:.78rem;letter-spacing:.085em;color:var(--green);font-weight:700;text-transform:uppercase}.nav{gap:8px 23px;font-size:.92rem}.nav a{border-bottom:1px solid var(--line)}
+section{border:1px solid var(--line);border-radius:14px;margin-bottom:24px;padding:clamp(14px,3.1vw,34px);background:white}section:target{border-color:var(--green)}.heading{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;align-items:center}.heading nav{font-size:.88rem;gap:13px}section .prompt{max-width:78ch;color:var(--muted);margin:.65em 0 1.3em}.experiment{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(20px,4vw,44px);align-items:center}figure{width:100%;min-width:0;align-self:center;background:#f5f9f9;border:1px solid #dce8e6;border-radius:9px;padding:8px 8px 12px}svg{display:block;width:100%;height:auto}figcaption{font-size:.84rem;color:var(--muted);text-align:center;padding:0 8px}.control{min-width:0;display:grid;align-content:center;gap:15px}.sliders{display:grid;gap:9px}.slider{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:.9rem;font-weight:600;gap:0 12px;color:var(--muted)}output{font-size:1.08rem;font-weight:700;color:var(--green)}input[type=range]{width:100%;min-height:32px;grid-column:1/-1;margin:0;accent-color:var(--green);touch-action:pan-y}.math{font:1.1rem/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;letter-spacing:.01em}.math sup,.math sub{line-height:0;font-size:.74em}.readout{padding:13px 18px;background:#e8f6f2;border-left:3px solid var(--green);border-radius:0 6px 6px 0}.readout .line{font-size:.9rem;gap:0 12px;margin-bottom:5px}.readout b{color:#095e57}.readout .math{font-size:1.05rem}.readout p{font-size:.9rem;margin-top:7px;overflow-wrap:anywhere}.menu.buttons{gap:7px}.buttons button{min-height:39px}.buttons button:not(.primary):not([aria-pressed=true]):hover{background:#e7f6f2}.keys{display:inline-block;width:.6rem;height:.6rem;border-radius:100%;margin:0 4px 0 .7rem}.keys:first-child{margin-left:0}.tiny{font-size:.83rem;color:var(--muted)}footer{padding:4px 0 40px;font-size:.92rem}
+@media(max-width:830px){.experiment{grid-template-columns:1fr;gap:18px}.control,figure{max-width:560px;width:100%;margin:auto}.heading{align-items:flex-start;gap:6px}.intro{padding:26px 0 19px}section{padding:20px}.wrap{width:min(94%,650px)}section .prompt{font-size:15px;margin:.5em 0 1.1em}.bar nav{gap:12px}.nav{gap:10px 16px}.meta{letter-spacing:.055em}}
+@media(max-width:510px){body{font-size:15px}section{padding:16px 12px;margin-bottom:15px}figure{padding:4px 4px 10px}.bar{font-size:14px;gap:4px 12px;padding:12px 0}.bar nav{font-size:13px;gap:9px}.bar nav a:last-child{padding:2px 10px}.readout{padding:10px 11px}.control{gap:12px}.buttons button{padding:6px 10px}.nav{font-size:14px}.math{font-size:1rem}.readout .math{font-size:1rem}figcaption{font-size:.78rem}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="home" href="4zh.html">← 第四讲学习页</a>
+<nav class="menu"><a href="4zh.pdf" target="_blank" rel="noopener">讲义 ↗</a><a id="alt" data-to="4en-lab.html" href="4en-lab.html">English</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><p class="meta">黎曼几何　/　交互演示</p>
+<h1>切向量怎样记录运动？</h1>
+<nav class="menu nav"><a href="#direction">4.4.2　方向导数</a>
+<a href="#polar">4.9.3　极坐标</a>
+<a href="#flow">4.15.4　向量场的流</a>
+<a href="#bracket">4.17.2　流的次序</a></nav>
+</div>
+<section id="direction">
+<div class="heading"><div><p class="meta">4.4.2 · 方向导数</p><h2>函数值的变化有多快？</h2></div><nav class="menu"><a href="4zh.html#line=45501">回看推导 ↗</a></nav></div>
+<p class="prompt">固定点 p = (1, 2)，取 f(x, y) = x² + xy。试着只改变速度大小，再让箭头沿蓝色等值线的切线指向。两次操作对变化率有什么影响？</p>
+<div class="experiment">
+<figure><svg viewBox="0 0 380 276" role="img" aria-label="函数的等值线和点 p 处的方向向量" id="dirFig"></svg><figcaption>蓝线为 f = 3，蓝色虚线为切线。橙色箭头按固定比例缩短。</figcaption></figure>
+<div class="control">
+<p class="math">∂<sub>x</sub> f(p) = 4,　∂<sub>y</sub> f(p) = 1</p>
+<div class="sliders"><label class="slider" for="vx">向量的 x 分量<output id="vxOut" for="vx">2</output><input type="range" id="vx" min="-4" max="4" step="0.1" value="2"></label> <label class="slider" for="vy">向量的 y 分量<output id="vyOut" for="vy">3</output><input type="range" id="vy" min="-4" max="4" step="0.1" value="3"></label></div>
+<div id="dirRead" class="readout" aria-live="polite"></div>
+<div class="menu buttons"><button id="half">初始速度减半</button><button id="tangent">沿等值线切向</button><button id="restoreV">复位</button></div>
+</div></div>
+</section>
+<section id="polar">
+<div class="heading"><div><p class="meta">4.9.3 · 极坐标</p><h2>同一支箭头，为什么分量会变？</h2></div><nav class="menu"><a href="4zh.html#line=119901">回看推导 ↗</a></nav></div>
+<p class="prompt">橙色箭头的直角坐标分量始终为 (3, 4)。固定角度，把半径从 2 调到 1。哪个分量变了？向量的长度变了吗？</p>
+<div class="experiment">
+<figure><svg viewBox="0 0 380 276" role="img" aria-label="极坐标基和固定的直角坐标向量" id="polarFig"></svg>
+<figcaption><span class="keys" style="background:#1e62b6"></span>径向基 ∂<sub>r</sub><span class="keys" style="background:#008367"></span>角向基 ∂<sub>θ</sub><br>虚线分解橙色向量。所有箭头共用同一缩放比例。</figcaption></figure>
+<div class="control">
+<div class="math">V<sup>r</sup> = 3 cos θ + 4 sin θ<br>V<sup>θ</sup> = (−3 sin θ + 4 cos θ) / r</div>
+<div class="sliders"><label class="slider" for="r">径向坐标 r<output id="rOut" for="r">2</output><input type="range" id="r" min="0.5" max="3" step="0.1" value="2"></label> <label class="slider" for="ang">角度 θ<output id="angOut" for="ang">40</output><input type="range" id="ang" min="0" max="90" step="1" value="40"></label></div>
+<div id="polarRead" class="readout" aria-live="polite"></div>
+<div class="menu buttons"><button id="turnP">移至正上方</button><button id="restoreP">复位</button></div>
+</div></div>
+</section>
+<section id="flow">
+<div class="heading"><div><p class="meta">4.15.4 · 向量场的流</p><h2>五个点将走出怎样的轨迹？</h2></div><nav class="menu"><a href="4zh.html#line=233001">回看推导 ↗</a></nav></div>
+<p class="prompt">从相同的五个初始点出发。选定一种向量场，拖动时间或播放轨迹。哪些运动保持半径，哪些运动保持点与点之间的距离？</p>
+<div class="experiment">
+<figure><svg viewBox="0 0 380 276" role="img" aria-label="三个向量场生成的流与五条轨迹" id="flowFig"></svg><figcaption>空心点为初始位置，实心点为时刻 t 的位置。</figcaption></figure>
+<div class="control">
+<div class="menu buttons" role="group" aria-label="选择向量场"><button id="move">平移</button><button id="dilate">扩张</button><button id="turn">旋转</button></div>
+<label class="slider" for="time">演化时间 t<output id="timeOut" for="time">1</output><input type="range" id="time" min="0" max="3" step="0.01" value="1"></label>
+<div id="flowRead" class="readout"></div>
+<div class="menu buttons"><button class="primary" id="animate">播放轨迹</button><button id="time0">回到初始状态</button><button id="restoreF">复位</button></div>
+</div></div>
+</section>
+<section id="bracket">
+<div class="heading"><div><p class="meta">4.17.2 · 流的次序　补充</p><h2>换个顺序，终点相差多少？</h2></div><nav class="menu"><a href="4zh.html#line=264001">回看推导 ↗</a></nav></div>
+<p class="prompt">取 X = ∂ₓ，Y = x∂ᵧ。从原点出发，先沿 X 走 t，再沿 Y 走 s。换个顺序，第一步还能动起来吗？</p>
+<div class="experiment">
+<figure><svg viewBox="0 0 380 276" role="img" aria-label="两种不同运动顺序的终点" id="orderFig"></svg><figcaption>橙点为先 X 后 Y，蓝圈为先 Y 后 X。浅绿色箭头表示 Y。</figcaption></figure>
+<div class="control">
+<div class="math">Φ<sub>t</sub><sup>X</sup>(x, y) = (x + t, y)<br>Φ<sub>s</sub><sup>Y</sup>(x, y) = (x, y + sx)</div>
+<div class="sliders"><label class="slider" for="horiz">沿 X 的时间 t<output id="horizOut" for="horiz">1.2</output><input type="range" id="horiz" min="0" max="1.5" step="0.01" value="1.2"></label> <label class="slider" for="vert">沿 Y 的时间 s<output id="vertOut" for="vert">0.8</output><input type="range" id="vert" min="0" max="1" step="0.01" value="0.8"></label></div>
+<div id="orderRead" class="readout" aria-live="polite"></div>
+<div class="menu buttons"><button id="restoreB">复位</button></div>
+</div></div>
+</section>
+</main>
+<footer class="wrap line"><a href="4zh.html">← 回到第四讲</a><a href="#">回到顶部 ↑</a></footer>
+<script>(()=>{
+'use strict';
+const en=document.documentElement.lang==='en', choose=(cn,eng)=>en?eng:cn;
+const $=s=>document.getElementById(s), val=s=>Number($(s).value), set=(s,v)=>$(s).value=String(v);
+const {PI,cos,sin,hypot,exp,abs,max,min}=Math;
+const fmt=(x,n=2)=>(abs(x)<.5*10**-n?0:x).toFixed(n).replace('-','−');
+const pair=(x,y,k=2)=>'('+fmt(x,k)+', '+fmt(y,k)+')';
+const navy='#16394f', faint='#dbe6e6',green='#008367',blue='#1e62b6',orange='#c45d17',red='#c1263e',slate='#66808c';
+function dot(x,y,r,c,ring=false){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="2" fill="'+(ring?'#f5f9f9':c)+'"/>'}
+function label(x,y,t,c=navy,a='middle',size=13){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-family="Georgia,Times,serif" font-size="'+size+'" fill="'+c+'" stroke="#f5f9f9" stroke-width="3.5" paint-order="stroke" font-style="italic">'+t+'</text>'}
+function path(d,c=slate,w=1,dash='',op=1){return '<path d="'+d+'" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'" fill="none" opacity="'+op+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'}
+function line(x,y,u,v,...p){return path('M'+x+' '+y+'L'+u+' '+v,...p)}
+function route(fun,n=90){return Array.from({length:n+1},(_,i)=>(i?'L':'M')+fun(i/n).map(x=>+x.toFixed(3)).join(' ')).join('')}
+function arrow(x,y,u,v,c=orange,w=2.8){
+ const len=hypot(u-x,v-y);if(len<.2)return '';
+ const d=min(len*.53,w*3.7),a=(u-x)/len*d,b=(v-y)/len*d;
+ return line(x,y,u-a*.76,v-b*.76,c,w)+'<path fill="'+c+'" d="M'+u+' '+v+'l'+(-a-.42*b)+' '+(-b+.42*a)+'l'+(.84*b)+' '+(-.84*a)+'Z"/>';
+}
+function grid(x,y,step,x0=14,y0=10,x1=366,y1=262){
+ let g='';for(let i=x+Math.ceil((x0-x)/step)*step;i<=x1;i+=step)g+=line(i,y0,i,y1,faint,.85);
+ for(let i=y+Math.ceil((y0-y)/step)*step;i<=y1;i+=step)g+=line(x0,i,x1,i,faint,.85);
+ return g+line(x0,y,x1,y,'#99afb4',1.2)+line(x,y0,x,y1,'#99afb4',1.2)+label(x1-5,y-7,'x',slate)+label(x+9,y0+11,'y',slate);
+}
+function slider(id,n=1,suffix=''){$(id+'Out').textContent=fmt(val(id),n)+suffix}
+function answer(id,html){$(id+'Read').innerHTML=html}
+const field=(key,v)=>'<div class="line"><span>'+key+'</span><b>'+v+'</b></div>';
+const math=t=>'<div class="math">'+t+'</div>', para=t=>'<p>'+t+'</p>';
+const plot=(id,s)=>$(id+'Fig').innerHTML=s;
+function derivative(){
+ const a=val('vx'),b=val('vy'),d=4*a+b,X=190,Y=142,S=46,O=X-S,H=Y+2*S;
+ slider('vx',1);slider('vy',1);
+ let g=grid(O,H,S);
+ for(const c of [-5,-3,-2,-1,1,2,3,4,6,8,10,12,16]){
+  for(const side of [-1,1]){
+   let curve='',drawing=false;
+   for(let j=1;j<=340;j++){
+    let x=j*.015*side, y=c/x-x, u=O+x*S,v=H-y*S;
+    if(u>14&&u<366&&v>10&&v<262){curve+=(drawing?'L':'M')+u.toFixed(1)+' '+v.toFixed(1);drawing=true}else drawing=false;
+   }
+   if(curve)g+=path(curve,c===3?blue:'#8ca2a7',c===3?1.8:.95,'',c===3?1:.65);
+  }
+ }
+ g+=line(X-25,Y-100,X+26,Y+104,blue,1.4,'4 4');
+ g+=line(X,Y,X-a*20,Y+b*20,orange,1.4,'5 4');
+ g+=arrow(X,Y,X+a*24,Y-b*24);
+ if(hypot(a,b)>.08)g+=label(X+a*26+(a>=0?10:-10),Y-b*26+(b<0?11:-6),'V',orange);
+ g+=dot(X,Y,3.6,blue)+label(X-10,Y+(a<0&&b<=0?-10:9),'p = (1, 2)',navy,'end')+label(233,30,'f = 3',blue);
+ plot('dir',g);
+ const state=abs(d)<.001?choose(a||b?'向量沿等值线的切线，一阶变化率为零。':'这是零向量，一阶变化率为零。',a||b?'The vector is tangent to a level curve. The first derivative vanishes.':'The zero vector gives zero first-order change.'):d>0?choose('沿这个向量运动，函数值在一阶近似下增大。','To first order, the function increases along this vector.'):choose('沿这个向量运动，函数值在一阶近似下减小。','To first order, the function decreases along this vector.');
+ answer('dir',math('V = '+fmt(a,1)+' ∂<sub>x</sub> '+(b<0?'−':'+')+' '+fmt(abs(b),1)+' ∂<sub>y</sub>')+math('V(f) = 4 × ('+fmt(a,1)+') + ('+fmt(b,1)+') = <b>'+fmt(d,1)+'</b>')+para(state));
+}
+function polar(){
+ const r=val('r'),ang=val('ang')*PI/180,x=cos(ang),y=sin(ang),a=3*x+4*y,b=(-3*y+4*x)/r;
+ slider('r');slider('ang',0,'°');
+ const X=102,Y=228,S=40,U=X+S*r*x,V=Y-S*r*y;let g='';
+ for(let k=1;k<=4;k++)g+=path(route(t=>[X+k*S*cos(t*PI/2),Y-k*S*sin(t*PI/2)]),faint);
+ for(let j=0;j<7;j++)g+=line(X,Y,X+5.25*S*cos(j*PI/12),Y-5.25*S*sin(j*PI/12),faint);
+ g+=line(10,Y,365,Y,slate)+line(X,12,X,260,slate)+label(X-12,Y+16,'O')+label(358,Y+16,'x')+label(X-11,24,'y');
+ g+=path(route(t=>[X+r*S*cos(t*PI/2),Y-r*S*sin(t*PI/2)]),slate,1,'5 4');
+ g+=line(X,Y,U,V,slate,1.25,'3 3');
+ const L=19,delta=[3*L,4*L];
+ g+=line(U,V,U+a*x*L,V-a*y*L,blue,1.5,'4 3');
+ g+=line(U+a*x*L,V-a*y*L,U+delta[0],V-delta[1],green,1.5,'4 3');
+ g+=arrow(U,V,U+x*L,V-y*L,blue,2.25)+arrow(U,V,U-y*r*L,V-x*r*L,green,2.25);
+ g+=arrow(U,V,U+delta[0],V-delta[1],orange,2.7);
+ g+=dot(U,V,3.4,navy)+label(U+4,V+16,'p')+label(U+delta[0]+10,V-delta[1],'V',orange);
+ plot('polar',g);
+ answer('polar',field(choose('直角坐标分量','Cartesian components'),'(3, 4)')+field(choose('极坐标分量','Polar components'),pair(a,b,3))+math('|∂<sub>r</sub>| = 1,　|∂<sub>θ</sub>| = '+fmt(r,1))+math('|V|² = (V<sup>r</sup>)² + r²(V<sup>θ</sup>)² = <b>'+fmt(a*a+r*r*b*b,3)+'</b>'));
+}
+const seeds=[[.4,.3],[-.65,.5],[.75,-.55],[-.25,-.8],[0,.9]];
+let kind=2;
+function flow(){
+ const t=val('time');slider('time',2);
+ const X=190,Y=137;
+ const scale=kind===1?min(88,125/exp(t)):kind===0?44:103;
+ let g=grid(X,Y,scale*(scale<10?5:scale<18?2:1));
+ const evolve=([x,y],q)=>kind===0?[x+q,y]:kind===1?[x*exp(q),y*exp(q)]:[x*cos(q)-y*sin(q),x*sin(q)+y*cos(q)];
+ const screen=([x,y])=>[X+scale*x,Y-scale*y];
+ ['move','dilate','turn'].forEach((id,j)=>$(id).setAttribute('aria-pressed',String(j===kind)));
+ seeds.forEach((s,j)=>{
+   const [u,v]=screen(evolve(s,t)),[x,y]=screen(s);
+   g+=path(route(a=>screen(evolve(s,t*a)),65),j===0?orange:blue,j===0?2.4:1.7,'',j===0?1:.75);
+   g+=dot(x,y,t===0?5.6:4,blue,true)+dot(u,v,3.1,j===0?orange:green);
+ });
+ plot('flow',g);
+ const formula=['(x + t, y)','(e<sup>t</sup>x, e<sup>t</sup>y)','(x cos t − y sin t, x sin t + y cos t)'][kind];
+ answer('flow',math('Φ<sub>t</sub>(x, y) = '+formula)+para(choose('橙色点从 (0.4, 0.3) 出发。','The orange point starts at (0.4, 0.3).'))+field(choose('当前位置','Current position'),pair(...evolve(seeds[0],t),3))+field(choose('距原点的距离','Distance to origin'),fmt(hypot(...evolve(seeds[0],t)),3))+para([choose('各点向右移动相同距离。','All points move the same distance to the right.'),choose('半径乘以同一个指数因子。视窗随半径缩放。','All radii grow by the same exponential factor. The scale adjusts to keep the points in view.'),choose('各点逆时针旋转同一角度，半径保持不变。','Each point turns through the same angle counterclockwise, preserving its radius.')][kind]));
+}
+function bracket(){
+ const t=val('horiz'),s=val('vert'),x=58,y=232,S=132,u=x+t*S,v=y-s*t*S;slider('horiz',2);slider('vert',2);
+ let g=grid(x,y,S*.5);
+ for(let i=0;i<6;i++)for(let j=0;j<4;j++)g+=arrow(x+54*i+10,y-j*56-6,x+54*i+10,y-j*56-6-(54*i+10)*.135,'#b5dace',1.4);
+ g+=arrow(x,y,u,y,blue,3)+arrow(u,y,u,v,green,3);
+ g+=dot(x,y,3.7,navy)+dot(u,y,5.3,blue,true)+dot(u,v,3.3,orange);
+ g+=label(x-10,y+18,'O')+label(u+5,y+18,'(t, 0)',blue,'start');
+ if(s*t>.025)g+=label(u+8,v-7,'(t, st)',orange,'start');
+ if(s*t>.14)g+=line(u,v,336,v,slate,1.1,'4 5')+line(331,v,341,v,orange,2)+line(336,v,336,y,orange,1.5)+line(331,y,341,y,orange,2)+label(349,(v+y)/2+4,'st',orange);
+ plot('order',g);
+ answer('order',field('X → Y',pair(t,s*t,3))+field('Y → X',pair(t,0,3))+math('Δy = st = <b>'+fmt(s*t,3)+'</b>')+para(s*t===0?choose('其中一段时间为零，终点重合。这时不能除以时间的乘积。','One time interval is zero, so the endpoints coincide. We cannot divide by the product of the times.'):choose('竖直差值除以 st 得 1。这正是李括号 [X,Y] = ∂ᵧ 的纵分量。','Dividing the vertical gap by st gives 1, the vertical component of the Lie bracket [X,Y] = ∂ᵧ.')));
+}
+let task=null;
+function stop(){
+ if(task!==null)cancelAnimationFrame(task);
+ task=null;
+ $('animate').textContent=choose('播放轨迹','Play paths');
+}
+$('animate').onclick=()=>{
+ if(task!==null){stop();return}
+ const t=val('time')>=3?0:val('time'),start=performance.now();
+ $('animate').textContent=choose('暂停','Pause');
+ function tick(now){
+  const q=min(3,t+(now-start)/1800);set('time',q.toFixed(2));flow();
+  if(q>=3)stop();else task=requestAnimationFrame(tick);
+ }
+ task=requestAnimationFrame(tick);
+};
+for(const [fn,ids] of [[derivative,['vx','vy']],[polar,['r','ang']],[flow,['time']],[bracket,['horiz','vert']]]){
+ ids.forEach(id=>$(id).oninput=()=>{if(fn===flow)stop();fn()});fn();
+}
+['move','dilate','turn'].forEach((id,j)=>$(id).onclick=()=>{kind=j;stop();flow()});
+for(const [id,action] of Object.entries({
+ restoreV:()=>{set('vx',2);set('vy',3);derivative()},
+ tangent:()=>{set('vx',1);set('vy',-4);derivative()},
+ half:()=>{set('vx',1);set('vy',1.5);derivative()},
+ restoreP:()=>{set('r',2);set('ang',40);polar()},
+ turnP:()=>{set('ang',90);polar()},
+ time0:()=>{stop();set('time',0);flow()},
+ restoreF:()=>{stop();kind=2;set('time',1);flow()},
+ restoreB:()=>{set('horiz',1.2);set('vert',.8);bracket()}
+}))$(id).onclick=action;
+function langHash(){
+ let l=$('alt');
+ l.href=l.getAttribute('data-to')+location.hash;
+}
+window.addEventListener('hashchange',langHash);langHash();
+})();
+</script>
+</body></html>
