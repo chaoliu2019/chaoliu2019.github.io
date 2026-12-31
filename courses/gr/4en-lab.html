@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102f48">
+<title>General Relativity · Lecture 4 Labs</title>
+<style>:root{--ink:#102f48;--muted:#48636e;--green:#00746b;--line:#cedfdf;--mint:#a1eadd;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;scroll-padding-top:20px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;background:#f5f8f7;font-variant-numeric:tabular-nums}a{color:var(--green);text-decoration:none;font-weight:600}button,a{touch-action:manipulation}a:hover{text-decoration:underline;text-underline-offset:.2em}input,button{font:inherit;cursor:pointer}button{background:#fff;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:7px 13px;font-size:.9rem;font-weight:600}button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #b85826;outline-offset:3px}
+.wrap{width:min(94%,1120px);margin:auto}header{background:var(--ink);color:white}.bar,.menu,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}.bar,.line{justify-content:space-between}.bar{padding:15px 0}.bar a{color:white}.bar .home{color:var(--mint)}.bar a:last-child{border:1px solid #87a6ad;border-radius:2em;padding:2px 13px}.bar .home{border:0;padding:0}.bar nav{font-size:.92rem}
+.intro{padding:36px 0 25px}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.21;text-wrap:balance;letter-spacing:-.015em}h1{font-size:clamp(1.8rem,4.1vw,3rem);margin:8px 0 14px}h2{font-size:clamp(1.42rem,2.5vw,2rem);margin:7px 0 0}.meta{font-size:.78rem;letter-spacing:.085em;color:var(--green);font-weight:700;text-transform:uppercase}.nav{gap:8px 23px;font-size:.92rem}.nav a{border-bottom:1px solid var(--line)}
+section{border:1px solid var(--line);border-radius:14px;margin-bottom:24px;padding:clamp(14px,3.1vw,34px);background:white}section:target{border-color:var(--green)}.heading{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;align-items:center}.heading nav{font-size:.88rem;gap:13px}section .prompt{max-width:78ch;color:var(--muted);margin:.65em 0 1.3em}.experiment{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(20px,4vw,44px);align-items:center}figure{width:100%;min-width:0;align-self:center;background:#f5f9f9;border:1px solid #dce8e6;border-radius:9px;padding:8px 8px 12px}svg{display:block;width:100%;height:auto}figcaption{font-size:.84rem;color:var(--muted);text-align:center;padding:0 8px}.control{min-width:0;display:grid;align-content:center;gap:15px}.sliders{display:grid;gap:9px}.slider{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:.9rem;font-weight:600;gap:0 12px;color:var(--muted)}output{font-size:1.08rem;font-weight:700;color:var(--green)}input[type=range]{width:100%;min-height:32px;grid-column:1/-1;margin:0;accent-color:var(--green);touch-action:pan-y}.math{font:1.1rem/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;letter-spacing:.01em}.math sup,.math sub{line-height:0;font-size:.74em}.readout{padding:13px 18px;background:#e8f6f2;border-left:3px solid var(--green);border-radius:0 6px 6px 0}.readout .line{font-size:.9rem;gap:0 12px;margin-bottom:5px}.readout b{color:#095e57}.readout .math{font-size:1.05rem}.readout p{font-size:.9rem;margin-top:7px;overflow-wrap:anywhere}.menu.buttons{gap:7px}.buttons button{min-height:39px}.buttons button:not(.primary):not([aria-pressed=true]):hover{background:#e7f6f2}.keys{display:inline-block;width:.6rem;height:.6rem;border-radius:100%;margin:0 4px 0 .7rem}.keys:first-child{margin-left:0}.tiny{font-size:.83rem;color:var(--muted)}footer{padding:4px 0 40px;font-size:.92rem}
+@media(max-width:830px){.experiment{grid-template-columns:1fr;gap:18px}.control,figure{max-width:560px;width:100%;margin:auto}.heading{align-items:flex-start;gap:6px}.intro{padding:26px 0 19px}section{padding:20px}.wrap{width:min(94%,650px)}section .prompt{font-size:15px;margin:.5em 0 1.1em}.bar nav{gap:12px}.nav{gap:10px 16px}.meta{letter-spacing:.055em}}
+@media(max-width:510px){body{font-size:15px}section{padding:16px 12px;margin-bottom:15px}figure{padding:4px 4px 10px}.bar{font-size:14px;gap:4px 12px;padding:12px 0}.bar nav{font-size:13px;gap:9px}.bar nav a:last-child{padding:2px 10px}.readout{padding:10px 11px}.control{gap:12px}.buttons button{padding:6px 10px}.nav{font-size:14px}.math{font-size:1rem}.readout .math{font-size:1rem}figcaption{font-size:.78rem}}
+.keys.vel{background:#1e62b6}.keys.acc{background:#c45d17}.keys.total{background:#008367}.views{justify-content:center;padding:8px 0}.slider{grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere}.slider input{min-width:0}.slider output{white-space:nowrap;overflow-wrap:normal}.readout b{white-space:nowrap}.experiment{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.readout .line{row-gap:2px}.buttons button{min-height:42px}
+@media(max-width:830px){.experiment{grid-template-columns:minmax(0,1fr)}.control,figure{max-width:510px}}
+@media(max-width:400px){.slider{font-size:.84rem}.slider output{font-size:.96rem}.readout .line{font-size:.86rem}.control{gap:8px}.buttons button{font-size:.84rem}.sliders{gap:3px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="home" href="4en.html">← Lecture 4</a>
+<nav class="menu"><a href="4en.pdf" target="_blank" rel="noopener">Notes ↗</a><a id="alt" data-to="4zh-lab.html" href="4zh-lab.html">中文版</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><p class="meta">General Relativity　/　Lecture 4　/　Interactive labs</p>
+<h1>From an accelerometer reading to the mass of two photons</h1>
+<nav class="menu nav"><a href="#acceleration">4.7.4　Proper acceleration</a>
+<a href="#worldline">4.10.1　Hyperbolic motion</a>
+<a href="#energy">4.13.5　Kinetic energy</a>
+<a href="#photons">4.15.4　Two photons</a></nav>
+</div>
+<section id="acceleration">
+<div class="heading"><div><p class="meta">4.7.4 · Proper acceleration</p><h2>How does the accelerometer reading depend on direction?</h2></div><nav class="menu"><a href="4en.html#line=80401">Review the derivation ↗</a></nav></div>
+<p class="prompt">A ship is moving at 0.80c. Keep the coordinate acceleration at 9.8 m/s² and turn it from parallel to perpendicular to the velocity. Will the accelerometer aboard the ship still read 45.37 m/s²?</p>
+<div class="experiment">
+<figure><svg viewBox="0 0 380 276" role="img" aria-label="Velocity, acceleration and projections in the inertial frame" id="accFig"></svg>
+<figcaption><i class="keys vel"></i>Velocity v<i class="keys acc"></i>Coordinate acceleration a<br>Each vector has its own scale. Dashes resolve the acceleration into components.</figcaption></figure>
+<div class="control">
+<p class="math">α² = γ⁶a<sub>∥</sub>² + γ⁴a<sub>⊥</sub>²<br>a<sub>∥</sub> = a cos θ, &nbsp; a<sub>⊥</sub> = a sin θ</p>
+<div class="sliders"><label class="slider" for="speed">Particle speed v/c<output id="speedOut" for="speed">0.8</output><input type="range" id="speed" min="0" max="0.99" step="0.01" value="0.8"></label> <label class="slider" for="accel">Coordinate acceleration<output id="accelOut" for="accel">9.8</output><input type="range" id="accel" min="0" max="20" step="0.1" value="9.8"></label> <label class="slider" for="angle">Angle between acceleration and velocity<output id="angleOut" for="angle">0</output><input type="range" id="angle" min="0" max="90" step="1" value="0"></label></div>
+<div class="menu buttons"><button id="parallel">Parallel</button><button id="normal">Perpendicular</button><button id="restoreA">Reset</button></div>
+<div id="accRead" class="readout" aria-live="polite"></div>
+</div></div>
+</section>
+<section id="worldline">
+<div class="heading"><div><p class="meta">4.10.1 · Hyperbolic motion</p><h2>How much time passes on the ship and on the ground?</h2></div><nav class="menu"><a href="4en.html#line=124601">Review the derivation ↗</a></nav></div>
+<p class="prompt">The ship starts from rest and maintains a fixed proper acceleration α. Advance its clock and compare the speed curve with the spacetime trajectory. Why does the ship never reach light speed?</p>
+<div class="experiment">
+<figure><div class="menu buttons views"><button id="speedView">Speed</button><button id="spaceView">Worldline</button></div>
+<svg viewBox="0 0 380 276" role="img" aria-label="Speed versus proper time or the corresponding hyperbolic worldline" id="shipFig"></svg>
+<figcaption id="shipLegend"></figcaption></figure>
+<div class="control">
+<div class="math">s = ατ/c, &nbsp; v/c = tanh s, &nbsp; γ = cosh s<br>T = αt/c = sinh s<br>X = αx/c² = cosh s − 1</div>
+<label class="slider" for="time">Dimensionless proper time ατ/c<output id="timeOut" for="time">1.5</output><input type="range" id="time" min="0" max="3" step="0.01" value="1.5"></label>
+<div class="menu buttons"><button class="primary" id="animate">Play</button><button id="time0">Start at rest</button><button id="restoreT">Reset</button></div>
+<div id="shipRead" class="readout" aria-live="off"></div>
+</div></div>
+</section>
+<section id="energy">
+<div class="heading"><div><p class="meta">4.13.5 · Kinetic energy</p><h2>How fast does kinetic energy grow near light speed?</h2></div><nav class="menu"><a href="4en.html#line=177001">Review the derivation ↗</a></nav></div>
+<p class="prompt">Set the speed to 0.100c and zoom in to compare the kinetic energies. Then try 0.999c. Which kinetic energy is still less than half the rest energy?</p>
+<div class="experiment">
+<figure><svg viewBox="0 0 380 276" role="img" aria-label="Relativistic and Newtonian kinetic energies as functions of speed" id="energyFig"></svg>
+<figcaption><i class="keys vel"></i>Relativistic kinetic energy<i class="keys acc"></i>Newtonian kinetic energy<br>Energy is measured in units of the rest energy mc².</figcaption></figure>
+<div class="control">
+<div class="math">β = v/c, &nbsp; γ = 1/√(1 − β²)<br>K/(mc²) = γ − 1<br>K<sub>N</sub>/(mc²) = β²/2</div>
+<label class="slider" for="beta">Speed v/c<output id="betaOut" for="beta">0.9</output><input type="range" id="beta" min="0" max="0.999" step="0.001" value="0.9"></label>
+<div class="menu buttons"><button id="zoom">Zoom in</button><button id="slow">0.100c</button><button id="fast">0.999c</button><button id="restoreK">Reset</button></div>
+<div id="energyRead" class="readout" aria-live="polite"></div>
+</div></div>
+</section>
+<section id="photons">
+<div class="heading"><div><p class="meta">4.15.4 · Two photons　Supplement</p><h2>What is the invariant mass of two photons?</h2></div><nav class="menu"><a href="4en.html#line=205201">Review the derivation ↗</a></nav></div>
+<p class="prompt">Each photon has zero rest mass. Turn the photons from opposite directions to the same direction and watch the total momentum and invariant mass. Now halve the energy of one photon. Do opposite directions still give zero total momentum?</p>
+<div class="experiment">
+<figure><svg viewBox="0 0 380 276" role="img" aria-label="Vector addition of the two photon momenta" id="photonFig"></svg>
+<figcaption><i class="keys vel"></i>p₁<i class="keys acc"></i>p₂<i class="keys total"></i>p₁ + p₂<br>Top, the two momenta placed tip to tail. Below, the total momentum. Units of E₁/c.</figcaption></figure>
+<div class="control">
+<div class="math">M²c⁴ = 2E₁E₂(1 − cos ϑ)</div>
+<div class="sliders"><label class="slider" for="opening">Angle between photon directions<output id="openingOut" for="opening">180</output><input type="range" id="opening" min="0" max="180" step="1" value="180"></label> <label class="slider" for="ratio">Energy ratio E₂/E₁<output id="ratioOut" for="ratio">1</output><input type="range" id="ratio" min="0.1" max="2" step="0.01" value="1"></label></div>
+<div class="menu buttons"><button id="same">Same direction</button><button id="opposite">Opposite</button><button id="half">E₂ = E₁/2</button><button id="restoreP">Reset</button></div>
+<div id="photonRead" class="readout" aria-live="polite"></div>
+</div></div>
+</section>
+</main>
+<footer class="wrap line"><a href="4en.html">← Back to Lecture 4</a><a href="#">Back to top ↑</a></footer>
+<script>(()=>{
+'use strict';
+const en=document.documentElement.lang==='en', choose=(cn,eng)=>en?eng:cn;
+const $=s=>document.getElementById(s), val=s=>Number($(s).value), set=(s,v)=>$(s).value=String(v);
+const {PI,cos,sin,hypot,sinh,cosh,tanh,sqrt,abs,max,min}=Math;
+const fmt=(x,n=2)=>(abs(x)<.5*10**-n?0:x).toFixed(n).replace('-','−');
+
+const navy='#16394f', faint='#dbe6e6',green='#008367',blue='#1e62b6',orange='#c45d17',red='#c1263e',slate='#66808c';
+function dot(x,y,r,c,ring=false){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="2" fill="'+(ring?'#f5f9f9':c)+'"/>'}
+function label(x,y,t,c=navy,a='middle',size=15){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-family="Georgia,Times,serif" font-size="'+size+'" fill="'+c+'" stroke="#f5f9f9" stroke-width="3.5" paint-order="stroke" font-style="normal">'+t+'</text>'}
+function path(d,c=slate,w=1,dash='',op=1){return '<path d="'+d+'" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'" fill="none" opacity="'+op+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'}
+function line(x,y,u,v,...p){return path('M'+x+' '+y+'L'+u+' '+v,...p)}
+function route(fun,n=90){return Array.from({length:n+1},(_,i)=>(i?'L':'M')+fun(i/n).map(x=>+x.toFixed(3)).join(' ')).join('')}
+function arrow(x,y,u,v,c=orange,w=2.8){
+ const len=hypot(u-x,v-y);if(len<.2)return '';
+ const d=min(len*.53,w*3.7),a=(u-x)/len*d,b=(v-y)/len*d;
+ return line(x,y,u-a*.76,v-b*.76,c,w)+'<path fill="'+c+'" d="M'+u+' '+v+'l'+(-a-.42*b)+' '+(-b+.42*a)+'l'+(.84*b)+' '+(-.84*a)+'Z"/>';
+}
+function slider(id,n=1,suffix=''){$(id+'Out').textContent=fmt(val(id),n)+suffix}
+function answer(id,html){$(id+'Read').innerHTML=html}
+const field=(key,v)=>'<div class="line"><span>'+key+'</span><b>'+v+'</b></div>';
+const math=t=>'<div class="math">'+t+'</div>', para=t=>'<p>'+t+'</p>';
+const plot=(id,s)=>$(id+'Fig').innerHTML=s;
+const press=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
+const key=(style,t)=>'<i class="keys '+style+'"></i>'+t;
+function chart(mx,my,xs,ys,xlabel,ylabel,step=x=>String(+x.toFixed(3)),mark=step,bounds=[51,33,354,222]){
+ const [left,top,right,base]=bounds;
+ const X=x=>left+(right-left)*x/mx,Y=y=>base-(base-top)*y/my;
+ let g='';
+ for(const x of xs)g+=line(X(x),base,X(x),top,faint,1.1,'3 4')+label(X(x),base+21,step(x));
+ for(const y of ys)g+=line(left,Y(y),right,Y(y),faint,1.1,'3 4')+label(left-9,Y(y)+5,mark(y),navy,'end');
+ g+=line(left,base,right+7,base,slate,1.5)+line(left,base,left,top-5,slate,1.5);
+ g+=label(right+2,base+43,xlabel,navy,'end',16)+label(left-5,18,ylabel,navy,'start',16);
+ return {g,X,Y};
+}
+const dashed=(x,y,a,b,c=slate)=>line(x,y,a,b,c,1.4,'4 5');
+function acceleration(){
+ const beta=val('speed'),a=val('accel'),theta=val('angle'),t=theta*PI/180;
+ const gamma=1/sqrt(1-beta*beta),par=a*cos(t),perp=a*sin(t),alpha=hypot(gamma**3*par,gamma**2*perp);
+ slider('speed',2);slider('accel',1,' m/s²');slider('angle',0,'°');press('parallel',theta===0);press('normal',theta===90);
+ const x=45,y=213,u=x+par*8.4,v=y-perp*8.4;
+ let g='';
+ for(let j=0;j<6;j++)g+=line(x+60*j,22,x+60*j,y,faint)+line(x,y-38*j,345,y-38*j,faint);
+ g+=line(x,22,x,y,slate,1.4)+line(x,y,348,y,slate,1.4);
+ if(par>.05&&perp>.05)g+=dashed(x,v,u,v,orange)+dashed(u,v,u,y,orange);
+ if(beta&&a&&theta)g+=path(route(f=>[x+31*cos(f*t),y-31*sin(f*t)],36),orange,1.7);
+ g+=arrow(x,y,x+300*beta,y,blue,4.3)+arrow(x,y,u,v,orange,3.3)+dot(x,y,3.1,navy);
+ g+=label(353,34,'θ = '+theta+'°',slate,'end',17);
+ if(a)g+=label(u+13,v-12,'a',orange,'start',18);
+ if(beta)g+=label(x+300*beta,y+25,'v',blue,'middle',18);
+ g+=label(190,263,'a∥ = '+fmt(par)+'     ·     a⊥ = '+fmt(perp)+' m/s²');
+ plot('acc',g);
+ let info=a===0?choose('坐标加速度为零，角度无定义，不能用零作除数。','Acceleration vanishes. The angle and the ratio to zero acceleration are undefined.'):beta===0?choose('瞬时静止时速度没有方向。无论选择哪个参考方向，α = a。','At rest the velocity has no direction. Any reference axis gives α = a.'):theta===0?'α = γ³a':theta===90?'α = γ²a':'α/a = γ² √(γ² cos² θ + sin² θ)';
+ answer('acc',field(choose('坐标加速度','Coordinate acceleration'),fmt(a)+' m/s²')+
+  field(choose('固有加速度','Proper acceleration'),fmt(alpha)+' m/s²')+
+  field(choose('Lorentz 因子 γ','Lorentz factor γ'),fmt(gamma,4))+
+  field('α / a',a?fmt(alpha/a,4):'—')+para(info));
+}
+let spacetime=false,zoom=false;
+function ship(){
+ const t=val('time'),b=tanh(t),T=sinh(t),gamma=cosh(t),D=gamma-1;
+ slider('time',2);press('spaceView',spacetime);press('speedView',!spacetime);
+ let s='';
+ if(!spacetime){
+  const {g,X,Y}=chart(3,1,[0,1,2,3],[0,.25,.5,.75,1],'ατ/c','v/c');
+  s=g+line(X(0),Y(1),X(3),Y(1),orange,2,'6 5')+path(route(f=>[X(3*f),Y(tanh(3*f))]),blue,3);
+  s+=dashed(X(t),Y(0),X(t),Y(b),blue)+dot(X(t),Y(b),5,blue);
+  $('shipLegend').innerHTML=key('vel',choose('速度 v/c','Speed v/c'))+key('acc',choose('光速上限','Light-speed limit'))+'<br>'+choose('滑杆控制飞船钟。蓝点的高度是此刻的速率比。','The slider advances the ship clock. The blue dot gives its speed as a fraction of c.');
+ }else{
+  const m=t<=1.6?2.5:t<=2.3?5:10.5,d=m<3?.5:m<=5?1:2,ticks=Array.from({length:6},(_,i)=>i*d);
+  const {g,X,Y}=chart(m,m,ticks,ticks,'X = αx/c²','T = αt/c',undefined,undefined,[86,33,275,222]);
+  const smax=Math.asinh(m);
+  s=g+dashed(X(0),Y(1),X(m-1),Y(m),orange)+path(route(q=>[X(cosh(q*smax)-1),Y(sinh(q*smax))]),blue,2.8);
+  s+=dashed(X(D),Y(T),X(D),Y(0))+dashed(X(D),Y(T),X(0),Y(T))+dot(X(D),Y(T),4.4,blue);
+  $('shipLegend').innerHTML=key('vel','(X + 1)² − T² = 1')+key('acc','T = X + 1')+'<br>'+choose('两轴等比例缩放。双曲线与光线的竖直间隔为 e⁻ˢ。','The axes rescale together. The vertical gap to the light ray is e⁻ˢ.');
+ }
+ plot('ship',s);
+ answer('ship',field(choose('运动速度 v/c','Speed v/c'),fmt(b,5))+
+ field(choose('Lorentz 因子 γ','Lorentz factor γ'),fmt(gamma,4))+
+ field(choose('无量纲坐标时间 αt/c','Coordinate time αt/c'),fmt(T,4))+
+ field(choose('无量纲距离 αx/c²','Distance αx/c²'),fmt(D,4))+
+ para('T − s = '+fmt(T-t,4)+' &nbsp; · &nbsp; γ − 1 = '+fmt(D,4)));
+}
+function kinetic(b){const u=sqrt((1-b)*(1+b));return b*b/(u*(1+u))}
+function energy(){
+ const b=val('beta'),K=kinetic(b),N=b*b/2;
+ slider('beta',3);press('zoom',zoom);
+ const mx=zoom?min(1,max(.01,b*1.09)):1,my=zoom?max(.00006,K*1.25):22;
+ const ticks=Array.from({length:5},(_,i)=>i/4);
+ const format=x=>x&&x<.001?x.toExponential(1):+x.toPrecision(3);
+ const {g,X,Y}=chart(mx,my,ticks.map(x=>x*mx),zoom?ticks.map(y=>y*my):[0,5,10,15,20],'v/c','K / mc²',x=>format(x),y=>format(y),[zoom?78:44,33,351,222]);
+ const edge=min(mx,sqrt(1-1/(my+1)**2));
+ let s=g+path(route(q=>{const z=edge*(1-(1-q)**3);return [X(z),Y(kinetic(z))]},160),blue,3);
+ const nmax=min(mx,sqrt(2*my));
+ s+=path(route(q=>[X(nmax*q),Y(.5*(nmax*q)**2)]),orange,2.5);
+ s+=dashed(X(b),Y(0),X(b),Y(K))+dot(X(b),Y(K),5.3,blue,true)+dot(X(b),Y(N),3,orange);
+ plot('energy',s);
+ answer('energy',field(choose('相对论动能','Relativistic')+' K/(mc²)',fmt(K,4))+
+ field(choose('牛顿动能','Newtonian')+' Kₙ/(mc²)',fmt(N,4))+
+ field('(K − Kₙ)/(mc²)',fmt(K-N,6))+
+ para(b===0?choose('静止时两种动能均为零。','Both kinetic energies vanish at rest.'):'K/Kₙ = '+fmt(K/N,5)));
+}
+function photons(){
+ const angle=val('opening'),t=angle*PI/180,r=val('ratio'),u=r*cos(t),v=r*sin(t);
+ const total=1+r,p=hypot(1+u,v),mass=2*sqrt(r)*sin(t/2);
+ slider('opening',0,'°');slider('ratio',2);press('same',angle===0);press('opposite',angle===180);
+ const L=52,x=127,y=122,h=252,a=x+L,X=x+L*(1+u),Y=y-L*v,Z=h-L*v;
+ let s=line(18,137,362,137,'#c7dada',1.5)+dashed(39,y,340,y)+dashed(39,h,340,h);
+ s+=line(a,y,a+70,y,slate,1.35,'4 4')+path(route(f=>[a+22*cos(f*t),y-22*sin(f*t)],40),slate,1.5);
+ s+=arrow(x,y,a,y,blue,4.8)+arrow(a,y,X,Y,orange,3)+dot(x,y,2.7,navy)+dot(X,Y,3.1,orange,true);
+ s+=arrow(x,h,X,Z,green,3.6)+dot(x,h,2.7,navy);
+ if(p<1e-10)s+=dot(x,h,6,green,true)+dot(x,h,2,green);
+ s+=label(16,26,'ϑ = '+angle+'°',navy,'start',16)+label(16,161,'c|p| / E₁',green,'start')+label(16,181,fmt(p,4),green,'start');
+ plot('photon',s);
+ const note=angle===0?choose('两束光同向，总四动量为类光向量。','The photons travel together. Their total four-momentum is null.'):angle===180&&r===1?choose('等能反向时，总动量为零，全部能量都是系统的静能。','With equal energies and opposite directions, the momenta cancel. All the energy is rest energy of the system.'):choose('两束光方向不同，总四动量为类时向量。','The two photons travel in different directions. Their total four-momentum is timelike.');
+ answer('photon',field(choose('总能量 E/E₁','Total energy E/E₁'),fmt(total,4))+
+ field(choose('总动量 c|p|/E₁','Total momentum c|p|/E₁'),fmt(p,4))+
+ field(choose('不变质量 Mc²/E₁','Invariant mass Mc²/E₁'),fmt(mass,4))+para(note));
+}
+let task=null;
+function stop(){
+ if(task!==null)cancelAnimationFrame(task);task=null;
+ $('animate').textContent=choose('播放','Play');
+}
+$('animate').onclick=()=>{
+ if(task!==null){stop();return}
+ const t=val('time')>=3?0:val('time'),start=performance.now();
+ $('animate').textContent=choose('暂停','Pause');
+ function tick(now){
+  const q=min(3,t+max(0,now-start)/2400);set('time',q.toFixed(2));ship();
+  if(q>=3)stop();else task=requestAnimationFrame(tick);
+ }
+ task=requestAnimationFrame(tick);
+};
+for(const [fn,ids] of [[acceleration,['speed','accel','angle']],[ship,['time']],[energy,['beta']],[photons,['ratio','opening']]]){
+ ids.forEach(id=>$(id).oninput=()=>{if(fn===ship)stop();fn()});fn();
+}
+for(const [id,action] of Object.entries({
+ restoreA:()=>{set('angle',0);set('accel',9.8);set('speed',.8);acceleration()},
+ normal:()=>{set('angle',90);acceleration()},parallel:()=>{set('angle',0);acceleration()},
+ time0:()=>{stop();set('time',0);ship()},restoreT:()=>{stop();spacetime=false;set('time',1.5);ship()},
+ speedView:()=>{spacetime=false;ship()},spaceView:()=>{spacetime=true;ship()},
+ restoreK:()=>{zoom=false;set('beta',.9);energy()},fast:()=>{set('beta',.999);energy()},
+ slow:()=>{set('beta',.1);energy()},zoom:()=>{zoom=!zoom;energy()},
+ restoreP:()=>{set('ratio',1);set('opening',180);photons()},same:()=>{set('opening',0);photons()},
+ opposite:()=>{set('opening',180);photons()},half:()=>{set('ratio',.5);photons()}
+}))$(id).onclick=action;
+function langHash(){const l=$('alt');l.href=l.getAttribute('data-to')+location.hash}
+window.addEventListener('hashchange',langHash);langHash();
+})();
+</script>
+</body></html>
