@@ -133,6 +133,7 @@ html[lang=en] .series-switch a{display:block;min-width:0;padding:10px 0 8px;alig
 @media(max-width:740px){html[lang=en] .series-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}html[lang=en] .series-switch a{align-self:stretch;overflow-wrap:anywhere;font-size:clamp(12px,3.3vw,14px);padding:10px 0 8px}}
 @media(max-width:570px){html:not([lang=en]) .series-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}html:not([lang=en]) .series-switch a{white-space:nowrap;font-size:clamp(12px,3.4vw,14px);padding:10px 0 8px}}
 </style>
+<style>.series-switch{flex-wrap:wrap;column-gap:clamp(8px,1.7vw,23px)}@media(max-width:570px){html:not([lang=en]) .series-switch a{white-space:normal;overflow-wrap:anywhere}}</style>
 </head>
 <body>
   <a class="skip" href="#library" data-en="Skip to lectures">跳到课程目录</a>
@@ -155,6 +156,7 @@ html[lang=en] .series-switch a{display:block;min-width:0;padding:10px 0 8px;alig
       <a id="riemann" href="riemann/" data-en="Riemannian Geometry">黎曼几何</a>
       <a id="gr" href="gr/" data-en="General Relativity">广义相对论</a>
       <a id="qm" href="qm/" data-en="Quantum Mechanics">量子力学</a>
+      <a id="vgc" href="vgc/" data-en="Vacuum Collapse">真空引力坍缩</a>
       <a id="neuro" href="neuro/" data-en="Mathematical Neuroscience">数学神经科学</a>
     </nav>
   <main id="library">
@@ -313,7 +315,7 @@ html[lang=en] .series-switch a{display:block;min-width:0;padding:10px 0 8px;alig
   </script>
 <script>
 if(new URLSearchParams(location.search).get('lang')==='en'){
-  for(const id of ["neuro","qm"]){
+  for(const id of ["neuro","qm","vgc"]){
     const a=document.getElementById(id);
     a.href=a.getAttribute('href')+'index.html?lang=en';
   }
