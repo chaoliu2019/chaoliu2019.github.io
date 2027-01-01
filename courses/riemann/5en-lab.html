@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f48"><title>Riemannian Geometry　/　Lecture 5　/　Interactive labs</title><style>:root{--ink:#102f48;--muted:#48636e;--green:#00746b;--line:#cedfdf;--mint:#a1eadd;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;scroll-padding-top:20px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;background:#f5f8f7;font-variant-numeric:tabular-nums}a{color:var(--green);text-decoration:none;font-weight:600}button,a{touch-action:manipulation}a:hover{text-decoration:underline;text-underline-offset:.2em}input,button{font:inherit;cursor:pointer}button{background:#fff;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:7px 13px;font-size:.9rem;font-weight:600}button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #b85826;outline-offset:3px}
+.wrap{width:min(94%,1120px);margin:auto}header{background:var(--ink);color:white}.bar,.menu,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}.bar,.line{justify-content:space-between}.bar{padding:15px 0}.bar a{color:white}.bar .home{color:var(--mint)}.bar a:last-child{border:1px solid #87a6ad;border-radius:2em;padding:2px 13px}.bar .home{border:0;padding:0}.bar nav{font-size:.92rem}
+.intro{padding:36px 0 25px}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.21;text-wrap:balance;letter-spacing:-.015em}h1{font-size:clamp(1.8rem,4.1vw,3rem);margin:8px 0 14px}h2{font-size:clamp(1.42rem,2.5vw,2rem);margin:7px 0 0}.meta{font-size:.78rem;letter-spacing:.085em;color:var(--green);font-weight:700;text-transform:uppercase}.nav{gap:8px 23px;font-size:.92rem}.nav a{border-bottom:1px solid var(--line)}
+section{border:1px solid var(--line);border-radius:14px;margin-bottom:24px;padding:clamp(14px,3.1vw,34px);background:white}section:target{border-color:var(--green)}.heading{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;align-items:center}.heading nav{font-size:.88rem;gap:13px}section .prompt{max-width:78ch;color:var(--muted);margin:.65em 0 1.3em}.experiment{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(20px,4vw,44px);align-items:center}figure{width:100%;min-width:0;align-self:center;background:#f5f9f9;border:1px solid #dce8e6;border-radius:9px;padding:8px 8px 12px}svg{display:block;width:100%;height:auto}figcaption{font-size:.84rem;color:var(--muted);text-align:center;padding:0 8px}.control{min-width:0;display:grid;align-content:center;gap:15px}.sliders{display:grid;gap:9px}.slider{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:.9rem;font-weight:600;gap:0 12px;color:var(--muted)}output{font-size:1.08rem;font-weight:700;color:var(--green)}input[type=range]{width:100%;min-height:32px;grid-column:1/-1;margin:0;accent-color:var(--green);touch-action:pan-y}.math{font:1.1rem/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;letter-spacing:.01em}.math sup,.math sub{line-height:0;font-size:.74em}.readout{padding:13px 18px;background:#e8f6f2;border-left:3px solid var(--green);border-radius:0 6px 6px 0}.readout .line{font-size:.9rem;gap:0 12px;margin-bottom:5px}.readout b{color:#095e57}.readout .math{font-size:1.05rem}.readout p{font-size:.9rem;margin-top:7px;overflow-wrap:anywhere}.menu.buttons{gap:7px}.buttons button{min-height:39px}.buttons button:not(.primary):not([aria-pressed=true]):hover{background:#e7f6f2}.keys{display:inline-block;width:.6rem;height:.6rem;border-radius:100%;margin:0 4px 0 .7rem}.keys:first-child{margin-left:0}.tiny{font-size:.83rem;color:var(--muted)}footer{padding:4px 0 40px;font-size:.92rem}
+@media(max-width:830px){.experiment{grid-template-columns:1fr;gap:18px}.control,figure{max-width:560px;width:100%;margin:auto}.heading{align-items:flex-start;gap:6px}.intro{padding:26px 0 19px}section{padding:20px}.wrap{width:min(94%,650px)}section .prompt{font-size:15px;margin:.5em 0 1.1em}.bar nav{gap:12px}.nav{gap:10px 16px}.meta{letter-spacing:.055em}}
+@media(max-width:510px){body{font-size:15px}section{padding:16px 12px;margin-bottom:15px}figure{padding:4px 4px 10px}.bar{font-size:14px;gap:4px 12px;padding:12px 0}.bar nav{font-size:13px;gap:9px}.bar nav a:last-child{padding:2px 10px}.readout{padding:10px 11px}.control{gap:12px}.buttons button{padding:6px 10px}.nav{font-size:14px}.math{font-size:1rem}.readout .math{font-size:1rem}figcaption{font-size:.78rem}}
+.keys.vel{background:#1e62b6}.keys.acc{background:#c45d17}.keys.total{background:#008367}.views{justify-content:center;padding:8px 0}.slider{grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere}.slider input{min-width:0}.slider output{white-space:nowrap;overflow-wrap:normal}.readout b{white-space:nowrap}.experiment{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.readout .line{row-gap:2px}.buttons button{min-height:42px}
+@media(max-width:830px){.experiment{grid-template-columns:minmax(0,1fr)}.control,figure{max-width:510px}}
+@media(max-width:400px){.slider{font-size:.84rem}.slider output{font-size:.96rem}.readout .line{font-size:.86rem}.control{gap:8px}.buttons button{font-size:.84rem}.sliders{gap:3px}}
+
+.control{gap:10px}.sliders{gap:3px}.slider input{min-height:27px}section h2{max-width:38ch}.keys{vertical-align:.11em}.meta{line-height:1.65}.readout .line{margin:0}.buttons button.reset{background:#f2f7f5}.math{font-family:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif}.readout .line + .line{margin-top:.28em}.readout p{margin:6px 0 2px}.buttons button:first-child{color:#fff;background:var(--green);border-color:var(--green)}.buttons button:first-child:hover{color:white;background:#10554f!important}.heading nav a{white-space:nowrap}.readout b{font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}.slider,.readout .line{line-height:1.42}
+@media(max-width:480px){.heading h2{font-size:1.35rem}.nav{gap:5px 13px}.experiment{gap:13px}.sliders input{min-height:33px}.intro h1{font-size:1.7rem}}
+@media print{.bar,.buttons,.slider input,.heading nav,.nav,footer{display:none}section{break-inside:avoid}.experiment{display:grid;grid-template-columns:1fr 1fr}}
+</style></head>
+<body><header><div class="wrap bar"><a class="home" href="5en.html">← Lecture 5</a><nav class="menu"><a href="5en.pdf" target="_blank" rel="noopener">Notes ↗</a><a id="alt" data-to="5zh-lab.html" href="5zh-lab.html">中文版</a></nav></div></header>
+<main class="wrap"><div class="intro"><p class="meta">Riemannian Geometry　/　Lecture 5　/　Interactive labs</p><h1>From cotangent spaces to gradients on a sphere</h1><nav class="menu nav"><a href="#kernel">5.6.4　Kernel of a differential</a><a href="#polar">5.8.3　Polar coordinates</a><a href="#wedge">5.17.2　Oriented area</a><a href="#grad">5.20.6　Differential and gradient</a><a href="#sphere">5.21.2　Height on the sphere</a></nav></div><section id="kernel">
+<div class="heading"><div><p class="meta">5.6.4 · Kernel of a differential</p><h2>In which directions does the first derivative vanish?</h2></div><nav class="menu"><a href="5en.html#line=65901">Review the derivation ↗</a></nav></div>
+<p class="prompt">Move the orange arrow toward the green tangent. A straight path can leave the level curve even when the initial rate is zero.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="The blue curve passes through p = (1, 2). The green arrow is one quarter of the tangent (7, −8). The orange arrow shows w." id="kernelFig"></svg><figcaption>The blue curve passes through p = (1, 2). The green arrow is one quarter of the tangent (7, −8). The orange arrow shows w.</figcaption></figure>
+<div class="control"><p class="math">f = x² + 3xy + y², &nbsp; f(p) = 11<br>df<sub>p</sub> = 8 dx + 7 dy<br>w = (1 − t)(7/4, −2) + t(2, −1)</p><div class="sliders"><label class="slider" for="mix">From tangent to transverse, t<output id="mixOut" for="mix">1</output><input type="range" id="mix" min="0" max="1" step="0.01" value="1"></label></div><div class="menu buttons"><button type="button" id="tangent">Tangent</button><button type="button" id="transverse">Use (2, −1)</button><button class="reset" id="kernelReset">Reset</button></div>
+<div id="kernelRead" class="readout" aria-live="polite"></div></div></div></section><section id="polar">
+<div class="heading"><div><p class="meta">5.8.3 · Polar coordinates</p><h2>Why is the pairing still eighteen?</h2></div><nav class="menu"><a href="5en.html#line=85601">Review the derivation ↗</a></nav></div>
+<p class="prompt">Halve the radius while keeping the angle fixed. Then set the angle to zero and compare the radial and angular contributions.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="Green points along increasing radius. Orange points along increasing angle. The coordinate basis vectors share one scale." id="polarFig"></svg><figcaption>Green points along increasing radius. Orange points along increasing angle. The coordinate basis vectors share one scale.</figcaption></figure>
+<div class="control"><p class="math">v = (3, 4), &nbsp; ω = 2 dx + 3 dy<br>ω(v) = ω<sub>r</sub>v<sup>r</sup> + ω<sub>θ</sub>v<sup>θ</sup></p><div class="sliders"><label class="slider" for="radius">Radius r<output id="radiusOut" for="radius">2</output><input type="range" id="radius" min="0.5" max="3" step="0.1" value="2"></label><label class="slider" for="angle">Angle θ<output id="angleOut" for="angle">45</output><input type="range" id="angle" min="-180" max="180" step="1" value="45"></label></div><div class="menu buttons"><button type="button" id="zero">Set θ to zero</button><button class="reset" id="polarReset">Reset</button></div>
+<div id="polarRead" class="readout" aria-live="polite"></div></div></div></section><section id="wedge">
+<div class="heading"><div><p class="meta">5.17.2 · Oriented area</p><h2>What changes sign when the vectors swap places?</h2></div><nav class="menu"><a href="5en.html#line=186401">Review the derivation ↗</a></nav></div>
+<p class="prompt">Swap the inputs. Then make the second vector twice the first. Predict the sign of the determinant before each change.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="Blue marks the first input u. Orange marks the second input v. Shading shows the parallelogram they span." id="wedgeFig"></svg><figcaption>Blue marks the first input u. Orange marks the second input v. Shading shows the parallelogram they span.</figcaption></figure>
+<div class="control"><p class="math">(dx ∧ dy)(u, v) = u<sup>1</sup>v<sup>2</sup> − u<sup>2</sup>v<sup>1</sup></p><div class="sliders"><label class="slider" for="ux">Horizontal component of u<output id="uxOut" for="ux">2</output><input type="range" id="ux" min="-3" max="3" step="0.25" value="2"></label><label class="slider" for="uy">Vertical component of u<output id="uyOut" for="uy">1</output><input type="range" id="uy" min="-3" max="3" step="0.25" value="1"></label><label class="slider" for="vx">Horizontal component of v<output id="vxOut" for="vx">1</output><input type="range" id="vx" min="-3" max="3" step="0.25" value="1"></label><label class="slider" for="vy">Vertical component of v<output id="vyOut" for="vy">2</output><input type="range" id="vy" min="-3" max="3" step="0.25" value="2"></label></div><div class="menu buttons"><button type="button" id="swap">Swap vectors</button><button type="button" id="parallel">Example with v = 2u</button><button class="reset" id="wedgeReset">Reset</button></div>
+<div id="wedgeRead" class="readout" aria-live="polite"></div></div></div></section><section id="grad">
+<div class="heading"><div><p class="meta">5.20.6 · Differential and gradient</p><h2>How does the cost of a unit step affect the gradient?</h2></div><nav class="menu"><a href="5en.html#line=236001">Review the derivation ↗</a></nav></div>
+<p class="prompt">Keep the function fixed and change the horizontal scale factor to two. Compare the unit ellipses and the directions of steepest ascent.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="Blue lines show levels. Green is the unit ellipse. The orange arrow ends at the contact point and represents the normalized gradient." id="gradFig"></svg><figcaption>Blue lines show levels. Green is the unit ellipse. The orange arrow ends at the contact point and represents the normalized gradient.</figcaption></figure>
+<div class="control"><p class="math">f = x + y, &nbsp; df = dx + dy<br>g = a² dx² + b² dy²<br>grad<sub>g</sub> f = a<sup>−2</sup>∂<sub>x</sub> + b<sup>−2</sup>∂<sub>y</sub></p><div class="sliders"><label class="slider" for="costx">Horizontal scale a<output id="costxOut" for="costx">1.7</output><input type="range" id="costx" min="0.75" max="3" step="0.05" value="1.7"></label><label class="slider" for="costy">Vertical scale b<output id="costyOut" for="costy">1</output><input type="range" id="costy" min="0.75" max="3" step="0.05" value="1"></label></div><div class="menu buttons"><button type="button" id="twice">Set a = 2, b = 1</button><button type="button" id="euclidean">Euclidean metric</button><button class="reset" id="gradReset">Reset</button></div>
+<div id="gradRead" class="readout" aria-live="polite"></div></div></div></section><section id="sphere">
+<div class="heading"><div><p class="meta">5.21.2 · Height on the sphere</p><h2>Along which parallel does height change fastest in the steepest direction?</h2></div><nav class="menu"><a href="5en.html#line=247601">Review the derivation ↗</a></nav></div>
+<p class="prompt">Move along a parallel, then go north along a meridian. Track height and gradient length. Test the same formula at both poles.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="A blue parallel marks constant height. The orange arrow is the projected gradient. Dashes mark the far side. The scale at right gives the intrinsic gradient length." id="sphereFig"></svg><figcaption>A blue parallel marks constant height. The orange arrow is the projected gradient. Dashes mark the far side. The scale at right gives the intrinsic gradient length.</figcaption></figure>
+<div class="control"><p class="math">f = cos θ, &nbsp; grad f = −sin θ ∂<sub>θ</sub><br>|grad f|² = 1 − f²</p><div class="sliders"><label class="slider" for="theta">Colatitude θ from the north pole<output id="thetaOut" for="theta">120</output><input type="range" id="theta" min="0" max="180" step="1" value="120"></label><label class="slider" for="phi">Longitude φ<output id="phiOut" for="phi">90</output><input type="range" id="phi" min="0" max="360" step="1" value="90"></label></div><div class="menu buttons"><button type="button" id="north">North pole</button><button type="button" id="equator">Equator</button><button type="button" id="south">South pole</button><button class="reset" id="sphereReset">Reset</button></div>
+<div id="sphereRead" class="readout" aria-live="polite"></div></div></div></section><footer class="menu"><a href="5en.html">← Back to Lecture 5</a><a href="#">Back to top ↑</a></footer></main>
+<script>(()=>{
+'use strict';
+const en=document.documentElement.lang==='en', choose=(cn,eng)=>en?eng:cn;
+const $=s=>document.getElementById(s), val=s=>Number($(s).value), set=(s,v)=>$(s).value=String(v);
+const {PI,cos,sin,hypot,sinh,cosh,tanh,sqrt,abs,max,min}=Math;
+const fmt=(x,n=2)=>(abs(x)<.5*10**-n?0:x).toFixed(n).replace('-','−');
+
+const navy='#16394f', faint='#dbe6e6',green='#008367',blue='#1e62b6',orange='#c45d17',red='#c1263e',slate='#66808c';
+function dot(x,y,r,c,ring=false){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="2" fill="'+(ring?'#f5f9f9':c)+'"/>'}
+function label(x,y,t,c=navy,a='middle',size=15){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-family="Georgia,Times,serif" font-size="'+size+'" fill="'+c+'" stroke="#f5f9f9" stroke-width="3.5" paint-order="stroke" font-style="normal">'+t+'</text>'}
+function path(d,c=slate,w=1,dash='',op=1){return '<path d="'+d+'" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'" fill="none" opacity="'+op+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'}
+function line(x,y,u,v,...p){return path('M'+x+' '+y+'L'+u+' '+v,...p)}
+function route(fun,n=90){return Array.from({length:n+1},(_,i)=>(i?'L':'M')+fun(i/n).map(x=>+x.toFixed(3)).join(' ')).join('')}
+function arrow(x,y,u,v,c=orange,w=2.8){
+ const len=hypot(u-x,v-y);if(len<.2)return '';
+ const d=min(len*.53,w*3.7),a=(u-x)/len*d,b=(v-y)/len*d;
+ return line(x,y,u-a*.76,v-b*.76,c,w)+'<path fill="'+c+'" d="M'+u+' '+v+'l'+(-a-.42*b)+' '+(-b+.42*a)+'l'+(.84*b)+' '+(-.84*a)+'Z"/>';
+}
+function slider(id,n=1,suffix=''){$(id+'Out').textContent=fmt(val(id),n)+suffix}
+function answer(id,html){$(id+'Read').innerHTML=html}
+const field=(key,v)=>'<div class="line"><span>'+key+'</span><b>'+v+'</b></div>';
+const math=t=>'<div class="math">'+t+'</div>', para=t=>'<p>'+t+'</p>';
+const plot=(id,s)=>$(id+'Fig').innerHTML=s;
+const press=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
+const draw=(p,q,...data)=>line(...p,...q,...data),vec=(p,q,...data)=>arrow(...p,...q,...data),
+point=(p,color,r=2.2)=>dot(...p,r,color),deg=d=>d*PI/180;
+function axes(x,y,s,X,Y){
+    const p=(a,b)=>[x+a*s,y-b*s];
+    let d='';
+    for(let i=Math.ceil(X[0]);i<X[1];i++)d+=draw(p(i,Y[0]),p(i,Y[1]),faint);
+    for(let i=Math.ceil(Y[0]);i<Y[1];i++)d+=draw(p(X[0],i),p(X[1],i),faint);
+    d+=vec(p(X[0],0),p(X[1],0),slate,1.45)+vec(p(0,Y[0]),p(0,Y[1]),slate,1.45);
+    d+=label(x+X[1]*s+10,y+2,'x',slate)+label(x-11,y-Y[1]*s,'y',slate);
+    return [p,d];
+}
+function kernel(){
+    slider('mix',2);
+    const t=val('mix'), wx=1.75+.25*t, wy=-2+t, df=8*wx+7*wy;
+    const [p,grid]=axes(95,235,53,[-1,4.7],[-.3,4.05]);
+    const a=p(1,2),b=p(2.75,0),d=p(1+wx,2+wy);
+    let s=grid;
+    for(const z of [3,7,11,15,19,23]){
+        const start=max(-1,(-12+sqrt(80+4*z))/2),end=min(4.7,(.9+sqrt(.45+4*z))/2);
+        s+=path(route(f=>{const x=start+(end-start)*f;return p(x,(-3*x+sqrt(5*x*x+4*z))/2)}),blue,z===11?2.5:1.35,'',z===11?1:.32);
+    }
+    s+=draw(p(-.54,3.76),p(2.96,-.24),green,1.5,'5 4')+vec(a,b,green,5.3)+vec(a,d,orange,2.8)+point(a,navy,2.6);
+    s+=label(a[0]+30,a[1]-18,'p',navy)+label(b[0]-10,b[1]+23,'v/4',green)+label(d[0]+15,d[1]-10,'w',orange);
+    s+=label(278,34,'f = 11',blue)+label(278,56,'df<tspan baseline-shift="sub" font-size="11">p</tspan>(w) = '+fmt(df,2),orange);
+    plot('kernel',s);
+    answer('kernel',field('w','('+fmt(wx,4)+', '+fmt(wy,2)+')')+field('df<sub>p</sub>(w) = 8w¹ + 7w²',fmt(df,2))+
+           para(t===0?choose('切向量落在微分的核中。','The tangent lies in the kernel.'):choose('在这条路径上，起点的瞬时变化率为 9t。','The initial rate in this direction is 9t.')));
+}
+function polar(){
+    slider('radius',1);slider('angle',0,'°');
+    const r=val('radius'),a=deg(val('angle')),x=cos(a),y=sin(a),vr=3*x+4*y,vt=(4*x-3*y)/r,wr=2*x+3*y,wt=r*(3*x-2*y),R=vr*wr,T=vt*wt;
+    const f=(x,y)=>[144+30*x,139-30*y],p=f(r*x,r*y);
+    let s='';
+    for(let i=0;i<12;i++){const b=PI*i/6;s+=draw(f(0,0),f(3.34*cos(b),3.34*sin(b)),faint)}
+    for(let r0=.5;r0<3.1;r0+=.5)s+='<circle cx="144" cy="139" r="'+r0*30+'" fill="none" stroke="'+faint+'"/>';
+    s+=vec(f(-3.6,0),f(3.62,0),slate,1.35)+vec(f(0,-3.74),f(0,3.78),slate,1.35);
+    s+=label(265,144,'x',slate)+label(135,22,'y',slate);
+    s+=path(route(t=>f(r*cos(t*2*PI),r*sin(t*2*PI)),160),blue,1.25,'3 4');
+    s+=draw(f(0,0),p,blue,2.5)+vec(p,f((r+.72)*x,(r+.72)*y),green,3.1)+vec(p,f(r*(x-.72*y),r*(y+.72*x)),orange,3.1)+point(p,navy);
+    s+=label(320,82,'ω<tspan baseline-shift="sub" font-size="11">r</tspan> v<tspan baseline-shift="super" font-size="11">r</tspan>',green)+label(320,105,fmt(R,3),green,'middle',19)+label(320,153,'ω<tspan baseline-shift="sub" font-size="11">θ</tspan> v<tspan baseline-shift="super" font-size="11">θ</tspan>',orange)+label(320,176,fmt(T,3),orange,'middle',19)+label(320,222,'= '+fmt(R+T,3),navy,'middle',16);
+    plot('polar',s);
+    const part=(name,w,z)=>field(name,fmt(w,3)+' × '+fmt(z,3)+' ≈ '+fmt(w*z,3));
+    answer('polar',part('ω<sub>r</sub> v<sup>r</sup>',wr,vr)+part('ω<sub>θ</sub> v<sup>θ</sup>',wt,vt)+field('ω(v) = 2 × 3 + 3 × 4',fmt(R+T,3))+
+        para(choose('先用精确分量计算，再将各项分别保留三位小数。','Each result is computed before rounding the displayed values to three decimals.')));
+}
+function wedge(){
+    const [ux,uy,vx,vy]=['ux','uy','vx','vy'].map(i=>{slider(i,2);return val(i)});
+    const det=ux*vy-uy*vx;
+    
+    const scale=111/max(2,abs(ux),abs(uy),abs(vx),abs(vy),abs(ux+vx),abs(uy+vy));
+    const [p,bg]=axes(190,138,scale,[-155/scale,155/scale],[-119/scale,119/scale]);
+    const a=p(0,0),b=p(ux,uy),c=p(vx,vy),d=p(ux+vx,uy+vy);
+    let s=bg+'<polygon points="'+[a,b,d,c].map(i=>i.join(',')).join(' ')+'" fill="'+(det<0?orange:green)+'" opacity=".16"/>';
+    s+=draw(c,d,blue,1.8,'4 3')+draw(b,d,orange,1.8,'4 3')+vec(a,b,blue,det===0?5:3)+vec(a,c,orange,3)+point(a,navy);
+    s+=label(35,18,'u',blue)+label(65,18,'v',orange)+label(323,267,'det = '+Number(det.toFixed(4)),navy);
+    plot('wedge',s);
+    answer('wedge',field(choose('有向面积','Oriented area'),String(det).replace('-','−'))+field(choose('无向面积','Unsigned area'),abs(det))+
+            field(choose('排列方向','Orientation'),det>0?choose('正向','Positive'):det<0?choose('负向','Negative'):choose('线性相关','Linearly dependent'))+
+            para(choose('图形按比例自动缩放。','The plot rescales automatically.')));
+}
+function grad(){
+    slider('costx',2);slider('costy',2);
+    const a=val('costx'),b=val('costy'),u=1/a**2,v=1/b**2,h=sqrt(u+v),sx=u/h,sy=v/h;
+    const [p,grid]=axes(190,138,83,[-1.95,1.95],[-1.43,1.43]);
+    let s=grid;
+    const level=(k,w,opacity)=>{
+        const left=max(-1.95,k-1.43),right=min(1.95,k+1.43);
+        return draw(p(left,k-left),p(right,k-right),blue,w,'',opacity);
+    };
+    for(let j=-6;j<7;j++)s+=level(j*.5,1.1,.32);
+    s+=level(h,2.4,1)+path(route(t=>p(cos(2*PI*t)/a,sin(2*PI*t)/b),160),green,2.6);
+    s+=vec(p(0,0),p(sx,sy),orange,3.4)+point(p(0,0),navy)+point(p(sx,sy),orange,2.1);
+    s+=label(74,37,'f = '+fmt(h,3),blue)+label(190-83,158,'−1',slate)+label(190+83,158,'1',slate);
+    plot('grad',s);
+    answer('grad',field('df','dx + dy')+field('grad<sub>g</sub> f','('+fmt(u,3)+', '+fmt(v,3)+')')+
+        field(choose('单位梯度方向','Unit gradient direction'),'('+fmt(sx,3)+', '+fmt(sy,3)+')')+
+        field(choose('最大方向导数','Maximum rate per unit step'),fmt(h,3)));
+}
+function sphere(){
+    slider('theta',0,'°');slider('phi',0,'°');
+    const t=deg(val('theta')),a=deg(val('phi')),r=107,x=145,y=139,alpha=.27*cos(t),cs=cos(alpha),sn=sin(alpha);
+    const proj=(b,c,q=0)=>[x+r*(sin(b)-q*cos(b))*cos(c),y+r*((sin(b)-q*cos(b))*sn*sin(c)-(cos(b)+q*sin(b))*cs)];
+    const visible=(b,c)=>cs*sin(b)*sin(c)+sn*cos(b)>=0;
+    let s='<defs><radialGradient id="lit" cx=".3" cy=".22" r=".83"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c7e0e3"/></radialGradient></defs><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#lit)" stroke="'+slate+'" stroke-width="1.25"/>';
+    const wire=(fn,h,w,showBack=false)=>{
+        let front='',rear='',last=null;
+        for(let i=0;i<=150;i++){
+            const [b,c]=fn(i/150),p=proj(b,c).map(i=>i.toFixed(2)).join(' '),vis=visible(b,c);
+            if(vis)front+=(last===true?'L':'M')+p;
+            else if(showBack)rear+=(last===false?'L':'M')+p;
+            last=vis;
+        }
+        return (front?path(front,h,w):'')+(rear?path(rear,h,w*.82,'3 4',.6):'');
+    };
+    for(let j=0;j<12;j++)s+=wire(z=>[PI*z,PI*j/6],slate,1);
+    for(let j=1;j<6;j++)s+=wire(z=>[PI*j/6,PI*2*z],blue,1.2);
+    s+=wire(z=>[t,PI*2*z],blue,2.2,true)+wire(z=>[PI*z,a],green,1.5,true);
+    const p=proj(t,a),q=proj(t,a,.42*sin(t)),far=!visible(t,a),h=cos(t),g=sin(t);
+    if(g>1.e-6){
+        if(far)s+=draw(p,q,orange,2.9,'4 3')+vec([p[0]*.3+q[0]*.7,p[1]*.3+q[1]*.7],q,orange,2.7);
+        else s+=vec(p,q,orange,3.4);
+    }
+    s+=point(p,orange,2.1)+label(145,21,choose('北','N'))+label(145,263,choose('南','S'));
+    s+=line(298,199,298,77,faint,9)+line(298,199,298,199-122*g,green,8)+label(319,82,'1',slate)+label(319,204,'0',slate)+label(314,47,'|grad f|',green)+label(314,239,fmt(g,3),green,'middle',18);
+    plot('sphere',s);answer('sphere',field(choose('高度 f','Height f'),fmt(h,3))+field('|grad f|',fmt(g,3))+field('|grad f|² = 1 − f²',fmt(g*g,3))+
+          para(g<1.e-6?choose('极点处经度没有定义。梯度由连续性延拓为零。','Longitude has no unique value at a pole. The gradient extends continuously to zero.'):choose('沿同一纬线走，梯度长度保持不变。','The gradient length stays constant along a parallel.')));
+}
+const labs={kernel,polar,wedge,grad,sphere};
+for(const [id,paint] of Object.entries(labs)){
+    const sliders=Array.from($(id).querySelectorAll('input[type=range]'));
+    sliders.forEach(i=>i.addEventListener('input',paint));
+    $(id+'Reset').onclick=()=>{sliders.forEach(i=>i.value=i.defaultValue);paint()};
+    paint();
+}
+function preset(id,paint,settings){$(id).onclick=()=>{Object.entries(settings).forEach(([k,v])=>set(k,v));paint()}}
+preset('tangent',kernel,{mix:0});preset('transverse',kernel,{mix:1});preset('zero',polar,{angle:0});
+$('swap').onclick=()=>{for(const [u,v] of [['ux','vx'],['uy','vy']]){const t=val(u);set(u,val(v));set(v,t)}wedge()};
+preset('parallel',wedge,{ux:1,uy:.5,vx:2,vy:1});
+preset('twice',grad,{costx:2,costy:1});preset('euclidean',grad,{costx:1,costy:1});
+preset('north',sphere,{theta:0});preset('equator',sphere,{theta:90});preset('south',sphere,{theta:180});
+function keepPlace(){$('alt').href=$('alt').getAttribute('data-to')+location.hash}
+window.addEventListener('hashchange',keepPlace);keepPlace();
+})();
+</script></body></html>
