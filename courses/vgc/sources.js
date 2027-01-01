@@ -1,1 +1,1 @@
-window.RG_MEDIA={"1zh":{"bvid":"BV16g2izNEhq","aid":"117886182037295","cid":"44978146952"},"1en":{"bvid":"BV16M2iziEEm","aid":"117886198809357","cid":"44978275278"}};
+window.RG_MEDIA={"1zh":{"bvid":"BV16g2izNEhq","aid":"117886182037295","cid":"44978146952"},"1en":{"bvid":"BV16M2iziEEm","aid":"117886198809357","cid":"44978275278"},"2zh":{"bvid":"BV1XW2izxEqY","aid":"117886366647095","cid":"44979324112"},"2en":{"bvid":"BV1bS2vzUERG","aid":"117886400076045","cid":"44979391787"}};
