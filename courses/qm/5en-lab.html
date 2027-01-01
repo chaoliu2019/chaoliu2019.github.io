@@ -1,0 +1,185 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f48"><title>Quantum Mechanics　/　Lecture 5　/　Interactive labs</title><style>:root{--ink:#102f48;--muted:#48636e;--green:#00746b;--line:#cedfdf;--mint:#a1eadd;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;scroll-padding-top:20px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;background:#f5f8f7;font-variant-numeric:tabular-nums}a{color:var(--green);text-decoration:none;font-weight:600}button,a{touch-action:manipulation}a:hover{text-decoration:underline;text-underline-offset:.2em}input,button{font:inherit;cursor:pointer}button{background:#fff;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:7px 13px;font-size:.9rem;font-weight:600}button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #b85826;outline-offset:3px}
+.wrap{width:min(94%,1120px);margin:auto}header{background:var(--ink);color:white}.bar,.menu,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}.bar,.line{justify-content:space-between}.bar{padding:15px 0}.bar a{color:white}.bar .home{color:var(--mint)}.bar a:last-child{border:1px solid #87a6ad;border-radius:2em;padding:2px 13px}.bar .home{border:0;padding:0}.bar nav{font-size:.92rem}
+.intro{padding:36px 0 25px}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.21;text-wrap:balance;letter-spacing:-.015em}h1{font-size:clamp(1.8rem,4.1vw,3rem);margin:8px 0 14px}h2{font-size:clamp(1.42rem,2.5vw,2rem);margin:7px 0 0}.meta{font-size:.78rem;letter-spacing:.085em;color:var(--green);font-weight:700;text-transform:uppercase}.nav{gap:8px 23px;font-size:.92rem}.nav a{border-bottom:1px solid var(--line)}
+section{border:1px solid var(--line);border-radius:14px;margin-bottom:24px;padding:clamp(14px,3.1vw,34px);background:white}section:target{border-color:var(--green)}.heading{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;align-items:center}.heading nav{font-size:.88rem;gap:13px}section .prompt{max-width:78ch;color:var(--muted);margin:.65em 0 1.3em}.experiment{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(20px,4vw,44px);align-items:center}figure{width:100%;min-width:0;align-self:center;background:#f5f9f9;border:1px solid #dce8e6;border-radius:9px;padding:8px 8px 12px}svg{display:block;width:100%;height:auto}figcaption{font-size:.84rem;color:var(--muted);text-align:center;padding:0 8px}.control{min-width:0;display:grid;align-content:center;gap:15px}.sliders{display:grid;gap:9px}.slider{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:.9rem;font-weight:600;gap:0 12px;color:var(--muted)}output{font-size:1.08rem;font-weight:700;color:var(--green)}input[type=range]{width:100%;min-height:32px;grid-column:1/-1;margin:0;accent-color:var(--green);touch-action:pan-y}.math{font:1.1rem/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;letter-spacing:.01em}.math sup,.math sub{line-height:0;font-size:.74em}.readout{padding:13px 18px;background:#e8f6f2;border-left:3px solid var(--green);border-radius:0 6px 6px 0}.readout .line{font-size:.9rem;gap:0 12px;margin-bottom:5px}.readout b{color:#095e57}.readout .math{font-size:1.05rem}.readout p{font-size:.9rem;margin-top:7px;overflow-wrap:anywhere}.menu.buttons{gap:7px}.buttons button{min-height:39px}.buttons button:not(.primary):not([aria-pressed=true]):hover{background:#e7f6f2}.keys{display:inline-block;width:.6rem;height:.6rem;border-radius:100%;margin:0 4px 0 .7rem}.keys:first-child{margin-left:0}.tiny{font-size:.83rem;color:var(--muted)}footer{padding:4px 0 40px;font-size:.92rem}
+@media(max-width:830px){.experiment{grid-template-columns:1fr;gap:18px}.control,figure{max-width:560px;width:100%;margin:auto}.heading{align-items:flex-start;gap:6px}.intro{padding:26px 0 19px}section{padding:20px}.wrap{width:min(94%,650px)}section .prompt{font-size:15px;margin:.5em 0 1.1em}.bar nav{gap:12px}.nav{gap:10px 16px}.meta{letter-spacing:.055em}}
+@media(max-width:510px){body{font-size:15px}section{padding:16px 12px;margin-bottom:15px}figure{padding:4px 4px 10px}.bar{font-size:14px;gap:4px 12px;padding:12px 0}.bar nav{font-size:13px;gap:9px}.bar nav a:last-child{padding:2px 10px}.readout{padding:10px 11px}.control{gap:12px}.buttons button{padding:6px 10px}.nav{font-size:14px}.math{font-size:1rem}.readout .math{font-size:1rem}figcaption{font-size:.78rem}}
+.keys.vel{background:#1e62b6}.keys.acc{background:#c45d17}.keys.total{background:#008367}.views{justify-content:center;padding:8px 0}.slider{grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere}.slider input{min-width:0}.slider output{white-space:nowrap;overflow-wrap:normal}.readout b{white-space:nowrap}.experiment{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.readout .line{row-gap:2px}.buttons button{min-height:42px}
+@media(max-width:830px){.experiment{grid-template-columns:minmax(0,1fr)}.control,figure{max-width:510px}}
+@media(max-width:400px){.slider{font-size:.84rem}.slider output{font-size:.96rem}.readout .line{font-size:.86rem}.control{gap:8px}.buttons button{font-size:.84rem}.sliders{gap:3px}}
+
+.control{gap:10px}.sliders{gap:3px}.slider input{min-height:27px}section h2{max-width:38ch}.keys{vertical-align:.11em}.meta{line-height:1.65}.readout .line{margin:0}.buttons button.reset{background:#f2f7f5}.math{font-family:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif}.readout .line + .line{margin-top:.28em}.readout p{margin:6px 0 2px}.buttons button:first-child{color:#fff;background:var(--green);border-color:var(--green)}.buttons button:first-child:hover{color:white;background:#10554f!important}.heading nav a{white-space:nowrap}.readout b{font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}.slider,.readout .line{line-height:1.42}
+@media(max-width:480px){.heading h2{font-size:1.35rem}.nav{gap:5px 13px}.experiment{gap:13px}.sliders input{min-height:33px}.intro h1{font-size:1.7rem}}
+@media print{.bar,.buttons,.slider input,.heading nav,.nav,footer{display:none}section{break-inside:avoid}.experiment{display:grid;grid-template-columns:1fr 1fr}}
+</style></head>
+<body><header><div class="wrap bar"><a class="home" href="5en.html">← Lecture 5</a><nav class="menu"><a href="5en.pdf" target="_blank" rel="noopener">Notes ↗</a><a id="alt" data-to="5zh-lab.html" href="5zh-lab.html">中文版</a></nav></div></header>
+<main class="wrap"><div class="intro"><p class="meta">Quantum Mechanics　/　Lecture 5　/　Interactive labs</p><h1>Complex Numbers, Phase and Quantum Interference</h1><nav class="menu nav"><a href="#amplitudes">5.1.2　Adding complex amplitudes</a><a href="#flux">5.11.4　Magnetic flux and fringes</a><a href="#berry">5.13.1　The Bloch sphere and geometric phase</a></nav></div><section id="amplitudes">
+<div class="heading"><div><p class="meta">5.1.2 · Adding complex amplitudes</p><h2>How can two amplitudes of length one half give zero probability?</h2></div><nav class="menu"><a href="5en.html#line=10901">Review the derivation ↗</a><a href="5en.html#line=13702">Watch the animation ↗</a></nav></div>
+<p class="prompt">Set the relative phase to 180°. The two arrows meet head to tail and finish at the origin. Now vary the global phase. Watch the length of their sum and the probability curve below.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="Blue and orange arrows are amplitudes. Green is their sum. The red dot marks the detection probability at the selected phase." id="amplitudesFig"></svg><figcaption>Blue and orange arrows are amplitudes. Green is their sum. The red dot marks the detection probability at the selected phase.</figcaption></figure>
+<div class="control"><p class="math">a<sub>A</sub> = ½ e<sup>iα</sup>, &nbsp; a<sub>B</sub> = ½ e<sup>i(α+φ)</sup><br>P = |a<sub>A</sub> + a<sub>B</sub>|² = ½(1 + cos φ)</p><div class="sliders"><label class="slider" for="phase">Relative phase φ<output id="phaseOut" for="phase">65</output><input type="range" id="phase" min="0" max="360" step="1" value="65"></label><label class="slider" for="common">Global phase α<output id="commonOut" for="common">0</output><input type="range" id="common" min="0" max="360" step="1" value="0"></label></div><div class="menu buttons"><button type="button" id="amplitudesRun" aria-pressed="false">Play one cycle</button><button type="button" id="aligned">In phase</button><button type="button" id="rightAngle">90° apart</button><button type="button" id="opposite">Opposite</button><button class="reset" id="amplitudesReset">Reset</button></div>
+<div id="amplitudesRead" class="readout" aria-live="polite"></div></div></div></section><section id="flux">
+<div class="heading"><div><p class="meta">5.11.4 · Magnetic flux and fringes</p><h2>Why do the fringes shift if the electrons stay outside the field?</h2></div><nav class="menu"><a href="5en.html#line=162101">Review the derivation ↗</a><a href="5en.html#line=171502">Watch the animation ↗</a></nav></div>
+<p class="prompt">Compare the two rows at zero flux. Increase the flux to one quarter of a quantum, then one full quantum. Watch the intensity at the center and the positions of the bright fringes.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="The magnetic field is confined to the orange disk. The electron paths define a counterclockwise loop. Screen position s increases to the right in units of one fringe spacing." id="fluxFig"></svg><figcaption>The magnetic field is confined to the orange disk. The electron paths define a counterclockwise loop. Screen position s increases to the right in units of one fringe spacing.</figcaption></figure>
+<div class="control"><p class="math">Φ₀ = h/|q|, &nbsp; q = −|q|<br>ΔΘ = qΦ/ℏ = −2π Φ/Φ₀<br>I(s)/I<sub>max</sub> = ½[1 + cos(2πs + ΔΘ)]</p><div class="sliders"><label class="slider" for="ratio">Flux Φ / Φ₀<output id="ratioOut" for="ratio">0.25</output><input type="range" id="ratio" min="-1" max="1" step="0.01" value="0.25"></label></div><div class="menu buttons"><button type="button" id="fluxRun" aria-pressed="false">Play one cycle</button><button type="button" id="noFlux">Zero flux</button><button type="button" id="halfFlux">Half a quantum</button><button type="button" id="unitFlux">One quantum</button><button class="reset" id="fluxReset">Reset</button></div>
+<div id="fluxRead" class="readout" aria-live="polite"></div></div></div></section><section id="berry">
+<div class="heading"><div><p class="meta">5.13.1 · The Bloch sphere and geometric phase</p><h2>How can a closed loop leave a minus sign on the state vector?</h2></div><nav class="menu"><a href="5en.html#line=189701">Review the derivation ↗</a><a href="5en.html#line=193302">Watch the animation ↗</a></nav></div>
+<p class="prompt">Follow the red dot once around the orange latitude. Increase the polar angle from 60° to 90° and compare the blue cap with the phase factor at right. The dynamical phase has been removed.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="Solid arcs face you. Dashed arcs are behind the sphere. The arrow on the right is the geometric phase factor after one circuit, with azimuth increasing from zero to 2π." id="berryFig"></svg><figcaption>Solid arcs face you. Dashed arcs are behind the sphere. The arrow on the right is the geometric phase factor after one circuit, with azimuth increasing from zero to 2π.</figcaption></figure>
+<div class="control"><p class="math">Ω<sub>S</sub> = 2π(1 − cos θ₀)<br>γ<sub>B</sub> ≡ −Ω<sub>S</sub>/2 &nbsp; (mod 2π)</p><div class="sliders"><label class="slider" for="theta">Polar angle θ₀<output id="thetaOut" for="theta">60</output><input type="range" id="theta" min="0" max="180" step="1" value="60"></label></div><div class="menu buttons"><button type="button" id="berryRun" aria-pressed="false">Play one cycle</button><button type="button" id="pole">North pole</button><button type="button" id="equator">Equator</button><button type="button" id="south">South pole</button><button class="reset" id="berryReset">Reset</button></div>
+<div id="berryRead" class="readout" aria-live="polite"></div></div></div></section><footer class="menu"><a href="5en.html">← Back to Lecture 5</a><a href="#">Back to top ↑</a></footer></main>
+<script>(()=>{
+'use strict';
+const en=document.documentElement.lang==='en', choose=(cn,eng)=>en?eng:cn;
+const $=s=>document.getElementById(s), val=s=>Number($(s).value), set=(s,v)=>$(s).value=String(v);
+const {PI,cos,sin,hypot,asin,tan,abs,max,min}=Math;
+const fmt=(x,n=2)=>(abs(x)<.5*10**-n?0:x).toFixed(n).replace('-','−');
+
+const navy='#16394f', faint='#dbe6e6',green='#008367',blue='#1e62b6',orange='#c45d17',red='#c1263e',slate='#66808c';
+function dot(x,y,r,c,ring=false){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="2" fill="'+(ring?'#f5f9f9':c)+'"/>'}
+function label(x,y,t,c=navy,a='middle',size=15){return '<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" font-family="Georgia,Times,serif" font-size="'+size+'" fill="'+c+'" stroke="#f5f9f9" stroke-width="3.5" paint-order="stroke" font-style="normal">'+t+'</text>'}
+function path(d,c=slate,w=1,dash='',op=1){return '<path d="'+d+'" stroke="'+c+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="'+w+'" fill="none" opacity="'+op+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'}
+function line(x,y,u,v,...p){return path('M'+x+' '+y+'L'+u+' '+v,...p)}
+function route(fun,n=90){return Array.from({length:n+1},(_,i)=>(i?'L':'M')+fun(i/n).map(x=>+x.toFixed(3)).join(' ')).join('')}
+function arrow(x,y,u,v,c=orange,w=2.8){
+ const len=hypot(u-x,v-y);if(len<.2)return '';
+ const d=min(len*.53,w*3.7),a=(u-x)/len*d,b=(v-y)/len*d;
+ return line(x,y,u-a*.76,v-b*.76,c,w)+'<path fill="'+c+'" d="M'+u+' '+v+'l'+(-a-.42*b)+' '+(-b+.42*a)+'l'+(.84*b)+' '+(-.84*a)+'Z"/>';
+}
+function slider(id,n=1,suffix=''){$(id+'Out').textContent=fmt(val(id),n)+suffix}
+function answer(id,html){$(id+'Read').innerHTML=html}
+const field=(key,v)=>'<div class="line"><span>'+key+'</span><b>'+v+'</b></div>';
+const para=t=>'<p>'+t+'</p>';
+const plot=(id,s)=>$(id+'Fig').innerHTML=s;
+const press=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
+const draw=(p,q,...data)=>line(...p,...q,...data),vec=(p,q,...data)=>arrow(...p,...q,...data),
+point=(p,color,r=2.2)=>dot(...p,r,color),deg=d=>d*PI/180;
+
+function fill(d,c,op=.14){return '<path d="'+d+'" fill="'+c+'" opacity="'+op+'"/>'}
+function trace(x1,x2,sx,sy,fn,n=280){
+ return route(u=>{const x=x1+(x2-x1)*u;return [sx(x),sy(fn(x))]},n);
+}
+const tau=2*PI,pi=v=>fmt(v,3)+'π',percent=x=>fmt(100*x,1)+'%';
+const loop={};
+function stop(id){
+ const btn=$(id+'Run');
+ if(loop[id])cancelAnimationFrame(loop[id]);
+ delete loop[id];btn.textContent=choose('演示一周','Play one cycle');
+ press(id+'Run',false);$(id+'Read').setAttribute('aria-live','polite');
+}
+function controls(id,paint,presets,animate){
+ const sliders=$(id).querySelectorAll('input[type=range]');
+ function select(state){
+   stop(id);
+   for(const [k,v] of Object.entries(state))set(k,v);
+   paint();
+ }
+ for(const s of sliders)s.addEventListener('input',()=>select({}));
+ $(id+'Reset').onclick=()=>select(Object.fromEntries(Array.from(sliders,i=>[i.id,i.defaultValue])));
+ for(const [key,settings] of Object.entries(presets))$(key).onclick=()=>select(settings);
+ const btn=$(id+'Run');
+ btn.onclick=()=>{
+   if(loop[id]){stop(id);return}
+   btn.textContent=choose('停止','Stop');press(id+'Run',true);
+   $(id+'Read').setAttribute('aria-live','off');
+   let start,latest;
+   function advance(now){
+     if(start==null)start=now;
+     const u=min(1,(now-start)/6200);
+     if(u===1 || latest==null || now-latest>32){animate(u);latest=now}
+     if(u<1)loop[id]=requestAnimationFrame(advance);else stop(id);
+   }
+   loop[id]=requestAnimationFrame(advance);
+ };
+ paint();
+}
+function amplitudes(){
+ const ph=val('phase'),a=deg(val('common')),d=deg(ph),r=47,P=(1+cos(d))/2;
+ const O=[190,105],polar=(b,q,t)=>[b[0]+q*cos(t),b[1]-q*sin(t)],A=polar(O,r,a),B=polar(A,r,a+d);
+ let svg=line(76,105,304,105,faint,1.4)+line(190,4,190,206,faint,1.4)+label(318,111,'Re',slate)+label(205,13,'Im',slate,'start');
+ svg+=path(route(u=>polar(O,2*r,tau*u)),faint,1.2,'4 5');
+ svg+=path(route(u=>polar(A,r,tau*u)),slate,1.1,'2 5',.55);
+ svg+=draw(A,polar(A,r+10,a),slate,1.2,'4 5');
+ if(ph>0&&ph<360)svg+=path(route(u=>polar(A,19,a+u*d)),orange,1.6);
+ svg+=vec(O,B,green,P>.992?7.6:3.8);
+ if(ph===180){
+  const skew=(b,sign)=>polar(b,3,a+sign*PI/2);
+  svg+=vec(skew(O,1),skew(A,1),blue,3)+vec(skew(A,-1),skew(O,-1),orange,3);
+ }else svg+=vec(O,A,blue,3.2)+vec(A,B,orange,3.2);
+ svg+=point(O,navy)+dot(...B,2.8,green,true);
+ const left=26,right=354,base=255,fx=v=>left+(right-left)*v/tau,fy=y=>base-y*42;
+ svg+=line(left,base,right,base,slate)+line(left,210,left,base,slate)+label(left,199,'P(φ)',green,'start');
+ for(const [t,n] of [[0,'0'],[PI,'π'],[tau,'2π']])svg+=label(fx(t),271,n,slate);
+ svg+=path(trace(0,tau,fx,fy,t=>(1+cos(t))/2),green,2.5)+line(fx(d),base,fx(d),fy(P),red,1.5,'2 3')+dot(fx(d),fy(P),3.25,red);
+ slider('phase',0,'°');slider('common',0,'°');
+ plot('amplitudes',svg);
+ answer('amplitudes',field('|a<sub>A</sub>| = |a<sub>B</sub>|','0.500')+field('|a<sub>A</sub> + a<sub>B</sub>|',fmt(hypot(B[0]-O[0],B[1]-O[1])/(2*r),3))+field(choose('探测概率 P','Detection probability P'),percent(P)));
+}
+function flux(){
+ const f=val('ratio'),d=-2*f,T=104,c=190,m=c+T*f;
+ const paths=(side,color,name)=>{
+  const ray=u=>[43+294*u,54+side*37*sin(PI*u)];
+  return path(route(ray),color,2.6)+vec(ray(.29),ray(.34),color)+label(298,58+side*29,name,color);
+ };
+ let svg=paths(1,blue,'γ₁')+paths(-1,green,'γ₂')+dot(43,54,3,navy)+dot(337,54,3,navy);
+ svg+='<circle cx="190" cy="54" r="23" stroke="'+orange+'" fill="#ffe4c4" stroke-width="1.8"/>';
+ svg+=label(190,61,f>0?'⊙':f<0?'⊗':'0',orange,'middle',21)+label(225,60,'Φ',orange);
+ function band(id,center,y,title){
+  const stops=Array.from({length:49},(_,i)=>{
+   const v=(1+cos(tau*i/48))/2,rgb=[17,46,70].map((q,j)=>Math.round(q+([255,227,148][j]-q)*v));
+   return '<stop offset="'+i/48+'" stop-color="rgb('+rgb.join(',')+')"/>';
+  }).join('');
+  return '<defs><linearGradient id="'+id+'" gradientUnits="userSpaceOnUse" spreadMethod="repeat" x1="'+center+'" x2="'+(center+T)+'" y1="0" y2="0">'+stops+'</linearGradient></defs>'+
+   '<rect x="34" y="'+y+'" rx="3" width="312" height="27" fill="url(#'+id+')"/>'+label(34,y-7,title,navy,'start',14);
+ }
+ svg+=band('ref',c,120,choose('零磁通','Zero flux'))+band('cur',m,187,'Φ/Φ₀ = '+fmt(f));
+ svg+=line(c,115,c,224,navy,1.75,'3 4',.77);
+ svg+=line(m,183,m,217,red,2)+dot(m,182,2.6,red);
+ svg+=line(c,147,c,160,slate,1.4)+line(m,157,m,181,red,1.3,'2 3')+arrow(c,158,m,158,red,2.5);
+ for(let i=-1;i<2;i++)svg+=label(c+i*T,234,i===0?'0':i>0?'+1':'−1',slate);
+ svg+=label(349,234,'s',green);
+ svg+=label(c,261,'ΔΘ = '+fmt(d)+'π',orange,'middle',17);
+ slider('ratio',2);
+ plot('flux',svg);
+ answer('flux',field('|ΔΘ|',fmt(abs(d))+'π')+field('I(0)/I<sub>max</sub>',percent((1+cos(tau*f))/2))+field(choose('亮纹位移 Δs','Fringe shift Δs'),(f>0?'+':'')+fmt(f)));
+}
+// Orthographic projection, elevated 20° above the equator. The front arc of the latitude
+// closes with the portion of the apparent limb that lies north of that latitude.
+function berry(progress=0){
+ const t=deg(val('theta')),e=deg(20),cx=116,cy=132,R=96;
+ const F=1-cos(t),clip=x=>max(-1,min(1,x));
+ const project=(q,p)=>[cx+R*sin(q)*cos(p),cy-R*(sin(e)*sin(q)*sin(p)+cos(e)*cos(q))];
+ const limb=h=>[cx+R*cos(h),cy-R*sin(h)];
+ const arc=(q,left,right)=>route(u=>project(q,left+(right-left)*u));
+ const delta=t<=e?PI/2:t>=PI-e?-PI/2:asin(clip(tan(e)/tan(t)));
+ const lambda=asin(clip(cos(t)/cos(e)));
+ const rim=route(u=>limb(lambda+u*(PI-2*lambda)),168);
+ const front=arc(t,PI-delta,tau+delta),back=arc(t,delta,PI-delta);
+ let svg='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="#fcfefe" stroke="'+slate+'"/>';
+ if(t>0)svg+=fill((t<=e?front:rim+(t>=PI-e?'':front.replace(/^M/,'L')))+'Z',blue,.25);
+ svg+=path(arc(PI/2,0,PI),slate,1.2,'3 5',.63)+path(arc(PI/2,PI,tau),slate,1.2,'',.63);
+ svg+=line(cx,cy-109,cx,cy+109,slate,1,'2 4');
+ for(const p of [-PI/3,-2*PI/3])svg+=path(route(u=>project(PI*u,p)),slate,1,'',.36);
+ svg+=label(cx,19,'N',navy)+label(cx,256,'S',navy);
+ if(t<PI-e)svg+=path(front,orange,3);
+ if(t>e)svg+=path(back,orange,2.5,'4 5',.82);
+ const p=tau*progress,frontFace=sin(e)*cos(t)>=cos(e)*sin(t)*sin(p),spot=project(t,p);
+ svg+=dot(...spot,4,red,!frontFace);
+ const X=303,Y=132,r=48;
+ svg+=line(X-r-12,Y,X+r+12,Y,slate)+line(X,Y-r-10,X,Y+r+10,slate);
+ svg+='<circle cx="'+X+'" cy="'+Y+'" r="'+r+'" fill="none" stroke="'+slate+'"/>';
+ svg+=label(X,55,choose('一周后','After one circuit'),navy,'middle',14);
+ svg+=label(X-r-11,Y+21,'−1',navy)+label(X+r+11,Y+21,'+1',navy);
+ svg+=arrow(X,Y,X+r*cos(-PI*F),Y-r*sin(-PI*F),green,3.3)+dot(X,Y,1.9,navy);
+ svg+=label(X,220,'exp(iγ<tspan baseline-shift="sub" font-size="12">B</tspan>)',green,'middle',17);
+ slider('theta',0,'°');plot('berry',svg);
+ const result=field(choose('球冠立体角 Ωₛ','Solid angle Ωₛ'),pi(2*F))+field(choose('Berry 相位代表值 γ<sub>B</sub>','Berry phase γ<sub>B</sub>'),pi(-F));
+ const extra=val('theta')===180?choose('南极取北极球冠扩至整球的极限。−2π 与 0 等价。','At the south pole, take the limit as the cap covers the sphere. −2π is equivalent to 0.'):val('theta')===90?choose('沿赤道一周，几何相位因子为 −1。','One circuit of the equator gives a geometric phase factor of −1.'):choose('相位按 2π 取模。','Phase is defined modulo 2π.');
+ if(progress===0)answer('berry',result+para(extra));
+}
+controls('amplitudes',amplitudes,{aligned:{phase:0},rightAngle:{phase:90},opposite:{phase:180}},u=>{set('phase',Math.round(u*360));amplitudes()});
+controls('flux',flux,{noFlux:{ratio:0},halfFlux:{ratio:.5},unitFlux:{ratio:1}},u=>{set('ratio',Math.round(u*100)/100);flux()});
+controls('berry',berry,{pole:{theta:0},equator:{theta:90},south:{theta:180}},berry);
+function keepPlace(){$('alt').href=$('alt').getAttribute('data-to')+location.hash}
+window.addEventListener('hashchange',keepPlace);keepPlace();
+})();
+</script></body></html>
