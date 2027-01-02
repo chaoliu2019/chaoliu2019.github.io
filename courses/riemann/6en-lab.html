@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f48"><title>Riemannian Geometry　/　Lecture 6　/　Interactive labs</title><style>:root{--ink:#102f48;--muted:#48636e;--green:#00746b;--line:#cedfdf;--mint:#a1eadd;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;scroll-padding-top:20px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;background:#f5f8f7;font-variant-numeric:tabular-nums}a{color:var(--green);text-decoration:none;font-weight:600}button,a{touch-action:manipulation}a:hover{text-decoration:underline;text-underline-offset:.2em}input,button{font:inherit;cursor:pointer}button{background:#fff;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:7px 13px;font-size:.9rem;font-weight:600}button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #b85826;outline-offset:3px}
+.wrap{width:min(94%,1120px);margin:auto}header{background:var(--ink);color:white}.bar,.menu,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}.bar,.line{justify-content:space-between}.bar{padding:15px 0}.bar a{color:white}.bar .home{color:var(--mint)}.bar a:last-child{border:1px solid #87a6ad;border-radius:2em;padding:2px 13px}.bar .home{border:0;padding:0}.bar nav{font-size:.92rem}
+.intro{padding:36px 0 25px}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.21;text-wrap:balance;letter-spacing:-.015em}h1{font-size:clamp(1.8rem,4.1vw,3rem);margin:8px 0 14px}h2{font-size:clamp(1.42rem,2.5vw,2rem);margin:7px 0 0}.meta{font-size:.78rem;letter-spacing:.085em;color:var(--green);font-weight:700;text-transform:uppercase}.nav{gap:8px 23px;font-size:.92rem}.nav a{border-bottom:1px solid var(--line)}
+section{border:1px solid var(--line);border-radius:14px;margin-bottom:24px;padding:clamp(14px,3.1vw,34px);background:white}section:target{border-color:var(--green)}.heading{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;align-items:center}.heading nav{font-size:.88rem;gap:13px}section .prompt{max-width:78ch;color:var(--muted);margin:.65em 0 1.3em}.experiment{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(20px,4vw,44px);align-items:center}figure{width:100%;min-width:0;align-self:center;background:#f5f9f9;border:1px solid #dce8e6;border-radius:9px;padding:8px 8px 12px}svg{display:block;width:100%;height:auto}figcaption{font-size:.84rem;color:var(--muted);text-align:center;padding:0 8px}.control{min-width:0;display:grid;align-content:center;gap:15px}.sliders{display:grid;gap:9px}.slider{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:.9rem;font-weight:600;gap:0 12px;color:var(--muted)}output{font-size:1.08rem;font-weight:700;color:var(--green)}input[type=range]{width:100%;min-height:32px;grid-column:1/-1;margin:0;accent-color:var(--green);touch-action:pan-y}.math{font:1.1rem/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;letter-spacing:.01em}.math sup,.math sub{line-height:0;font-size:.74em}.readout{padding:13px 18px;background:#e8f6f2;border-left:3px solid var(--green);border-radius:0 6px 6px 0}.readout .line{font-size:.9rem;gap:0 12px;margin-bottom:5px}.readout b{color:#095e57}.readout .math{font-size:1.05rem}.readout p{font-size:.9rem;margin-top:7px;overflow-wrap:anywhere}.menu.buttons{gap:7px}.buttons button{min-height:39px}.buttons button:not(.primary):not([aria-pressed=true]):hover{background:#e7f6f2}.keys{display:inline-block;width:.6rem;height:.6rem;border-radius:100%;margin:0 4px 0 .7rem}.keys:first-child{margin-left:0}.tiny{font-size:.83rem;color:var(--muted)}footer{padding:4px 0 40px;font-size:.92rem}
+@media(max-width:830px){.experiment{grid-template-columns:1fr;gap:18px}.control,figure{max-width:560px;width:100%;margin:auto}.heading{align-items:flex-start;gap:6px}.intro{padding:26px 0 19px}section{padding:20px}.wrap{width:min(94%,650px)}section .prompt{font-size:15px;margin:.5em 0 1.1em}.bar nav{gap:12px}.nav{gap:10px 16px}.meta{letter-spacing:.055em}}
+@media(max-width:510px){body{font-size:15px}section{padding:16px 12px;margin-bottom:15px}figure{padding:4px 4px 10px}.bar{font-size:14px;gap:4px 12px;padding:12px 0}.bar nav{font-size:13px;gap:9px}.bar nav a:last-child{padding:2px 10px}.readout{padding:10px 11px}.control{gap:12px}.buttons button{padding:6px 10px}.nav{font-size:14px}.math{font-size:1rem}.readout .math{font-size:1rem}figcaption{font-size:.78rem}}
+.keys.vel{background:#1e62b6}.keys.acc{background:#c45d17}.keys.total{background:#008367}.views{justify-content:center;padding:8px 0}.slider{grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere}.slider input{min-width:0}.slider output{white-space:nowrap;overflow-wrap:normal}.readout b{white-space:nowrap}.experiment{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.readout .line{row-gap:2px}.buttons button{min-height:42px}
+@media(max-width:830px){.experiment{grid-template-columns:minmax(0,1fr)}.control,figure{max-width:510px}}
+@media(max-width:400px){.slider{font-size:.84rem}.slider output{font-size:.96rem}.readout .line{font-size:.86rem}.control{gap:8px}.buttons button{font-size:.84rem}.sliders{gap:3px}}
+
+.control{gap:10px}.sliders{gap:3px}.slider input{min-height:27px}section h2{max-width:38ch}.keys{vertical-align:.11em}.meta{line-height:1.65}.readout .line{margin:0}.buttons button.reset{background:#f2f7f5}.math{font-family:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif}.readout .line + .line{margin-top:.28em}.readout p{margin:6px 0 2px}.buttons button:first-child{color:#fff;background:var(--green);border-color:var(--green)}.buttons button:first-child:hover{color:white;background:#10554f!important}.heading nav a{white-space:nowrap}.readout b{font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}.slider,.readout .line{line-height:1.42}
+@media(max-width:480px){.heading h2{font-size:1.35rem}.nav{gap:5px 13px}.experiment{gap:13px}.sliders input{min-height:33px}.intro h1{font-size:1.7rem}}
+@media print{.bar,.buttons,.slider input,.heading nav,.nav,footer{display:none}section{break-inside:avoid}.experiment{display:grid;grid-template-columns:1fr 1fr}}
+
+figure svg{background:#102f48;border-radius:7px} .line{display:flex;justify-content:space-between;gap:12px} .line b{font-variant-numeric:tabular-nums} .line span{overflow-wrap:anywhere} 
+</style></head>
+<body><header><div class="wrap bar"><a class="home" href="6en.html">← Lecture 6</a><nav class="menu"><a href="6en.pdf" target="_blank" rel="noopener">Notes ↗</a><a id="alt" data-to="6zh-lab.html" href="6zh-lab.html">中文版</a></nav></div></header>
+<main class="wrap"><div class="intro"><p class="meta">Riemannian Geometry　/　Lecture 6　/　Interactive labs</p><h1>Riemannian Metrics — From Local Inner Products to Global Geometry</h1><nav class="menu nav"><a href="#ellipse">6.2　Unit ellipse</a><a href="#cutoff">6.4　Smooth cutoff</a><a href="#weights">6.5　Partition of unity</a><a href="#volume">6.13　Volume scaling</a><a href="#distance">6.14　Comparing distances</a></nav></div><section id="ellipse">
+<div class="heading"><div><p class="meta">6.2 · Unit ellipse</p><h2>How long is the same vector in a new metric?</h2></div><nav class="menu"><a href="6en.html#line=7801">Review the derivation ↗</a><a href="6en.html#line=8902">Watch the animation ↗</a></nav></div>
+<p class="prompt">Turn the vector from horizontal to vertical. Its tip stays on the Euclidean unit circle. Follow the ray to its intersection with the unit ellipse.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="The dashed circle is Euclidean. The teal ellipse consists of unit vectors for the new metric. The gold vector has fixed Euclidean length." id="ellipseFig"></svg><figcaption>The dashed circle is Euclidean. The teal ellipse consists of unit vectors for the new metric. The gold vector has fixed Euclidean length.</figcaption></figure>
+<div class="control"><p class="math">‖v‖<sub>g</sub>² = a² cos² θ + b² sin² θ</p><div class="sliders"><label class="slider" for="theta">Direction θ<output id="thetaOut" for="theta">35</output><input type="range" id="theta" min="0" max="360" step="1" value="35"></label><label class="slider" for="scaleX">Horizontal scale a<output id="scaleXOut" for="scaleX">1.5</output><input type="range" id="scaleX" min="0.6" max="2.4" step="0.1" value="1.5"></label><label class="slider" for="scaleY">Vertical scale b<output id="scaleYOut" for="scaleY">1.0</output><input type="range" id="scaleY" min="0.6" max="2.4" step="0.1" value="1.0"></label></div><div class="menu buttons"><button type="button" id="ellipseRun" aria-pressed="false">Animate</button><button type="button" id="horizontal">Along x</button><button type="button" id="vertical">Along y</button><button type="button" id="euclidean">Euclidean metric</button><button class="reset" id="ellipseReset">Reset</button></div>
+<div id="ellipseRead" class="readout" aria-live="polite"></div></div></div></section><section id="cutoff">
+<div class="heading"><div><p class="meta">6.4 · Smooth cutoff</p><h2>How can a function drop smoothly from one to zero?</h2></div><nav class="menu"><a href="6en.html#line=20501">Review the derivation ↗</a><a href="6en.html#line=22102">Watch the animation ↗</a></nav></div>
+<p class="prompt">Move the sample point, then change the radii. Put t = |x|. Take β(t) = exp(−1/t) for positive t and zero elsewhere.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="Gold bands show the transitions. Since a is less than b, at least one term in the denominator is positive. All derivatives match at the joins." id="cutoffFig"></svg><figcaption>Gold bands show the transitions. Since a is less than b, at least one term in the denominator is positive. All derivatives match at the joins.</figcaption></figure>
+<div class="control"><p class="math">χ(x) = β(b − t) / [β(b − t) + β(t − a)]</p><div class="sliders"><label class="slider" for="probe">Sample point x<output id="probeOut" for="probe">1.2</output><input type="range" id="probe" min="-2.2" max="2.2" step="0.01" value="1.2"></label><label class="slider" for="inner">Plateau radius a<output id="innerOut" for="inner">0.8</output><input type="range" id="inner" min="0.2" max="1.1" step="0.1" value="0.8"></label><label class="slider" for="outer">Support radius b<output id="outerOut" for="outer">1.6</output><input type="range" id="outer" min="1.2" max="2.1" step="0.1" value="1.6"></label></div><div class="menu buttons"><button type="button" id="cutoffRun" aria-pressed="false">Animate</button><button type="button" id="plateau">Center</button><button type="button" id="midpoint">Halfway</button><button type="button" id="outside">Outside</button><button class="reset" id="cutoffReset">Reset</button></div>
+<div id="cutoffRead" class="readout" aria-live="polite"></div></div></div></section><section id="weights">
+<div class="heading"><div><p class="meta">6.5 · Partition of unity</p><h2>Why do the weights still add to one?</h2></div><nav class="menu"><a href="6en.html#line=32401">Review the derivation ↗</a><a href="6en.html#line=33902">Watch the animation ↗</a></nav></div>
+<p class="prompt">Compare all three curves at one point. The lower graph divides each function in the upper graph by their sum S at that point. Try reducing the overlap.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="The supports are centered at 0.75, 2, and 3.25. This example only needs S &gt; 0. In the proof the plateaus also ensure that S ≥ 1." id="weightsFig"></svg><figcaption>The supports are centered at 0.75, 2, and 3.25. This example only needs S > 0. In the proof the plateaus also ensure that S ≥ 1.</figcaption></figure>
+<div class="control"><p class="math">S = ρ₁ + ρ₂ + ρ₃　 ·　 χᵢ = ρᵢ / S</p><div class="sliders"><label class="slider" for="position">Sample point x<output id="positionOut" for="position">2.43</output><input type="range" id="position" min="0" max="4" step="0.005" value="2.43"></label><label class="slider" for="overlap">Support radius r<output id="overlapOut" for="overlap">1.4</output><input type="range" id="overlap" min="0.9" max="2.0" step="0.05" value="1.4"></label></div><div class="menu buttons"><button type="button" id="weightsRun" aria-pressed="false">Animate</button><button type="button" id="center">Middle peak</button><button type="button" id="equal">Between peaks</button><button class="reset" id="weightsReset">Reset</button></div>
+<div id="weightsRead" class="readout" aria-live="polite"></div></div></div></section><section id="volume">
+<div class="heading"><div><p class="meta">6.13 · Volume scaling</p><h2>If lengths grow by half, what happens to volume?</h2></div><nav class="menu"><a href="6en.html#line=93201">Review the derivation ↗</a><a href="6en.html#line=94502">Watch the animation ↗</a></nav></div>
+<p class="prompt">Double every length and then halve it instead. Each extra dimension contributes another factor of λ.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="All bars use the same scale. The dashed line marks the original size. Factors are rounded to three decimals. At λ = 1.50 the exact four-dimensional factor is 5.0625." id="volumeFig"></svg><figcaption>All bars use the same scale. The dashed line marks the original size. Factors are rounded to three decimals. At λ = 1.50 the exact four-dimensional factor is 5.0625.</figcaption></figure>
+<div class="control"><p class="math">dV<sub>λ²g</sub> = λ<sup>n</sup> dV<sub>g</sub></p><div class="sliders"><label class="slider" for="stretch">Length factor λ<output id="stretchOut" for="stretch">1.5</output><input type="range" id="stretch" min="0.5" max="2.0" step="0.01" value="1.5"></label></div><div class="menu buttons"><button type="button" id="volumeRun" aria-pressed="false">Animate</button><button type="button" id="half">Halve</button><button type="button" id="original">Original</button><button type="button" id="double">Double</button><button class="reset" id="volumeReset">Reset</button></div>
+<div id="volumeRead" class="readout" aria-live="polite"></div></div></div></section><section id="distance">
+<div class="heading"><div><p class="meta">6.14 · Comparing distances</p><h2>Can distance stay bounded as the coordinate tends to infinity?</h2></div><nav class="menu"><a href="6en.html#line=99701">Review the derivation ↗</a><a href="6en.html#line=101302">Watch the animation ↗</a></nav></div>
+<p class="prompt">Start at zero and move the endpoint to the right. Compare the Euclidean length with the length accumulated in the metric g = e⁻²ˣ dx².</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="Blue shows Euclidean distance and teal shows Riemannian distance. The dashed line is the upper bound one. Check the remaining gap even when the curves look indistinguishable." id="distanceFig"></svg><figcaption>Blue shows Euclidean distance and teal shows Riemannian distance. The dashed line is the upper bound one. Check the remaining gap even when the curves look indistinguishable.</figcaption></figure>
+<div class="control"><p class="math">d<sub>g</sub>(0, R) = ∫₀ᴿ e<sup>−x</sup> dx = 1 − e<sup>−R</sup></p><div class="sliders"><label class="slider" for="endpoint">Endpoint R<output id="endpointOut" for="endpoint">1.0</output><input type="range" id="endpoint" min="0" max="6" step="0.01" value="1.0"></label></div><div class="menu buttons"><button type="button" id="distanceRun" aria-pressed="false">Animate</button><button type="button" id="one">R = 1</button><button type="button" id="six">R = 6</button><button class="reset" id="distanceReset">Reset</button></div>
+<div id="distanceRead" class="readout" aria-live="polite"></div></div></div></section><footer class="menu"><a href="6en.html">← Back to Lecture 6</a><a href="#">Back to top ↑</a></footer></main>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id), en=document.documentElement.lang==='en', t=(zh,english)=>en?english:zh;
+const teal='#45e4ca', blue='#7ebaff', white='#f1fcff', muted='#acc9d7', gold='#ffca7a', grid='#33566d';
+const line=(x,y,u,v,c=muted,w=1,d='')=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" fill="none"/>';
+const circle=(x,y,r,c=teal,f=teal)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'"/>';
+const label=(x,y,s,c=white,a='middle',z=13)=>'<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+z+'" text-anchor="'+a+'" fill="'+c+'">'+s+'</text>';
+const block=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>';
+const value=id=>Number($(id).value), round=(v,n=3)=>Number(v).toFixed(n);
+function curve(X,Y,f,a,b,c,w=2.5,n=200){
+ let d='';
+ for(let j=0;j<=n;j++){
+  const x=a+(b-a)*j/n;
+  d+=(j?'L':'M')+round(X(x),2)+' '+round(Y(f(x)),2);
+ }
+ return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+}
+function render(k,s,h){$(k+'Fig').innerHTML=s;$(k+'Read').innerHTML=h}
+function get(id,n=2,units=''){
+ const v=value(id);$(id+'Out').textContent=round(v,n)+units;return v;
+}
+function ellipse(){
+ const rad=get('theta',0,'°')*Math.PI/180,a=get('scaleX',1),b=get('scaleY',1);
+ const x=191,y=133,r=64,dx=r*Math.cos(rad),dy=-r*Math.sin(rad);
+ const len=Math.hypot(a*Math.cos(rad),b*Math.sin(rad));
+ let s='';
+ for(let i=-3;i<=3;i++)s+=line(x+32*i,18,x+32*i,248,grid)+line(31,y+32*i,350,y+32*i,grid);
+ s+=line(18,y,358,y)+line(x,13,x,252)+label(364,138,'x')+label(204,18,'y');
+ s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+muted+'" stroke-width="1.5" stroke-dasharray="5 4" fill="none"/>';
+ s+='<ellipse cx="'+x+'" cy="'+y+'" rx="'+(r/a)+'" ry="'+(r/b)+'" stroke="'+teal+'" stroke-width="2.4" fill="#123d50" fill-opacity=".4"/>';
+ const k=Math.max(1,1/len);
+ s+=line(x,y,x+dx*k,y+dy*k,teal,1.8,'4 3')+line(x,y,x+dx,y+dy,gold,3)+circle(x,y,3,white,white);
+ s+=circle(x+dx/len,y+dy/len,5,teal,'none')+circle(x+dx,y+dy,3,gold,gold);
+ s+=label(191,268,round(a*a,2)+' x² + '+round(b*b,2)+' y² = 1',teal);
+ render('ellipse',s,block(t('欧氏长度','Euclidean length'),'1.000')+block(t('新度规下的长度','Length in the new metric'),round(len))+block(t('椭圆在该方向的半径','Radius along this ray'),round(1/len)));
+}
+const beta=t=>t>0?Math.exp(-1/t):0;
+function cutoff(){
+ const a=get('inner',1),b=get('outer',1),x=get('probe');
+ const X=z=>190+z*72,Y=z=>211-z*142;
+ function f(z){const l=beta(b-Math.abs(z)),r=beta(Math.abs(z)-a);return l/(l+r)}
+ let s='';
+ for(const sign of [-1,1]){
+  s+='<rect x="'+X(sign<0?-b:a)+'" y="41" width="'+(b-a)*72+'" height="170" fill="#564a37" opacity=".72"/>';
+  for(const r of [a,b])s+=line(X(sign*r),42,X(sign*r),216,muted,1,'4 4');
+  for(const r of [a,b])s+=label(X(sign*r),r===a?234:252,(sign<0?'−':'')+(r===a?'a':'b'),gold);
+ }
+ s+=line(16,Y(0),361,Y(0))+line(190,223,190,34)+label(365,216,'x')+label(190,239,0,muted);
+ s+=label(26,74,1,muted)+line(35,Y(1),347,Y(1),muted,1,'4 4')+label(190,21,'χ(x)',teal);
+ s+=curve(X,Y,f,-2.2,2.2,teal,3,500)+line(X(x),42,X(x),211,gold,1.7)+circle(X(x),Y(f(x)),4,white,gold);
+ const z=f(x),inside=Math.abs(x)>a&&Math.abs(x)<b;
+ let display=inside&&z<.0001?z.toExponential(3):inside&&z>.9999?'1 − '+(beta(Math.abs(x)-a)/(beta(b-Math.abs(x))+beta(Math.abs(x)-a))).toExponential(3):round(z,4);
+ render('cutoff',s,block('χ(x)',display)+block(t('过渡区宽度 b − a','Transition width b − a'),round(b-a,1))+block(t('当前区间','Region'),Math.abs(x)<=a?t('平台','Plateau'):Math.abs(x)>=b?t('零值区','Zero region'):t('平滑过渡','Transition')));
+}
+function weights(){
+ const r=get('overlap'),x=get('position',3),X=z=>34+z*79;
+ const bump=u=>Math.abs(u)<1?Math.exp(-u*u/(1-u*u)):0;
+ function sample(t){
+  const f=[.75,2,3.25].map(u=>bump((t-u)/r)),sum=f.reduce((a,b)=>a+b,0);
+  return [f,f.map(h=>h/sum),sum];
+ }
+ const data=sample(x),colors=[teal,blue,gold];
+ let s='';
+ for(let j=0;j<2;j++){
+  const Y=y=>109+j*133-72*y;
+  s+=label(34,Y(1)-13,j?t('归一化权重','Normalized weights'):t('原始函数','Cutoff functions'),white,'start');
+  s+=line(34,Y(0),350,Y(0))+line(34,Y(1),350,Y(1),muted,1,'5 4')+label(20,Y(1)+4,1,muted)+label(20,Y(0)+4,0,muted);
+  s+=line(X(x),Y(1)-3,X(x),Y(0)+3,white,1,'3 3');
+  for(let i=0;i<3;i++){
+   const c=colors[i];
+   s+=label(260+i*39,Y(1)-13,(j?'χ':'ρ')+'₁₂₃'[i],c);
+   s+=curve(X,Y,z=>sample(z)[j][i],0,4,c,2.3,160)+circle(X(x),Y(data[j][i]),3,white,c);
+  }
+ }
+ for(let j=0;j<=4;j++)s+=label(X(j),264,j,muted);
+ s+=label(367,264,'x',muted);
+ render('weights',s,block('S = ρ₁ + ρ₂ + ρ₃',round(data[2],5))+block('χ₁ + χ₂ + χ₃',round(data[1].reduce((a,b)=>a+b,0),5))+block(t('三个权重','Weights'),data[1].map(a=>round(a)).join(' · ')));
+}
+function volume(){
+ const l=get('stretch'),names=[t('长度','Length'),t('面积','Area'),t('三维','3D'),t('四维','4D')];
+ // Both scales use a common axis for all four rows. Extend the axis at large λ.
+ const ceiling=l<=Math.pow(6,.25)?6:16,X=x=>72+x*214/ceiling;
+ let s='',h='';
+ for(let j=0;j<=ceiling;j+=ceiling===6?1:4)s+=line(X(j),25,X(j),237,grid)+label(X(j),259,j,muted);
+ for(let j=0;j<4;j++){
+  const y=47+j*55,k=l**(j+1),c=[blue,teal,gold,'#e0bcfe'][j];
+  s+=label(60,y+4,names[j],white,'end')+line(X(0),y,X(k),y,c,21)+label(366,y+5,round(k)+' ×',c,'end');
+  h+=block(names[j]+'　λ'+'¹²³⁴'[j],round(k)+' ×');
+ }
+ s+=line(X(1),25,X(1),237,white,1.3,'4 3');
+ render('volume',s,h);
+}
+function distance(){
+ const r=get('endpoint'),X=x=>40+x*51,Y=y=>230-y*32.5,f=x=>-Math.expm1(-x);
+ let s=label(26,18,'d',muted)+label(366,236,'R',muted);
+ for(let j=0;j<=6;j++)s+=line(X(j),Y(0),X(j),Y(6),grid)+line(X(0),Y(j),X(6),Y(j),grid)+label(X(j),251,j,muted)+label(24,Y(j)+4,j,muted);
+ s+=line(X(0),Y(0),X(6),Y(0))+line(X(0),Y(0),X(0),Y(6))+line(X(0),Y(1),X(6),Y(1),gold,1.6,'5 4');
+ s+=line(X(0),Y(0),X(6),Y(6),blue,2.8)+curve(X,Y,f,0,6,teal,3);
+ s+=line(X(r),Y(0),X(r),Y(r),white,1,'3 3')+circle(X(r),Y(r),4,white,blue)+circle(X(r),Y(f(r)),4,white,teal);
+ const d=i=>'d<tspan dy="3" font-size="10">'+i+'</tspan><tspan dy="-3">(0,R) = </tspan>';
+ s+=label(60,57,d('E')+'R',blue,'start')+label(60,81,d('g')+'1 − exp(−R)',teal,'start');
+ render('distance',s,block(t('欧氏距离','Euclidean distance'),round(r,2))+block(t('黎曼距离','Riemannian distance'),round(f(r),6))+block(t('距上界的差值','Gap below one'),round(Math.exp(-r),6)));
+}
+const items={ellipse:['theta','scaleX','scaleY'],cutoff:['probe','inner','outer'],weights:['position','overlap'],volume:['stretch'],distance:['endpoint']},draw={ellipse,cutoff,weights,volume,distance};
+let run=null,idle=0;
+function running(key,active){
+ const b=$(key+'Run');b.setAttribute('aria-pressed',String(active));
+ b.textContent=active?t('暂停','Pause'):t('播放演示','Animate');
+}
+function stop(){if(run)running(run,false);run=null;cancelAnimationFrame(idle)}
+for(const [key,ids] of Object.entries(items)){
+ const u=$(ids[0]);
+ ids.forEach(id=>$(id).addEventListener('input',()=>{stop();draw[key]()}));
+ $(key+'Reset').onclick=()=>{stop();ids.forEach(i=>$(i).value=$(i).defaultValue);draw[key]()};
+ $(key+'Run').onclick=()=>{
+  const prev=run;stop();if(prev===key)return;
+  run=key;running(key,true);
+  const start=performance.now(),lo=+u.min,hi=+u.max,st=+u.step;
+  function tick(now){
+   const t=Math.min(1,Math.max(0,(now-start)/7500));
+   const a=key==='ellipse'?t:.5-.5*Math.cos(2*Math.PI*t);
+   u.value=+(lo+st*Math.round(a*(hi-lo)/st)).toFixed(5);
+   draw[key]();if(t<1)idle=requestAnimationFrame(tick);else stop();
+  }
+  idle=requestAnimationFrame(tick);
+ };
+ draw[key]();
+}
+function preset(id,key,action){
+ $(id).onclick=()=>{stop();action();draw[key]()};
+}
+preset('horizontal','ellipse',()=>{$('theta').value=0});
+preset('vertical','ellipse',()=>{$('theta').value=90});
+preset('euclidean','ellipse',()=>{$('scaleX').value=$('scaleY').value=1});
+preset('plateau','cutoff',()=>{$('probe').value=0});
+preset('midpoint','cutoff',()=>{$('probe').value=+((value('inner')+value('outer'))/2).toFixed(3)});
+preset('outside','cutoff',()=>{$('probe').value=2.2});
+preset('center','weights',()=>{$('position').value=2});
+preset('equal','weights',()=>{$('position').value=1.375});
+preset('half','volume',()=>{$('stretch').value=.5});
+preset('original','volume',()=>{$('stretch').value=1});
+preset('double','volume',()=>{$('stretch').value=2});
+preset('one','distance',()=>{$('endpoint').value=1});
+preset('six','distance',()=>{$('endpoint').value=6});
+const updateLink=()=>{$('alt').href=$('alt').dataset.to+location.hash};
+addEventListener('hashchange',updateLink);updateLink();
+})();
+</script></body></html>
