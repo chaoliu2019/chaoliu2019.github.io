@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f48"><title>量子力学　/　第六讲　/　交互演示</title><style>:root{--ink:#102f48;--muted:#48636e;--green:#00746b;--line:#cedfdf;--mint:#a1eadd;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;scroll-padding-top:20px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;background:#f5f8f7;font-variant-numeric:tabular-nums}a{color:var(--green);text-decoration:none;font-weight:600}button,a{touch-action:manipulation}a:hover{text-decoration:underline;text-underline-offset:.2em}input,button{font:inherit;cursor:pointer}button{background:#fff;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:7px 13px;font-size:.9rem;font-weight:600}button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #b85826;outline-offset:3px}
+.wrap{width:min(94%,1120px);margin:auto}header{background:var(--ink);color:white}.bar,.menu,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}.bar,.line{justify-content:space-between}.bar{padding:15px 0}.bar a{color:white}.bar .home{color:var(--mint)}.bar a:last-child{border:1px solid #87a6ad;border-radius:2em;padding:2px 13px}.bar .home{border:0;padding:0}.bar nav{font-size:.92rem}
+.intro{padding:36px 0 25px}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.21;text-wrap:balance;letter-spacing:-.015em}h1{font-size:clamp(1.8rem,4.1vw,3rem);margin:8px 0 14px}h2{font-size:clamp(1.42rem,2.5vw,2rem);margin:7px 0 0}.meta{font-size:.78rem;letter-spacing:.085em;color:var(--green);font-weight:700;text-transform:uppercase}.nav{gap:8px 23px;font-size:.92rem}.nav a{border-bottom:1px solid var(--line)}
+section{border:1px solid var(--line);border-radius:14px;margin-bottom:24px;padding:clamp(14px,3.1vw,34px);background:white}section:target{border-color:var(--green)}.heading{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;align-items:center}.heading nav{font-size:.88rem;gap:13px}section .prompt{max-width:78ch;color:var(--muted);margin:.65em 0 1.3em}.experiment{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(20px,4vw,44px);align-items:center}figure{width:100%;min-width:0;align-self:center;background:#f5f9f9;border:1px solid #dce8e6;border-radius:9px;padding:8px 8px 12px}svg{display:block;width:100%;height:auto}figcaption{font-size:.84rem;color:var(--muted);text-align:center;padding:0 8px}.control{min-width:0;display:grid;align-content:center;gap:15px}.sliders{display:grid;gap:9px}.slider{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:.9rem;font-weight:600;gap:0 12px;color:var(--muted)}output{font-size:1.08rem;font-weight:700;color:var(--green)}input[type=range]{width:100%;min-height:32px;grid-column:1/-1;margin:0;accent-color:var(--green);touch-action:pan-y}.math{font:1.1rem/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;letter-spacing:.01em}.math sup,.math sub{line-height:0;font-size:.74em}.readout{padding:13px 18px;background:#e8f6f2;border-left:3px solid var(--green);border-radius:0 6px 6px 0}.readout .line{font-size:.9rem;gap:0 12px;margin-bottom:5px}.readout b{color:#095e57}.readout .math{font-size:1.05rem}.readout p{font-size:.9rem;margin-top:7px;overflow-wrap:anywhere}.menu.buttons{gap:7px}.buttons button{min-height:39px}.buttons button:not(.primary):not([aria-pressed=true]):hover{background:#e7f6f2}.keys{display:inline-block;width:.6rem;height:.6rem;border-radius:100%;margin:0 4px 0 .7rem}.keys:first-child{margin-left:0}.tiny{font-size:.83rem;color:var(--muted)}footer{padding:4px 0 40px;font-size:.92rem}
+@media(max-width:830px){.experiment{grid-template-columns:1fr;gap:18px}.control,figure{max-width:560px;width:100%;margin:auto}.heading{align-items:flex-start;gap:6px}.intro{padding:26px 0 19px}section{padding:20px}.wrap{width:min(94%,650px)}section .prompt{font-size:15px;margin:.5em 0 1.1em}.bar nav{gap:12px}.nav{gap:10px 16px}.meta{letter-spacing:.055em}}
+@media(max-width:510px){body{font-size:15px}section{padding:16px 12px;margin-bottom:15px}figure{padding:4px 4px 10px}.bar{font-size:14px;gap:4px 12px;padding:12px 0}.bar nav{font-size:13px;gap:9px}.bar nav a:last-child{padding:2px 10px}.readout{padding:10px 11px}.control{gap:12px}.buttons button{padding:6px 10px}.nav{font-size:14px}.math{font-size:1rem}.readout .math{font-size:1rem}figcaption{font-size:.78rem}}
+.keys.vel{background:#1e62b6}.keys.acc{background:#c45d17}.keys.total{background:#008367}.views{justify-content:center;padding:8px 0}.slider{grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere}.slider input{min-width:0}.slider output{white-space:nowrap;overflow-wrap:normal}.readout b{white-space:nowrap}.experiment{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.readout .line{row-gap:2px}.buttons button{min-height:42px}
+@media(max-width:830px){.experiment{grid-template-columns:minmax(0,1fr)}.control,figure{max-width:510px}}
+@media(max-width:400px){.slider{font-size:.84rem}.slider output{font-size:.96rem}.readout .line{font-size:.86rem}.control{gap:8px}.buttons button{font-size:.84rem}.sliders{gap:3px}}
+
+.control{gap:10px}.sliders{gap:3px}.slider input{min-height:27px}section h2{max-width:38ch}.keys{vertical-align:.11em}.meta{line-height:1.65}.readout .line{margin:0}.buttons button.reset{background:#f2f7f5}.math{font-family:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif}.readout .line + .line{margin-top:.28em}.readout p{margin:6px 0 2px}.buttons button:first-child{color:#fff;background:var(--green);border-color:var(--green)}.buttons button:first-child:hover{color:white;background:#10554f!important}.heading nav a{white-space:nowrap}.readout b{font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}.slider,.readout .line{line-height:1.42}
+@media(max-width:480px){.heading h2{font-size:1.35rem}.nav{gap:5px 13px}.experiment{gap:13px}.sliders input{min-height:33px}.intro h1{font-size:1.7rem}}
+@media print{.bar,.buttons,.slider input,.heading nav,.nav,footer{display:none}section{break-inside:avoid}.experiment{display:grid;grid-template-columns:1fr 1fr}}
+
+figure svg{background:#102f48;border-radius:7px} .line{display:flex;justify-content:space-between;gap:12px} .line b{font-variant-numeric:tabular-nums} .line span{overflow-wrap:anywhere} 
+</style></head>
+<body><header><div class="wrap bar"><a class="home" href="6zh.html">← 第六讲学习页</a><nav class="menu"><a href="6zh.pdf" target="_blank" rel="noopener">讲义 ↗</a><a id="alt" data-to="6en-lab.html" href="6en-lab.html">English</a></nav></div></header>
+<main class="wrap"><div class="intro"><p class="meta">量子力学　/　第六讲　/　交互演示</p><h1>量子态、叠加原理与 Born 规则</h1><nav class="menu nav"><a href="#purity">6.4　从纯态到混合态</a><a href="#direction">6.8　中间测量</a><a href="#records">6.10　环境记录</a></nav></div><section id="purity">
+<div class="heading"><div><p class="meta">6.4 · 从纯态到混合态</p><h2>两种状态的 Z 统计相同，怎样区分它们？</h2></div><nav class="menu"><a href="6zh.html#line=26801">回看推导 ↗</a><a href="6zh.html#line=30802">看动画讲解 ↗</a></nav></div>
+<p class="prompt">把相干程度从一调到零。沿 Z 的测量一直是各占一半。再比较沿 X 的结果。</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="球心表示最大混合态，球面表示纯态。此处布洛赫向量沿正 X 方向。" id="purityFig"></svg><figcaption>球心表示最大混合态，球面表示纯态。此处布洛赫向量沿正 X 方向。</figcaption></figure>
+<div class="control"><p class="math">ρ = ½ [[1, c], [c, 1]]</p><div class="sliders"><label class="slider" for="coh">相干程度 c<output id="cohOut" for="coh">0.7</output><input type="range" id="coh" min="0" max="1" step="0.01" value="0.7"></label></div><div class="menu buttons"><button type="button" id="purityRun" aria-pressed="false">播放演示</button><button type="button" id="mixed">最大混合态</button><button type="button" id="pure">纯态</button><button class="reset" id="purityReset">复位</button></div>
+<div id="purityRead" class="readout" aria-live="polite"></div></div></div></section><section id="direction">
+<div class="heading"><div><p class="meta">6.8 · 中间测量</p><h2>插入一次测量，原来的确定性还在吗？</h2></div><nav class="menu"><a href="6zh.html#line=114501">回看推导 ↗</a><a href="6zh.html#line=70202">看动画讲解 ↗</a></nav></div>
+<p class="prompt">从 Z 的正本征态出发。沿夹角为 θ 的方向做一次理想投影测量，忽略读数，再测 Z。</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="金色虚线是测量轴。青色线段给出非选择测量后的布洛赫向量。" id="directionFig"></svg><figcaption>金色虚线是测量轴。青色线段给出非选择测量后的布洛赫向量。</figcaption></figure>
+<div class="control"><p class="math">P(+1) = 1 − ½ sin² θ</p><div class="sliders"><label class="slider" for="angle">中间测量角 θ<output id="angleOut" for="angle">60</output><input type="range" id="angle" min="0" max="180" step="1" value="60"></label></div><div class="menu buttons"><button type="button" id="directionRun" aria-pressed="false">播放演示</button><button type="button" id="xaxis">测 X</button><button type="button" id="skip">跳过中间测量</button><button class="reset" id="directionReset">复位</button></div>
+<div id="directionRead" class="readout" aria-live="polite"></div></div></div></section><section id="records">
+<div class="heading"><div><p class="meta">6.10 · 环境记录</p><h2>微小的差别怎样抹去干涉？</h2></div><nav class="menu"><a href="6zh.html#line=82701">回看推导 ↗</a><a href="6zh.html#line=84902">看动画讲解 ↗</a></nav></div>
+<p class="prompt">每个环境自由度都留下独立记录。观察它们的重叠相乘后，相干因子怎样衰减。</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="纵轴为常用对数，曲线截到 −50。该独立记录模型只作示范。" id="recordsFig"></svg><figcaption>纵轴为常用对数，曲线截到 −50。该独立记录模型只作示范。</figcaption></figure>
+<div class="control"><p class="math">|γ| = cᴺ</p><div class="sliders"><label class="slider" for="count">环境记录数 N<output id="countOut" for="count">1000</output><input type="range" id="count" min="0" max="5000" step="10" value="1000"></label><label class="slider" for="overlap">单次重叠 c<output id="overlapOut" for="overlap">0.99</output><input type="range" id="overlap" min="0.9" max="1" step="0.001" value="0.99"></label></div><div class="menu buttons"><button type="button" id="recordsRun" aria-pressed="false">播放演示</button><button type="button" id="undisturbed">无区分</button><button class="reset" id="recordsReset">复位</button></div>
+<div id="recordsRead" class="readout" aria-live="polite"></div></div></div></section><footer class="menu"><a href="6zh.html">← 返回第六讲</a><a href="#">回到页首 ↑</a></footer></main>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id), en=document.documentElement.lang==='en', t=(zh,english)=>en?english:zh;
+const teal='#38dfc8', white='#f1fcff', muted='#9abfd0', gold='#ffca7a';
+const line=(x,y,u,v,c=muted,w=1,d='')=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" fill="none"/>';
+const circle=(x,y,r,c=teal,f=teal)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'"/>';
+const label=(x,y,s,c=white,a='middle',z=13)=>'<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+z+'" text-anchor="'+a+'" fill="'+c+'">'+s+'</text>';
+const bar=(x,y,w,v,c)=>line(x,y,x+w,y,'#33516c',13)+line(x,y,x+w*v,y,c,13);
+const pct=p=>(p*100).toFixed(1)+'%', val=id=>+$ (id).value;
+const block=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>';
+const plots=['purity','direction','records'];
+let skip=false,run=null,idle=0;
+function update(){
+ const c=val('coh'),a=val('angle'),r=a*Math.PI/180,N=val('count'),m=val('overlap');
+ $('cohOut').textContent=c.toFixed(2);$('angleOut').textContent=a+'°';$('countOut').textContent=N.toLocaleString('en');$('overlapOut').textContent=m.toFixed(3);
+ const p=(1+c)/2,H=x=>x>0?-x*Math.log2(x):0;
+ let s=circle(118,122,86,muted,'none')+'<ellipse cx="118" cy="122" rx="86" ry="22" fill="none" stroke="#527f97"/>'+line(22,122,216,122)+line(118,25,118,218)+label(118,18,'Z')+label(220,114,'X')+line(118,122,118+86*c,122,teal,4)+circle(118+86*c,122,5)+label(118,251,t('布洛赫向量长度','Bloch length')+'  '+c.toFixed(2),teal);
+ for(let j=0;j<2;j++)s+=label(289,76+82*j,j?'P(X = +1)':'P(Z = +1)')+bar(221,96+82*j,136,j?p:0.5,j?gold:teal)+label(289,120+82*j,pct(j?p:0.5),j?gold:teal);
+ $('purityFig').innerHTML=s;$('purityRead').innerHTML=block(t('纯度','Purity'),((1+c*c)/2).toFixed(3))+block(t('熵（比特）','Entropy (bits)'),(H(p)+H(1-p)).toFixed(3))+block('P(X = +1)',pct(p));
+ let h=Math.cos(r),v=Math.sin(r),w=skip?1:(1+h*h)/2;
+ s=circle(117,129,88,muted,'none')+line(14,129,216,129)+line(117,232,117,26)+label(117,18,'Z')+label(215,122,'X')+circle(117,41,4,gold,gold);
+ if(!skip)s+=line(117-97*v,129+97*h,117+97*v,129-97*h,gold,2,'6 4')+line(117,41,117+88*h*v,129-88*h*h,white,1,'3 3');
+ let x=skip?117:117+88*h*v,y=skip?41:129-88*h*h;
+ s+=line(117,129,x,y,teal,4)+circle(x,y,5)+label(117,254,skip?t('跳过','Skipped'):'θ = '+a+'°',gold);
+ for(let j=0;j<2;j++)s+=label(296,82+j*76,j?'P(Z = −1)':'P(Z = +1)')+bar(236,102+j*76,120,j?1-w:w,j?gold:teal)+label(296,128+j*76,pct(j?1-w:w),j?gold:teal);
+ $('directionFig').innerHTML=s;$('directionRead').innerHTML=block('P(Z = +1)',pct(w))+block('P(Z = −1)',pct(1-w));$('skip').textContent=skip?t('恢复中间测量','Restore measurement'):t('跳过中间测量','Skip measurement');$('skip').setAttribute('aria-pressed',String(skip));
+ const slope=Math.log10(m),f=n=>Math.max(-50,n*slope),X=n=>48+300*n/5000,Y=u=>44-u*3.65;
+ s=label(24,21,'log₁₀ |γ|',muted,'start')+label(363,250,'N',muted);
+ for(let j=0;j<=50;j+=10)s+=line(48,Y(-j),348,Y(-j),'#395c76')+label(39,Y(-j)+4,String(-j),muted,'end',12);
+ for(let j=0;j<=5000;j+=1000)s+=label(X(j),249,j,muted,'middle',11);
+ let end=slope===0?5000:Math.min(5000,-50/slope);
+ s+=line(48,44,X(end),Y(f(end)),teal,3)+line(X(N),44,X(N),Y(-50),gold,1,'5 3')+circle(X(N),Y(f(N)),5,gold,gold);
+ $('recordsFig').innerHTML=s;
+ let value=Math.pow(m,N);
+ $('recordsRead').innerHTML=block('|γ|',value===1?'1':value.toExponential(4))+block('log₁₀ |γ|',(N*slope).toFixed(4))+(N*slope < -50?'<p>'+t('数值已低于图示下界。','Below the plotted range.')+'</p>':'');
+ $('alt').href=$('alt').dataset.to+location.hash;
+}
+function stop(){if(run)$(run+'Run').setAttribute('aria-pressed','false');run=null;cancelAnimationFrame(idle)}
+const items=[['coh'],['angle'],['count','overlap']];
+plots.forEach((id,j)=>{
+ let ids=items[j],u=$(ids[0]);
+ ids.forEach(key=>$(key).addEventListener('input',()=>{stop();if(j===1)skip=false;update()}));
+ $(id+'Reset').onclick=()=>{stop();if(j===1)skip=false;ids.forEach(i=>$(i).value=$(i).defaultValue);update()};
+ $(id+'Run').onclick=()=>{let prev=run;stop();if(prev===id)return;run=id;if(j===1)skip=false;$(id+'Run').setAttribute('aria-pressed','true');let start=performance.now();
+ function tick(now){let t=Math.min(1,(now-start)/7500);u.value=+u.min+(+u.max-u.min)*(.5-.5*Math.cos(2*Math.PI*t));update();if(t<1)idle=requestAnimationFrame(tick);else stop()}idle=requestAnimationFrame(tick)};
+});
+function set(id,v){stop();$(id).value=v;if(id==='angle')skip=false;update()}
+$('pure').onclick=()=>set('coh',1);$('mixed').onclick=()=>set('coh',0);$('xaxis').onclick=()=>set('angle',90);$('skip').onclick=()=>{stop();skip=!skip;update()};$('undisturbed').onclick=()=>set('overlap',1);
+addEventListener('hashchange',update);update();
+})();
+</script></body></html>
