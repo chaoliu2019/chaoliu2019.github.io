@@ -27,10 +27,15 @@ header p{max-width:61%;text-wrap:balance}
 .paperhead a,.paper small{font-size:.91rem;color:#41616e}
 .paper{display:grid;grid-template-columns:2.4rem 1fr auto auto;border-top:1px solid #dde9e7;padding:.9rem .4rem;color:#122e44;line-height:1.55;text-decoration:none}
 .paper span,.paper strong{color:#006c66;font-weight:650}
-.paper b{font-weight:500}
+.paper .title{font-weight:500;color:inherit;text-decoration:underline;text-decoration-color:#96bdb9;text-underline-offset:.19em}
+.paper .title:hover,.paper .title:focus-visible{color:#006c66;text-decoration-color:currentColor}
+.paper .pdf{color:#006c66;text-decoration:none;white-space:nowrap}
+.paper .pdf:hover,.paper .pdf:focus-visible{text-decoration:underline}
+.paper:target{background:#e9f6f3;box-shadow:inset 3px 0 #006c66}
+.paper{scroll-margin-block:16vh;padding-inline:.75rem}
 .paper strong{font-size:.88rem;white-space:nowrap}
-.paper:hover,.paper:focus-visible{background:#e9f6f3}
-@media(max-width:570px){.paper{grid-template-columns:1.65rem 1fr auto;column-gap:.55rem;row-gap:.12rem}.paper small{grid-row:2;grid-column:2}.paper strong{grid-column:3;grid-row:1}}
+.paper:hover,.paper:focus-within{background:#e9f6f3}
+@media(max-width:570px){.paper{grid-template-columns:1.65rem 1fr auto;column-gap:.55rem;row-gap:.12rem}.paper small{grid-row:2;grid-column:2}.paper .pdf{grid-column:3;grid-row:1}}
 </style>
 </head>
 <body>
@@ -80,12 +85,42 @@ header p{max-width:61%;text-wrap:balance}
       <div class="paperhead"><h2 id="pdf-heading" data-en="OpenAI papers">OpenAI 论文原文</h2>
         <a href="https://github.com/openai/math/blob/main/lean/docs/390.md" data-en="Family 390 · 6 papers · 3,521 pages">第 390 号系列 · 6 篇 · 共 3521 页</a>
       </div>
-      <a class="paper" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf"><span>I</span><b data-en="Failure of weak and strong cosmic censorship in vacuum">真空中弱、强宇宙监督猜想的失效</b><small data-en="732 pp.">732 页</small><strong>PDF ↗</strong></a>
-      <a class="paper" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/paper.pdf"><span>II</span><b data-en="Gravitational radiation and the endpoints of null infinity">引力辐射与零无穷远的端点</b><small data-en="146 pp.">146 页</small><strong>PDF ↗</strong></a>
-      <a class="paper" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026/paper.pdf"><span>III</span><b data-en="Vacuum waves and the focusing of light">真空引力波与光的聚焦</b><small data-en="287 pp.">287 页</small><strong>PDF ↗</strong></a>
-      <a class="paper" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026/paper.pdf"><span>IV</span><b data-en="Stabilization by focused gravitational waves">聚焦引力波的稳定化作用</b><small data-en="544 pp.">544 页</small><strong>PDF ↗</strong></a>
-      <a class="paper" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/paper.pdf"><span>V</span><b data-en="Stable attractors and curvature growth in vacuum collapse">真空坍缩中的稳定吸引子与曲率增长</b><small data-en="788 pp.">788 页</small><strong>PDF ↗</strong></a>
-      <a class="paper" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/paper.pdf"><span>VI</span><b data-en="Black hole formation and the concealment of vacuum singularities">黑洞形成与真空奇性的遮蔽</b><small data-en="1,024 pp.">1024 页</small><strong>PDF ↗</strong></a>
+      <div class="paper" id="paper-1">
+        <span>I</span>
+        <a class="title" target="_blank" rel="noopener" href="https://github.com/openai/math/tree/main/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026" data-en="Failure of weak and strong cosmic censorship in vacuum">真空中弱、强宇宙监督猜想的失效</a>
+        <small data-en="732 pp.">732 页</small>
+        <a class="pdf" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026/paper.pdf" aria-label="PDF · I"><strong>PDF ↗</strong></a>
+      </div>
+      <div class="paper" id="paper-2">
+        <span>II</span>
+        <a class="title" target="_blank" rel="noopener" href="https://github.com/openai/math/tree/main/preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026" data-en="Gravitational radiation and the endpoints of null infinity">引力辐射与零无穷远的端点</a>
+        <small data-en="146 pp.">146 页</small>
+        <a class="pdf" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-II-Gravitational-radiation-and-the-endpoints-of-null-infinity-December-30-2026/paper.pdf" aria-label="PDF · II"><strong>PDF ↗</strong></a>
+      </div>
+      <div class="paper" id="paper-3">
+        <span>III</span>
+        <a class="title" target="_blank" rel="noopener" href="https://github.com/openai/math/tree/main/preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026" data-en="Vacuum waves and the focusing of light">真空引力波与光的聚焦</a>
+        <small data-en="287 pp.">287 页</small>
+        <a class="pdf" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026/paper.pdf" aria-label="PDF · III"><strong>PDF ↗</strong></a>
+      </div>
+      <div class="paper" id="paper-4">
+        <span>IV</span>
+        <a class="title" target="_blank" rel="noopener" href="https://github.com/openai/math/tree/main/preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026" data-en="Stabilization by focused gravitational waves">聚焦引力波的稳定化作用</a>
+        <small data-en="544 pp.">544 页</small>
+        <a class="pdf" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-IV-Stabilization-by-focused-gravitational-waves-December-30-2026/paper.pdf" aria-label="PDF · IV"><strong>PDF ↗</strong></a>
+      </div>
+      <div class="paper" id="paper-5">
+        <span>V</span>
+        <a class="title" target="_blank" rel="noopener" href="https://github.com/openai/math/tree/main/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026" data-en="Stable attractors and curvature growth in vacuum collapse">真空坍缩中的稳定吸引子与曲率增长</a>
+        <small data-en="788 pp.">788 页</small>
+        <a class="pdf" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/paper.pdf" aria-label="PDF · V"><strong>PDF ↗</strong></a>
+      </div>
+      <div class="paper" id="paper-6">
+        <span>VI</span>
+        <a class="title" target="_blank" rel="noopener" href="https://github.com/openai/math/tree/main/preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026" data-en="Black hole formation and the concealment of vacuum singularities">黑洞形成与真空奇性的遮蔽</a>
+        <small data-en="1,024 pp.">1024 页</small>
+        <a class="pdf" target="_blank" rel="noopener" href="https://raw.githubusercontent.com/openai/math/main/preprints/Vacuum-gravitational-collapse-VI-Black-hole-formation-and-the-concealment-of-vacuum-singularities-December-30-2026/paper.pdf" aria-label="PDF · VI"><strong>PDF ↗</strong></a>
+      </div>
     </section>
     <div class="previous">
       <strong data-en="Bilibili series">哔哩哔哩系列</strong>
@@ -115,7 +150,7 @@ header p{max-width:61%;text-wrap:balance}
     });
   }
   function anchor(){
-    const hash=/^#lecture-\d+$/.test(location.hash)?location.hash:'';
+    const hash=/^#(?:lecture-\d+|paper-[1-6]|papers-pdf)$/.test(location.hash)?location.hash:'';
     selector.href=(en?'index.html':'index.html?lang=en')+hash;
   }
   anchor();
