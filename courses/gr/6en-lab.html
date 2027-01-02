@@ -1,0 +1,154 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102f48"><title>General Relativity　/　Lecture 6　/　Interactive labs</title><style>:root{--ink:#102f48;--muted:#48636e;--green:#00746b;--line:#cedfdf;--mint:#a1eadd;--serif:"Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;scroll-padding-top:20px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.57 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;background:#f5f8f7;font-variant-numeric:tabular-nums}a{color:var(--green);text-decoration:none;font-weight:600}button,a{touch-action:manipulation}a:hover{text-decoration:underline;text-underline-offset:.2em}input,button{font:inherit;cursor:pointer}button{background:#fff;color:var(--green);border:1px solid var(--line);border-radius:6px;padding:7px 13px;font-size:.9rem;font-weight:600}button[aria-pressed=true],button.primary{color:white;background:var(--green);border-color:var(--green)}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #b85826;outline-offset:3px}
+.wrap{width:min(94%,1120px);margin:auto}header{background:var(--ink);color:white}.bar,.menu,.line{display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px}.bar,.line{justify-content:space-between}.bar{padding:15px 0}.bar a{color:white}.bar .home{color:var(--mint)}.bar a:last-child{border:1px solid #87a6ad;border-radius:2em;padding:2px 13px}.bar .home{border:0;padding:0}.bar nav{font-size:.92rem}
+.intro{padding:36px 0 25px}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:var(--serif);line-height:1.21;text-wrap:balance;letter-spacing:-.015em}h1{font-size:clamp(1.8rem,4.1vw,3rem);margin:8px 0 14px}h2{font-size:clamp(1.42rem,2.5vw,2rem);margin:7px 0 0}.meta{font-size:.78rem;letter-spacing:.085em;color:var(--green);font-weight:700;text-transform:uppercase}.nav{gap:8px 23px;font-size:.92rem}.nav a{border-bottom:1px solid var(--line)}
+section{border:1px solid var(--line);border-radius:14px;margin-bottom:24px;padding:clamp(14px,3.1vw,34px);background:white}section:target{border-color:var(--green)}.heading{display:flex;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;align-items:center}.heading nav{font-size:.88rem;gap:13px}section .prompt{max-width:78ch;color:var(--muted);margin:.65em 0 1.3em}.experiment{display:grid;grid-template-columns:1.12fr 1fr;gap:clamp(20px,4vw,44px);align-items:center}figure{width:100%;min-width:0;align-self:center;background:#f5f9f9;border:1px solid #dce8e6;border-radius:9px;padding:8px 8px 12px}svg{display:block;width:100%;height:auto}figcaption{font-size:.84rem;color:var(--muted);text-align:center;padding:0 8px}.control{min-width:0;display:grid;align-content:center;gap:15px}.sliders{display:grid;gap:9px}.slider{display:grid;grid-template-columns:1fr auto;align-items:center;font-size:.9rem;font-weight:600;gap:0 12px;color:var(--muted)}output{font-size:1.08rem;font-weight:700;color:var(--green)}input[type=range]{width:100%;min-height:32px;grid-column:1/-1;margin:0;accent-color:var(--green);touch-action:pan-y}.math{font:1.1rem/1.55 Georgia,"Times New Roman",serif;overflow-wrap:anywhere;letter-spacing:.01em}.math sup,.math sub{line-height:0;font-size:.74em}.readout{padding:13px 18px;background:#e8f6f2;border-left:3px solid var(--green);border-radius:0 6px 6px 0}.readout .line{font-size:.9rem;gap:0 12px;margin-bottom:5px}.readout b{color:#095e57}.readout .math{font-size:1.05rem}.readout p{font-size:.9rem;margin-top:7px;overflow-wrap:anywhere}.menu.buttons{gap:7px}.buttons button{min-height:39px}.buttons button:not(.primary):not([aria-pressed=true]):hover{background:#e7f6f2}.keys{display:inline-block;width:.6rem;height:.6rem;border-radius:100%;margin:0 4px 0 .7rem}.keys:first-child{margin-left:0}.tiny{font-size:.83rem;color:var(--muted)}footer{padding:4px 0 40px;font-size:.92rem}
+@media(max-width:830px){.experiment{grid-template-columns:1fr;gap:18px}.control,figure{max-width:560px;width:100%;margin:auto}.heading{align-items:flex-start;gap:6px}.intro{padding:26px 0 19px}section{padding:20px}.wrap{width:min(94%,650px)}section .prompt{font-size:15px;margin:.5em 0 1.1em}.bar nav{gap:12px}.nav{gap:10px 16px}.meta{letter-spacing:.055em}}
+@media(max-width:510px){body{font-size:15px}section{padding:16px 12px;margin-bottom:15px}figure{padding:4px 4px 10px}.bar{font-size:14px;gap:4px 12px;padding:12px 0}.bar nav{font-size:13px;gap:9px}.bar nav a:last-child{padding:2px 10px}.readout{padding:10px 11px}.control{gap:12px}.buttons button{padding:6px 10px}.nav{font-size:14px}.math{font-size:1rem}.readout .math{font-size:1rem}figcaption{font-size:.78rem}}
+.keys.vel{background:#1e62b6}.keys.acc{background:#c45d17}.keys.total{background:#008367}.views{justify-content:center;padding:8px 0}.slider{grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere}.slider input{min-width:0}.slider output{white-space:nowrap;overflow-wrap:normal}.readout b{white-space:nowrap}.experiment{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}.readout .line{row-gap:2px}.buttons button{min-height:42px}
+@media(max-width:830px){.experiment{grid-template-columns:minmax(0,1fr)}.control,figure{max-width:510px}}
+@media(max-width:400px){.slider{font-size:.84rem}.slider output{font-size:.96rem}.readout .line{font-size:.86rem}.control{gap:8px}.buttons button{font-size:.84rem}.sliders{gap:3px}}
+
+.control{gap:10px}.sliders{gap:3px}.slider input{min-height:27px}section h2{max-width:38ch}.keys{vertical-align:.11em}.meta{line-height:1.65}.readout .line{margin:0}.buttons button.reset{background:#f2f7f5}.math{font-family:"Iowan Old Style",Palatino,Georgia,"Times New Roman",serif}.readout .line + .line{margin-top:.28em}.readout p{margin:6px 0 2px}.buttons button:first-child{color:#fff;background:var(--green);border-color:var(--green)}.buttons button:first-child:hover{color:white;background:#10554f!important}.heading nav a{white-space:nowrap}.readout b{font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}.slider,.readout .line{line-height:1.42}
+@media(max-width:480px){.heading h2{font-size:1.35rem}.nav{gap:5px 13px}.experiment{gap:13px}.sliders input{min-height:33px}.intro h1{font-size:1.7rem}}
+@media print{.bar,.buttons,.slider input,.heading nav,.nav,footer{display:none}section{break-inside:avoid}.experiment{display:grid;grid-template-columns:1fr 1fr}}
+
+figure svg{background:#102f48;border-radius:7px} .line{display:flex;justify-content:space-between;gap:12px} .line b{font-variant-numeric:tabular-nums} .line span{overflow-wrap:anywhere} 
+</style></head>
+<body><header><div class="wrap bar"><a class="home" href="6en.html">← Lecture 6</a><nav class="menu"><a href="6en.pdf" target="_blank" rel="noopener">Notes ↗</a><a id="alt" data-to="6zh-lab.html" href="6zh-lab.html">中文版</a></nav></div></header>
+<main class="wrap"><div class="intro"><p class="meta">General Relativity　/　Lecture 6　/　Interactive labs</p><h1>From Special to General Relativity — Spacetime Dynamics and Gauge Freedom</h1><nav class="menu nav"><a href="#grid">6.3　Nonlinear coordinates</a><a href="#pull">6.6　Scalar pullback</a><a href="#hole">6.8　Hole argument</a><a href="#wave">6.13　Wave polarizations</a></nav></div><section id="grid">
+<div class="heading"><div><p class="meta">6.3 · Nonlinear coordinates</p><h2>Do equal coordinate steps give equal distances?</h2></div><nav class="menu"><a href="6en.html#line=15101">Review the derivation ↗</a><a href="6en.html#line=18802">Watch the animation ↗</a></nav></div>
+<p class="prompt">Each tick on the top ruler is a quarter unit of q. The bottom ruler locates the same ticks in space. Move the gold interval and compare the lengths below.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="The bottom axis is in units of L. Distance readouts include the chosen L. We work at fixed time with x &gt; 0." id="gridFig"></svg><figcaption>The bottom axis is in units of L. Distance readouts include the chosen L. We work at fixed time with x > 0.</figcaption></figure>
+<div class="control"><p class="math">x = L exp(q)　 ·　 Δq = 0.25</p><div class="sliders"><label class="slider" for="q">Starting coordinate q<output id="qOut" for="q">0.3</output><input type="range" id="q" min="-1.5" max="1.5" step="0.05" value="0.3"></label><label class="slider" for="length">Length scale L<output id="lengthOut" for="length">1</output><input type="range" id="length" min="0.5" max="2" step="0.05" value="1"></label></div><div class="menu buttons"><button type="button" id="gridRun" aria-pressed="false">Animate</button><button type="button" id="gridLeft">Left</button><button type="button" id="gridZero">Zero</button><button type="button" id="gridRight">Right</button><button class="reset" id="gridReset">Reset</button></div>
+<div id="gridRead" class="readout" aria-live="polite"></div></div></div></section><section id="pull">
+<div class="heading"><div><p class="meta">6.6 · Scalar pullback</p><h2>Does the peak move, or does its label change?</h2></div><nav class="menu"><a href="6en.html#line=38801">Review the derivation ↗</a><a href="6en.html#line=39602">Watch the animation ↗</a></nav></div>
+<p class="prompt">Take φ(x) = exp(−x²). Relabelling the same point leaves its reading unchanged. In fixed coordinates the pullback at p samples the original field at p+a.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="Teal shows the original field and gold its pullback. The vertical lines mark p and F(p). Vary a and watch which way the peak moves." id="pullFig"></svg><figcaption>Teal shows the original field and gold its pullback. The vertical lines mark p and F(p). Vary a and watch which way the peak moves.</figcaption></figure>
+<div class="control"><p class="math">F(x) = x + a　 ·　 (F*φ)(p) = φ(p+a)</p><div class="sliders"><label class="slider" for="a">Translation a<output id="aOut" for="a">0.8</output><input type="range" id="a" min="-1.5" max="1.5" step="0.05" value="0.8"></label><label class="slider" for="p">Coordinate of p<output id="pOut" for="p">0.25</output><input type="range" id="p" min="-1.5" max="1.5" step="0.05" value="0.25"></label></div><div class="menu buttons"><button type="button" id="pullRun" aria-pressed="false">Animate</button><button type="button" id="pullLeft">Negative</button><button type="button" id="pullZero">Identity</button><button type="button" id="pullRight">Positive</button><button class="reset" id="pullReset">Reset</button></div>
+<div id="pullRead" class="readout" aria-live="polite"></div></div></div></section><section id="hole">
+<div class="heading"><div><p class="meta">6.8 · Hole argument</p><h2>Can the future grid change while the data stay fixed?</h2></div><nav class="menu"><a href="6en.html#line=52801">Review the derivation ↗</a><a href="6en.html#line=54002">Watch the animation ↗</a></nav></div>
+<p class="prompt">Move the slice up from the initial surface. Set r² = x² + (t − 1.5)². Inside the disk take b = exp(1 − 1/(1 − r²)). Put b = 0 on and outside the boundary. Track x = 0.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="Gray shows the original grid, teal its image. F is the identity near the initial surface. This range keeps the spatial derivative positive. The diagram shows the effect of a diffeomorphism on a grid." id="holeFig"></svg><figcaption>Gray shows the original grid, teal its image. F is the identity near the initial surface. This range keeps the spatial derivative positive. The diagram shows the effect of a diffeomorphism on a grid.</figcaption></figure>
+<div class="control"><p class="math">F(t,x) = (t, x + ε b(t,x))</p><div class="sliders"><label class="slider" for="time">Slice time t<output id="timeOut" for="time">1.7</output><input type="range" id="time" min="0" max="3" step="0.01" value="1.7"></label><label class="slider" for="strength">Deformation ε<output id="strengthOut" for="strength">0.25</output><input type="range" id="strength" min="-0.3" max="0.3" step="0.01" value="0.25"></label></div><div class="menu buttons"><button type="button" id="holeRun" aria-pressed="false">Animate</button><button type="button" id="holeBase">Initial slice</button><button type="button" id="holeMid">Center</button><button type="button" id="holeLast">Above</button><button class="reset" id="holeReset">Reset</button></div>
+<div id="holeRead" class="readout" aria-live="polite"></div></div></div></section><section id="wave">
+<div class="heading"><div><p class="meta">6.13 · Wave polarizations</p><h2>What changes after a 45-degree turn?</h2></div><nav class="menu"><a href="6en.html#line=104001">Review the derivation ↗</a><a href="6en.html#line=105202">Watch the animation ↗</a></nav></div>
+<p class="prompt">Look along the wave at a ring of freely falling particles. Keep the axes fixed. Select plus polarization, then rotate the principal axes by 45°. Compare the separations.</p><div class="experiment"><figure><svg viewBox="0 0 380 276" role="img" aria-label="The dashed reference circle is undeformed. The linearized displacement is exaggerated. The principal strains are ±0.2 sin θ. Diameters are normalized to the original diameter." id="waveFig"></svg><figcaption>The dashed reference circle is undeformed. The linearized displacement is exaggerated. The principal strains are ±0.2 sin θ. Diameters are normalized to the original diameter.</figcaption></figure>
+<div class="control"><p class="math">(h₊, h×) = 0.4 sin θ (cos 2ψ, sin 2ψ)</p><div class="sliders"><label class="slider" for="phase">Phase θ<output id="phaseOut" for="phase">40</output><input type="range" id="phase" min="0" max="360" step="1" value="40"></label><label class="slider" for="angle">Principal axis angle ψ<output id="angleOut" for="angle">0</output><input type="range" id="angle" min="0" max="90" step="1" value="0"></label></div><div class="menu buttons"><button type="button" id="waveRun" aria-pressed="false">Animate</button><button type="button" id="plus">Plus</button><button type="button" id="cross">Cross</button><button type="button" id="peak">Peak</button><button class="reset" id="waveReset">Reset</button></div>
+<div id="waveRead" class="readout" aria-live="polite"></div></div></div></section><footer class="menu"><a href="6en.html">← Back to Lecture 6</a><a href="#">Back to top ↑</a></footer></main>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id), en=document.documentElement.lang==='en', t=(zh,english)=>en?english:zh;
+const teal='#45e4ca', blue='#7ebaff', white='#f1fcff', muted='#acc9d7', gold='#ffca7a', gridColor='#33566d';
+const line=(x,y,u,v,c=muted,w=1,d='')=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'" fill="none"/>';
+const circle=(x,y,r,c=teal,f=teal)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'"/>';
+const label=(x,y,s,c=white,a='middle',z=13)=>'<text x="'+x+'" y="'+y+'" font-family="system-ui,sans-serif" font-size="'+z+'" text-anchor="'+a+'" fill="'+c+'">'+s+'</text>';
+const block=(a,b)=>'<div class="line"><span>'+a+'</span><b>'+b+'</b></div>';
+const value=id=>Number($(id).value), round=(v,n=3)=>(Math.abs(v)<.5*10**(-n)?0:Number(v)).toFixed(n);
+function curve(X,Y,f,a,b,c,w=2.5,n=200){
+ let d='';
+ for(let j=0;j<=n;j++){
+  const x=a+(b-a)*j/n;
+  d+=(j?'L':'M')+round(X(x),2)+' '+round(Y(f(x)),2);
+ }
+ return '<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round"/>';
+}
+function render(k,s,h){$(k+'Fig').innerHTML=s;$(k+'Read').innerHTML=h}
+function get(id,n=2,units=''){
+ const v=value(id);$(id+'Out').textContent=round(v,n)+units;return v;
+}
+
+const dashed=(x,y,u,v,c=gold)=>line(x,y,u,v,c,1.3,'4 4');
+function arrow(x,y,dx,dy,c,w=3){
+ const d=Math.hypot(dx,dy);
+ if(d<1)return circle(x,y,2.6,c,c);
+ const h=Math.min(d,(w+1)*2.65),u=dx*h/d,v=dy*h/d,a=x+dx,b=y+dy;
+ const p=(r,t)=>(a-r*u-t*v)+','+(b-r*v+t*u);
+ return line(x,y,a-.69*u,b-.69*v,c,w)+'<polygon fill="'+c+'" points="'+[p(0,0),p(1,.46),p(.78,0),p(1,-.46)].join(' ')+'"/>';
+}
+function grid(){
+ const q=get('q'),L=get('length'), X=v=>24+332*(v+1.5)/3.25,Y=v=>24+332*Math.exp(v-1.75);
+ let s=label(24,29,t('坐标刻度','Coordinate scale')+'  q',white,'start')+label(24,244,t('物理位置','Physical position')+'  x / L',white,'start');
+ for(let i=0;i<14;i++){
+  const q0=i*.25-1.5;
+  s+=line(X(q0),68,Y(q0),194,gridColor,1.5)+line(X(q0),61,X(q0),68)+line(Y(q0),194,Y(q0),202);
+  if(i%4===2)s+=label(X(q0),51,q0,muted);
+  if(i>=6&&i%2===0)s+=label(Y(q0),218,round(Math.exp(q0),2),muted,'middle',11);
+ }
+ const hi=q+.25;
+ s+=line(24,68,356,68,teal,2)+line(24,194,356,194,teal,2)+line(X(q),68,X(hi),68,gold,6)+line(Y(q),194,Y(hi),194,gold,6);
+ for(const v of [q,hi])s+=line(X(v),68,Y(v),194,gold,1.6)+circle(X(v),68,4,gold,gold)+circle(Y(v),194,4,gold,gold);
+ const x=L*Math.exp(q),z=L*Math.exp(hi);
+ render('grid',s,block('x(q)',round(x))+block('x(q + 0.25)',round(z))+block('Δx',round(z-x,4))+block('gqq / L²',round(Math.exp(2*q),4)));
+}
+function pull(){
+ const a=get('a'), p=get('p'), f=v=>Math.exp(-v*v), g=v=>f(v+a), X=v=>190+52*v,Y=v=>207-142*v;
+ let s=line(23,207,357,207,muted)+line(190,207,190,40,gridColor)+label(20,27,'φ(x)',teal,'start',16)+label(360,27,'φ(x + a)',gold,'end',16);
+ for(let v=-3;v<=3;v++)s+=label(X(v),226,v,muted);
+ s+=curve(X,Y,f,-3.2,3.2,teal)+curve(X,Y,g,-3.2,3.2,gold);
+ s+=dashed(X(p),207,X(p),Y(g(p)))+dashed(X(p+a),207,X(p+a),Y(g(p)),teal);
+ s+=arrow(X(p+a),Y(g(p)),X(p)-X(p+a),0,white,1.8)+circle(X(p+a),Y(g(p)),4)+circle(X(p),Y(g(p)),5,gold,gold)+label(192,255,'φ(F(p))  →  (F*φ)(p)',white,'middle',15);
+ render('pull',s,block(t('新标签','New label')+' p + a',round(p+a))+block('φ(p)',round(f(p)))+block('(F*φ)(p)',round(g(p)))+block(t('拉回场峰值位置','Peak location'),round(-a)));
+}
+function hole(){
+ const T=get('time'),E=get('strength'),X=x=>190+70*x,Y=u=>240-70*u;
+ function bump(x,u){const r=x*x+(u-1.5)**2;return r>=1?0:Math.exp(1-1/(1-r))}
+ const F=(x,u)=>x+E*bump(x,u);
+ let s='';
+ for(let i=-8;i<=8;i++){
+  const x=i/4;s+=line(X(x),Y(0),X(x),Y(3),gridColor,1.4);
+  let path='';for(let j=0;j<=90;j++)path+=(j?'L':'M')+round(X(F(x,j/30)),2)+' '+round(Y(j/30),2);
+  s+='<path d="'+path+'" stroke="'+teal+'" fill="none" stroke-width="'+(i?1:2)+'"/>';
+ }
+ s+=circle(190,Y(1.5),70,muted,'none')+label(281,135,'H',white,'start',18)+line(40,Y(0),340,Y(0),gold,3)+label(190,261,t('初始面','Initial slice')+'  Σ',gold);
+ s+=dashed(44,Y(T),339,Y(T))+circle(X(0),Y(T),4,white,white)+arrow(X(0),Y(T),70*F(0,T),0,gold,2)+circle(X(F(0,T)),Y(T),4,gold,gold);
+ s+=label(21,25,'t ↑',muted)+label(355,Y(T)+4,round(T,2),gold);
+ render('hole',s,block('b(t,0)',round(bump(0,T),4))+block('Δx(t,0)',round(F(0,T),4))+block('Δx(0,0)',round(F(0,0),4)));
+}
+function wave(){
+ const r=Math.PI/180,theta=r*get('phase',0,'°'),psi=r*get('angle',0,'°'),e=.2*Math.sin(theta),a=e*Math.cos(2*psi),b=e*Math.sin(2*psi);
+ let s=line(58,135,322,135,gridColor)+line(190,9,190,261,gridColor)+label(335,141,'x')+label(176,20,'y');
+ s+='<circle cx="190" cy="135" r="91" fill="none" stroke-dasharray="4 5" stroke="'+muted+'"/>';
+ for(let k=0;k<2;k++){
+  const len=91*(1+(k?-e:e)),ang=psi+k*Math.PI/2,x=len*Math.cos(ang),y=len*Math.sin(ang);
+  s+=line(190-x,135+y,190+x,135-y,k?teal:gold,2.3);
+ }
+ for(let j=0;j<32;j++){
+  const x=91*Math.cos(j*Math.PI/16),y=91*Math.sin(j*Math.PI/16);
+  const col=j%8===0?gold:teal;
+  s+=circle(190+(1+a)*x+b*y,135-(1-a)*y-b*x,3.8,white,col);
+ }
+ render('wave',s,block('h₊',round(2*a,4))+block('h×',round(2*b,4))+block('D₁ / D₀',round(1+e,4))+block('D₂ / D₀',round(1-e,4)));
+}
+const items={grid:['q','length'],pull:['a','p'],hole:['time','strength'],wave:['phase','angle']},draw={grid,pull,hole,wave};
+let run=null,idle=0;
+function running(key,active){
+ const b=$(key+'Run');b.setAttribute('aria-pressed',String(active));
+ b.textContent=active?t('停止','Stop'):t('播放演示','Animate');
+}
+function stop(){if(run)running(run,false);run=null;cancelAnimationFrame(idle)}
+for(const [key,ids] of Object.entries(items)){
+ const u=$(ids[0]);
+ ids.forEach(id=>$(id).addEventListener('input',()=>{stop();draw[key]()}));
+ $(key+'Reset').onclick=()=>{stop();ids.forEach(i=>$(i).value=$(i).defaultValue);draw[key]()};
+ $(key+'Run').onclick=()=>{
+  const prev=run;stop();if(prev===key)return;
+  run=key;running(key,true);
+  const start=performance.now(),lo=+u.min,hi=+u.max,st=+u.step;
+  function tick(now){
+   const t=Math.min(1,Math.max(0,(now-start)/7500));
+   const a=t;
+   u.value=+(lo+st*Math.round(a*(hi-lo)/st)).toFixed(5);
+   draw[key]();if(t<1)idle=requestAnimationFrame(tick);else stop();
+  }
+  idle=requestAnimationFrame(tick);
+ };
+ draw[key]();
+}
+function preset(id,key,action){
+ $(id).onclick=()=>{stop();action();draw[key]()};
+}
+
+for(const [id,k,v] of [['gridLeft','grid',-1.5],['gridZero','grid',0],['gridRight','grid',1.5],['pullLeft','pull',-1],['pullZero','pull',0],['pullRight','pull',1],['holeBase','hole',0],['holeMid','hole',1.5],['holeLast','hole',3],['peak','wave',90]])preset(id,k,()=>{$(items[k][0]).value=v});
+preset('plus','wave',()=>{$('angle').value=0});preset('cross','wave',()=>{$('angle').value=45});
+const updateLink=()=>{$('alt').href=$('alt').dataset.to+location.hash};
+addEventListener('hashchange',updateLink);updateLink();
+})();
+</script></body></html>
